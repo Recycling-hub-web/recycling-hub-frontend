@@ -1,20 +1,25 @@
 'use client';
 
-// NOTE: requires @tiptap/react, @tiptap/starter-kit, @tiptap/extension-link,
-// and @tiptap/extension-heading — none of which are installed in this
-// project yet (`npm ls @tiptap/react` → not found). This file will not
-// compile until those are added. Left in place (fully ported/fixed) rather
-// than silently dropped, since it's a real, useful primitive — flagging
-// the dependency decision back rather than installing packages unasked.
+// Tiptap-based rich text field. Emits HTML ('' when empty). Headings are
+// H2/H3 only — the page title is a page's one H1. Whatever it emits, the
+// server must still sanitise before storing or rendering it (blog posts:
+// apps.blogs.content.clean_content).
+import Blockquote from '@tiptap/extension-blockquote';
+import Bold from '@tiptap/extension-bold';
+import Document from '@tiptap/extension-document';
+import HardBreak from '@tiptap/extension-hard-break';
 import Heading from '@tiptap/extension-heading';
-import Link from '@tiptap/extension-link';
+import Italic from '@tiptap/extension-italic';
+import { BulletList, ListItem, OrderedList } from '@tiptap/extension-list';
+import Paragraph from '@tiptap/extension-paragraph';
+import Text from '@tiptap/extension-text';
+import { Dropcursor, Gapcursor, UndoRedo } from '@tiptap/extensions';
 import { EditorContent, useEditor } from '@tiptap/react';
-import StarterKit from '@tiptap/starter-kit';
 import {
-  Bold,
+  Bold as BoldIcon,
   Check,
-  Heading1,
   Heading2,
+  Heading3,
   Link2,
   Link2Off,
   List,
@@ -26,6 +31,7 @@ import type { ReactNode } from 'react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 import { getNestedValue } from '../utils';
+import { isSafeHref, RichTextLink } from './richTextLink';
 
 type RichTextEditorProps = {
   label: string;
@@ -34,6 +40,7 @@ type RichTextEditorProps = {
   formData: Record<string, unknown>;
   errors?: Record<string, string>;
   updateFormData: (field: string, value: string) => void;
+  onBlur?: () => void;
 };
 
 const ToolbarButton = ({
@@ -54,7 +61,9 @@ const ToolbarButton = ({
       onClick();
     }}
     title={title}
-    className={`flex size-7 items-center justify-center rounded transition ${
+    aria-label={title}
+    aria-pressed={active ?? false}
+    className={`flex size-9 items-center justify-center rounded transition sm:size-7 ${
       active
         ? 'bg-brand-100 text-brand-700'
         : 'text-slate-500 hover:bg-slate-100 hover:text-slate-700'
@@ -71,6 +80,7 @@ const RichTextEditor = ({
   formData,
   errors,
   updateFormData,
+  onBlur,
 }: RichTextEditorProps) => {
   const value = (getNestedValue(formData, field) as string | undefined) ?? '';
   const error = errors?.[field];
@@ -82,16 +92,37 @@ const RichTextEditor = ({
 
   const editor = useEditor({
     extensions: [
-      StarterKit.configure({ heading: false }),
-      Heading.configure({ levels: [1, 2] }),
-      Link.configure({ openOnClick: false, autolink: true }),
+      // Only what the server keeps (apps.blogs.content.ALLOWED_TAGS).
+      Document,
+      Paragraph,
+      Text,
+      Heading.configure({ levels: [2, 3] }),
+      Bold,
+      Italic,
+      BulletList,
+      OrderedList,
+      ListItem,
+      Blockquote,
+      HardBreak,
+      RichTextLink,
+      UndoRedo,
+      Dropcursor,
+      Gapcursor,
     ],
     content: value,
+    // Rendered on the client only — avoids a server/client mismatch.
+    immediatelyRender: false,
     editorProps: {
       attributes: {
-        class:
-          'outline-none min-h-[120px] px-3 py-2 text-sm text-slate-800 prose prose-sm max-w-none',
+        class: 'rich-text outline-none min-h-[200px] px-3 py-2 text-sm',
+        role: 'textbox',
+        'aria-multiline': 'true',
+        'aria-label': label,
+        ...(error ? { 'aria-invalid': 'true' } : {}),
       },
+    },
+    onBlur() {
+      onBlur?.();
     },
     onUpdate({ editor: e }) {
       const html = e.getHTML();
@@ -121,13 +152,27 @@ const RichTextEditor = ({
 
   const applyLink = useCallback(() => {
     if (!editor) return;
-    const url = linkUrl.trim();
+    const typed = linkUrl.trim();
+    // "example.com" → https://example.com; other schemes (javascript:,
+    // data:…) are dropped.
+    let url = typed;
+    if (typed && !isSafeHref(typed)) {
+      url = /^[a-z][a-z0-9+.-]*:/i.test(typed) ? '' : `https://${typed}`;
+    }
     if (!url) {
       editor.chain().focus().extendMarkRange('link').unsetLink().run();
     } else {
       const chain = editor.chain().focus().extendMarkRange('link');
       if (linkLabel.trim()) {
-        chain.insertContent(`<a href="${url}">${linkLabel.trim()}</a>`).run();
+        // A text node with a link mark — never an HTML string built from
+        // what was typed.
+        chain
+          .insertContent({
+            type: 'text',
+            text: linkLabel.trim(),
+            marks: [{ type: 'link', attrs: { href: url } }],
+          })
+          .run();
       } else {
         chain.setLink({ href: url }).run();
       }
@@ -165,22 +210,22 @@ const RichTextEditor = ({
 
           <ToolbarButton
             onClick={() =>
-              editor?.chain().focus().toggleHeading({ level: 1 }).run()
+              editor?.chain().focus().toggleHeading({ level: 2 }).run()
             }
-            active={editor?.isActive('heading', { level: 1 })}
-            title="Heading 1"
+            active={editor?.isActive('heading', { level: 2 })}
+            title="Heading"
           >
-            <Heading1 className="size-3.5" />
+            <Heading2 className="size-3.5" />
           </ToolbarButton>
 
           <ToolbarButton
             onClick={() =>
-              editor?.chain().focus().toggleHeading({ level: 2 }).run()
+              editor?.chain().focus().toggleHeading({ level: 3 }).run()
             }
-            active={editor?.isActive('heading', { level: 2 })}
-            title="Heading 2"
+            active={editor?.isActive('heading', { level: 3 })}
+            title="Subheading"
           >
-            <Heading2 className="size-3.5" />
+            <Heading3 className="size-3.5" />
           </ToolbarButton>
 
           <div className="mx-1.5 h-4 w-px bg-slate-200" />
@@ -190,7 +235,7 @@ const RichTextEditor = ({
             active={editor?.isActive('bold')}
             title="Bold"
           >
-            <Bold className="size-3.5" />
+            <BoldIcon className="size-3.5" />
           </ToolbarButton>
 
           <div className="mx-1.5 h-4 w-px bg-slate-200" />
@@ -238,6 +283,7 @@ const RichTextEditor = ({
                 <input
                   ref={linkLabelRef}
                   type="text"
+                  aria-label="Link text"
                   placeholder="Label (optional)"
                   value={linkLabel}
                   onChange={(e) => setLinkLabel(e.target.value)}
@@ -245,6 +291,7 @@ const RichTextEditor = ({
                 />
                 <input
                   type="url"
+                  aria-label="Link address"
                   placeholder="https://example.com"
                   value={linkUrl}
                   onChange={(e) => setLinkUrl(e.target.value)}
@@ -257,6 +304,7 @@ const RichTextEditor = ({
               </div>
               <button
                 type="button"
+                aria-label="Apply link"
                 onClick={applyLink}
                 className="flex size-8 shrink-0 items-center justify-center rounded-md bg-brand-700 text-white transition hover:bg-brand-800"
               >
@@ -264,6 +312,7 @@ const RichTextEditor = ({
               </button>
               <button
                 type="button"
+                aria-label="Cancel link"
                 onClick={cancelLink}
                 className="flex size-8 shrink-0 items-center justify-center rounded-md border border-slate-200 bg-white text-slate-500 transition hover:bg-slate-100"
               >
@@ -276,7 +325,11 @@ const RichTextEditor = ({
         <EditorContent editor={editor} />
       </div>
 
-      {error && <p className="mt-1 text-xs text-red-600">{error}</p>}
+      {error && (
+        <p className="mt-1 text-xs text-red-600" role="alert">
+          {error}
+        </p>
+      )}
     </div>
   );
 };

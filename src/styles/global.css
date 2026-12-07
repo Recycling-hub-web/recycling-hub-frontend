@@ -316,3 +316,60 @@ body {
     scroll-behavior: auto !important;
   }
 }
+
+/* Rich text: blog post bodies, in the editor and on the public page.
+   Only the tags the server keeps (apps.blogs.content.ALLOWED_TAGS). */
+.rich-text {
+  color: theme('colors.slate.700');
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+.rich-text > * + * {
+  margin-top: 1em;
+}
+.rich-text h2 {
+  margin-top: 1.75em;
+  font-family: theme('fontFamily.montserrat');
+  font-size: 1.375em;
+  font-weight: 800;
+  line-height: 1.3;
+  color: theme('colors.neutral.950');
+}
+.rich-text h3 {
+  margin-top: 1.5em;
+  font-size: 1.125em;
+  font-weight: 700;
+  line-height: 1.4;
+  color: theme('colors.neutral.950');
+}
+.rich-text > :first-child {
+  margin-top: 0;
+}
+.rich-text strong,
+.rich-text b {
+  font-weight: 600;
+  color: theme('colors.neutral.950');
+}
+.rich-text a {
+  color: theme('colors.brand.700');
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.rich-text ul,
+.rich-text ol {
+  padding-inline-start: 1.5em;
+}
+.rich-text ul {
+  list-style: disc;
+}
+.rich-text ol {
+  list-style: decimal;
+}
+.rich-text li + li {
+  margin-top: 0.375em;
+}
+.rich-text blockquote {
+  border-inline-start: 3px solid theme('colors.brand.200');
+  padding-inline-start: 1em;
+  color: theme('colors.slate.600');
+}

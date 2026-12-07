@@ -36,6 +36,7 @@ import {
   STATUS_LABELS,
 } from '../constants';
 import { useBlogPost, useDeleteBlogPost } from '../hooks';
+import { htmlToText } from '../models/blogPostFormModel';
 import { getCategoryName } from '../services/blogService';
 
 type BlogPostDetailsViewProps = {
@@ -217,9 +218,16 @@ const BlogPostDetailsView = ({
           <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-slate-600">
             {post.excerpt ? 'Excerpt' : 'Content'}
           </p>
-          <p className="whitespace-pre-wrap text-sm leading-relaxed text-slate-700">
-            {post.excerpt || post.content}
-          </p>
+          {post.excerpt ? (
+            <p className="whitespace-pre-wrap text-sm leading-relaxed text-slate-700">
+              {post.excerpt}
+            </p>
+          ) : (
+            <div
+              className="rich-text text-sm"
+              dangerouslySetInnerHTML={{ __html: post.content }}
+            />
+          )}
         </div>
 
         {post.faqs.length > 0 && (
@@ -257,7 +265,7 @@ const BlogPostDetailsView = ({
                 dir="rtl"
                 className="mt-1 whitespace-pre-wrap text-sm leading-relaxed text-slate-700"
               >
-                {post.content_ar}
+                {htmlToText(post.content_ar)}
               </p>
             )}
           </div>

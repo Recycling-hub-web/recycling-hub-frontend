@@ -66,9 +66,12 @@ const PublicBlogPostView = ({ post }: PublicBlogPostViewProps) => {
           />
         )}
 
-        <div className="mt-8 whitespace-pre-wrap text-base leading-relaxed text-slate-700">
-          {post.content}
-        </div>
+        {/* Sanitised on save by the API (apps.blogs.content), so it's
+            rendered as HTML here. */}
+        <div
+          className="rich-text mt-8 text-base"
+          dangerouslySetInnerHTML={{ __html: post.content }}
+        />
 
         {post.faqs.length > 0 && (
           <section className="mt-12" aria-labelledby="post-faq">

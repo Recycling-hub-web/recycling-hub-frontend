@@ -6,6 +6,7 @@ import { LuArrowLeft, LuNewspaper, LuPencil } from 'react-icons/lu';
 
 import { usePortalLocale } from '../../../../contexts/PortalLocaleContext';
 import { InputField } from '../../../form/fields/InputField';
+import { RichTextEditor } from '../../../form/fields/RichTextEditor';
 import { SelectField } from '../../../form/fields/SelectField';
 import { TextareaField } from '../../../form/fields/TextareaField';
 import { SettingToggleInput } from '../../../form/toggle/SettingToggleInput';
@@ -31,6 +32,7 @@ import {
   useBlogPostStepForm,
 } from '../hooks/useBlogPostStepForm';
 import {
+  htmlToText,
   META_DESCRIPTION_TARGET,
   META_TITLE_TARGET,
   STEPS,
@@ -301,12 +303,14 @@ const BlogPostStepForm = ({ basePath, post }: BlogPostStepFormProps) => {
                   onBlur={() => blurField('excerpt')}
                   {...field}
                 />
-                <TextareaField
+                <RichTextEditor
                   label={t('Content')}
                   field="content"
-                  placeholder={t('Write the post…')}
+                  required
+                  formData={formData}
+                  errors={errors}
+                  updateFormData={updateField}
                   onBlur={() => blurField('content')}
-                  {...field}
                 />
                 <BlogFaqFields
                   value={form.faqs}
@@ -437,9 +441,9 @@ const BlogPostStepForm = ({ basePath, post }: BlogPostStepFormProps) => {
                       { label: t('Excerpt'), value: formData.excerpt },
                       {
                         label: t('Content'),
-                        value: formData.content.trim()
+                        value: htmlToText(formData.content)
                           ? t('{count} words', {
-                              count: formData.content.trim().split(/\s+/)
+                              count: htmlToText(formData.content).split(' ')
                                 .length,
                             })
                           : '',

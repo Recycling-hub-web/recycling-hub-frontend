@@ -41,7 +41,7 @@ test('public posts have server-rendered content and metadata; drafts return 404 
     expect(html).toContain('content="QA article description"');
     expect(html).toMatch(/name="robots" content="[^"]*noindex/);
     expect(html).toContain(`>${title}</h1>`);
-    expect(html).toContain('>QA body present before JavaScript runs.</div>');
+    expect(html).toContain('<p>QA body present before JavaScript runs.</p>');
     const changed = await request.patch(`/api/v1/blogs/${id}/`, {
       data: { status: 'draft' },
     });

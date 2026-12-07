@@ -78,9 +78,14 @@ test.describe('Blog editor', () => {
     await page
       .locator('[data-field="excerpt"] textarea')
       .fill('Ringkasan pendek.');
-    await page
-      .locator('[data-field="content"] textarea')
-      .fill('Isi artikel tentang pemusnahan data diperakui.');
+    // Rich text: a heading, then a paragraph with bold text.
+    await page.locator('[data-field="content"] [role="textbox"]').click();
+    await page.getByRole('button', { name: 'Heading', exact: true }).click();
+    await page.keyboard.type('Tajuk bahagian');
+    await page.keyboard.press('Enter');
+    await page.keyboard.type('Isi artikel tentang ');
+    await page.getByRole('button', { name: 'Bold', exact: true }).click();
+    await page.keyboard.type('pemusnahan data diperakui');
     await page.getByRole('button', { name: 'Add question' }).click();
     await page
       .getByLabel('Question', { exact: true })
@@ -122,6 +127,8 @@ test.describe('Blog editor', () => {
         content_type: 'how_to',
         status: 'published',
         cover_image_alt: 'Komputer riba lama',
+        content:
+          '<h2>Tajuk bahagian</h2><p>Isi artikel tentang <strong>pemusnahan data diperakui</strong></p>',
         faqs: [{ question: 'Adakah ia selamat?', answer: 'Ya, diperakui.' }],
       });
       expect(post.published_at).toBeTruthy();
@@ -134,6 +141,9 @@ test.describe('Blog editor', () => {
       ).text();
       expect(html).toContain(`<link rel="canonical" href="${url}"/>`);
       expect(html).toContain('<title>Tajuk carian | Recycling Hub</title>');
+      expect(html).toContain(
+        '<h2>Tajuk bahagian</h2><p>Isi artikel tentang <strong>pemusnahan data diperakui</strong></p>',
+      );
       const ld = JSON.parse(
         /<script id="blog-post-schema"[^>]*>(.*?)<\/script>/s.exec(html)?.[1] ??
           '{}',
@@ -246,6 +256,37 @@ test.describe('Blog editor', () => {
       expect(post.published_at).toBeTruthy();
     } finally {
       await archive(page.request, id);
+    }
+  });
+
+  test('unsafe HTML in a post body never reaches the public page', async ({
+    page,
+  }) => {
+    await apiLoginAs(page.request, 'admin');
+    const created = await page.request.post('/api/v1/blogs/', {
+      data: {
+        title: uniqueTitle('Unsafe'),
+        content:
+          '<p>Safe text</p><script>window.pwned=1</script><img src=x onerror="window.pwned=1"><p><a href="javascript:window.pwned=1">x</a></p>',
+        excerpt: 'Summary.',
+        cover_image: E2E_PHOTO,
+        cover_image_alt: 'Alt',
+        status: 'published',
+      },
+    });
+    const post = await created.json();
+    try {
+      await page.context().clearCookies();
+      await page.goto(`/resources/blog/${post.slug}`);
+      await expect(
+        page.locator('article').getByText('Safe text'),
+      ).toBeVisible();
+      const html = await page.locator('article .rich-text').innerHTML();
+      expect(html).not.toMatch(/script|onerror|javascript:|<img/);
+      expect(await page.evaluate(() => 'pwned' in window)).toBe(false);
+    } finally {
+      await apiLoginAs(page.request, 'admin');
+      await archive(page.request, post.id);
     }
   });
 });

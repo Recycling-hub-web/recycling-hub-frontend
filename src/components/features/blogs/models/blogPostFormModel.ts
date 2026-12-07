@@ -168,6 +168,21 @@ type Draft = {
   faqs: BlogFaq[];
 };
 
+/** Visible text of rich-text HTML — for the required check and word
+ * counts. The server sanitises the HTML itself. */
+const htmlToText = (html: string) =>
+  html
+    .replace(/<\/(p|h2|h3|li|blockquote)>|<br\s*\/?>/gi, ' ')
+    .replace(/<[^>]*>/g, '')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/\s+/g, ' ')
+    .trim();
+
 const textError = (value: string, required: boolean, max: number) =>
   validateText(value, required, max);
 
@@ -192,7 +207,8 @@ const validateField = (field: FieldName, draft: Draft): string => {
     case 'excerpt':
       return textError(data.excerpt, true, LIMITS.excerpt);
     case 'content':
-      return textError(data.content, true, 100000);
+      if (!htmlToText(data.content)) return 'This field is required.';
+      return data.content.length > 200000 ? 'This post is too long.' : '';
     case 'faqs': {
       const bad = filledFaqs(faqs).some(
         (faq) =>
@@ -257,6 +273,7 @@ export {
   buildPayload,
   filledFaqs,
   fromPost,
+  htmlToText,
   INITIAL_STATE,
   LIMITS,
   META_DESCRIPTION_TARGET,
