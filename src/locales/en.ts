@@ -89,7 +89,6 @@ const en = {
         href: '/services/bulk-industrial-collection',
       },
       { label: 'How It Works', href: '/#how-it-works' },
-      { label: 'Track & Trace / Certificates', href: '/track-trace' },
     ],
     company: [
       { label: 'About Us', href: '/about' },
@@ -976,7 +975,7 @@ const en = {
           'A serialized certificate of destruction is issued per asset or per batch — tied to the specific devices, not a generic statement',
           'Chain-of-custody tracking follows the device from collection to destruction, so nothing sits unaccounted for in between',
           'Available as a standalone request for a specific device, or bundled into any collection',
-          'Certificates are retrievable anytime via Track & Trace',
+          'Certificates are available anytime on request from our team',
         ],
         takeaway:
           'If a recycler can’t produce a serialized certificate tied to your specific devices, you have no proof your data was actually destroyed.',
@@ -1015,7 +1014,7 @@ const en = {
           'Certificate of destruction included for any data-bearing assets, serialized and tied to the specific devices destroyed',
           'DOE-compliant collection and disposal paperwork retained for your records',
           'Documentation delivered at the time of collection or shortly after',
-          'Past documentation is retrievable anytime via Track & Trace, not just at the time of collection',
+          'Past documentation is available on request from our team, not just at the time of collection',
         ],
         takeaway:
           'Keep your certificate — it’s your proof of compliant, documented disposal if anyone ever asks.',
@@ -1512,7 +1511,7 @@ const en = {
             question:
               'How can I check my collection status or request a certificate?',
             answer:
-              'Use Track & Trace with your collection reference, if available. Otherwise, describe the collection so the team can locate the record and confirm what documentation is available.',
+              'Contact us on WhatsApp or by email with your collection reference, if you have one. Otherwise, describe the collection so the team can locate the record and confirm what documentation is available.',
           },
         ],
       },
@@ -1909,9 +1908,9 @@ const en = {
               type: 'p-link',
               prefix:
                 'For business and enterprise collections, a certificate of destruction covering the assets collected is available on request. Individual pickups do not automatically receive a certificate, but one can be requested through our ',
-              linkText: 'certificate request page',
+              linkText: 'contact page',
               suffix: '.',
-              href: '/track-trace',
+              href: '/contact',
             },
           ],
         },

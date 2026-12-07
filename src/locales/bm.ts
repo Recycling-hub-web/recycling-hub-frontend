@@ -82,7 +82,6 @@ const bm: Dictionary = {
         href: '/services/bulk-industrial-collection',
       },
       { label: 'Cara Ia Berfungsi', href: '/#how-it-works' },
-      { label: 'Jejak & Kesan / Sijil', href: '/track-trace' },
     ],
     company: [
       { label: 'Tentang Kami', href: '/about' },
@@ -976,7 +975,7 @@ const bm: Dictionary = {
           'Sijil pemusnahan bersiri dikeluarkan bagi setiap aset atau kelompok — dikaitkan dengan peranti tertentu, bukan kenyataan generik',
           'Penjejakan rantaian jagaan mengikuti peranti dari kutipan hingga pemusnahan, jadi tiada apa yang tidak dikira di antaranya',
           'Tersedia sebagai permintaan berasingan untuk peranti tertentu, atau digabungkan dalam mana-mana kutipan',
-          'Sijil boleh diperoleh semula bila-bila masa melalui Jejak & Kesan',
+          'Sijil boleh diminta daripada pasukan kami pada bila-bila masa',
         ],
         takeaway:
           'Jika pengitar semula tidak dapat mengeluarkan sijil bersiri yang dikaitkan dengan peranti tertentu anda, anda tiada bukti data anda benar-benar dimusnahkan.',
@@ -1015,7 +1014,7 @@ const bm: Dictionary = {
           'Sijil pemusnahan disertakan bagi sebarang aset membawa data, bersiri dan dikaitkan dengan peranti tertentu yang dimusnahkan',
           'Dokumen kutipan dan pelupusan mematuhi DOE disimpan untuk rekod anda',
           'Dokumentasi diberikan pada masa kutipan atau sejurus selepasnya',
-          'Dokumentasi lampau boleh diperoleh semula bila-bila masa melalui Jejak & Kesan, bukan hanya pada masa kutipan',
+          'Dokumentasi lampau boleh diminta daripada pasukan kami, bukan hanya pada masa kutipan',
         ],
         takeaway:
           'Simpan sijil anda — ia adalah bukti pelupusan yang mematuhi dan didokumentasikan jika sesiapa bertanya.',
@@ -1519,7 +1518,7 @@ const bm: Dictionary = {
             question:
               'Bagaimana saya menyemak status kutipan atau meminta sijil?',
             answer:
-              'Gunakan Jejak & Kesan dengan nombor rujukan kutipan, jika ada. Jika tiada, terangkan kutipan anda supaya pasukan kami boleh mencari rekod dan mengesahkan dokumen yang tersedia.',
+              'Hubungi kami melalui WhatsApp atau e-mel dengan nombor rujukan kutipan, jika ada. Jika tiada, terangkan kutipan anda supaya pasukan kami boleh mencari rekod dan mengesahkan dokumen yang tersedia.',
           },
         ],
       },
@@ -1920,9 +1919,9 @@ const bm: Dictionary = {
               type: 'p-link',
               prefix:
                 'Bagi kutipan perniagaan dan perusahaan, sijil pemusnahan yang merangkumi aset yang dikutip tersedia atas permintaan. Kutipan individu tidak menerima sijil secara automatik, tetapi ia boleh diminta melalui ',
-              linkText: 'halaman permintaan sijil',
+              linkText: 'halaman hubungi kami',
               suffix: '.',
-              href: '/track-trace',
+              href: '/contact',
             },
           ],
         },

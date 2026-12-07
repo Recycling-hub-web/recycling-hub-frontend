@@ -153,48 +153,14 @@ const mockApi = async (
   });
 };
 
+// The status & certificates page is hidden for now (getStaticProps →
+// notFound); its handoff form comes back with it.
 for (const locale of ['en', 'bm']) {
-  test(`certificate request offers an honest editable handoff (${locale})`, async ({
-    page,
-  }) => {
-    await mockApi(page);
-    await page.addInitScript(() => {
-      window.open = (url) => {
-        sessionStorage.setItem('draft-url', String(url));
-        return null;
-      };
-    });
-    await page.goto(`${locale === 'bm' ? '/bm' : ''}/track-trace`);
-    await page.locator('#fullName').fill('Audit Example');
-    await page.locator('#email').fill('example@example.com');
-    await page.locator('#reference').fill('REF-123');
-    await page.locator('form button[type="submit"]').click();
-    await expect(
-      page.getByRole('status').filter({
-        hasText:
-          locale === 'en'
-            ? 'Nothing has been submitted'
-            : 'Tiada permintaan dihantar',
-      }),
-    ).toBeVisible();
-    await expect(page.locator('#fullName')).toBeEditable();
-    expect(
-      await page.evaluate(() => sessionStorage.getItem('draft-url')),
-    ).toContain('wa.me/');
-    const email = page.getByRole('link', {
-      name: locale === 'en' ? 'Continue by email' : 'Teruskan melalui e-mel',
-    });
-    await expect(email).toHaveAttribute('href', /mailto:.*REF-123/);
-    await page.locator('#reference').fill('REF-456');
-    await expect(email).toHaveAttribute('href', /REF-456/);
-    await expect(
-      page.getByLabel(
-        locale === 'en' ? 'Message to send' : 'Mesej untuk dihantar',
-      ),
-    ).toHaveValue(/REF-456/);
-    await expect(
-      page.getByRole('link', { name: 'Chat with us on WhatsApp' }),
-    ).toHaveCount(0);
+  test(`status & certificates page is hidden (${locale})`, async ({ page }) => {
+    const response = await page.goto(
+      `${locale === 'bm' ? '/bm' : ''}/track-trace`,
+    );
+    expect(response?.status()).toBe(404);
   });
 }
 

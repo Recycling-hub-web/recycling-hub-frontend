@@ -26,7 +26,6 @@ const STATIC_PATHS = [
   '/contact',
   '/request-pickup',
   '/request-quote',
-  '/track-trace',
   '/privacy',
   '/terms',
 ];

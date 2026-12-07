@@ -329,18 +329,19 @@ test('step validation uses the same localized error on blur and Continue', async
   expect(before).toBe(after);
 });
 
-test('status support is visible in navigation, reduced motion preserves drafts and old prototype is unpublished', async ({
+test('status page is hidden from navigation, reduced motion preserves drafts and old prototype is unpublished', async ({
   page,
 }) => {
   await anonymous(page);
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/request-pickup');
+  // The status & certificates page is hidden: no nav link, and 404.
   await expect(
     page
       .getByRole('navigation')
       .first()
-      .getByRole('link', { name: 'Collection status & certificates' }),
-  ).toBeVisible();
+      .getByRole('link', { name: /status/i }),
+  ).toHaveCount(0);
   await expect(page.locator('h1')).toHaveCSS('opacity', '1');
   await expect(page.locator('.animate-glow-pulse')).toHaveCSS(
     'animation-name',
