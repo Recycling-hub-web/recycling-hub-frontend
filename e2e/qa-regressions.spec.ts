@@ -20,7 +20,8 @@ test('public posts have server-rendered content and metadata; drafts return 404 
       content: 'QA body present before JavaScript runs.',
       excerpt: 'QA article description',
       meta_title: 'QA custom search title',
-      og_title: 'QA custom preview title',
+      cover_image: E2E_PHOTO,
+      cover_image_alt: 'QA cover',
       no_index: true,
       status: 'published',
     },
@@ -31,12 +32,16 @@ test('public posts have server-rendered content and metadata; drafts return 404 
     const response = await request.get(`/resources/blog/${slug}`);
     expect(response.status()).toBe(200);
     const html = await response.text();
-    expect(html).toContain('<title>QA custom search title</title>');
-    expect(html).toContain('content="QA custom preview title"');
+    expect(html).toContain(
+      '<title>QA custom search title | Recycling Hub</title>',
+    );
+    expect(html).toContain(
+      'property="og:title" content="QA custom search title"',
+    );
     expect(html).toContain('content="QA article description"');
     expect(html).toMatch(/name="robots" content="[^"]*noindex/);
     expect(html).toContain(`>${title}</h1>`);
-    expect(html).toContain('>QA body present before JavaScript runs.</p>');
+    expect(html).toContain('<p>QA body present before JavaScript runs.</p>');
     const changed = await request.patch(`/api/v1/blogs/${id}/`, {
       data: { status: 'draft' },
     });

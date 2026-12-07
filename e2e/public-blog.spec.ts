@@ -22,6 +22,75 @@ test.describe('Public blog', () => {
     await expect(link).toHaveAttribute('href', '/resources/blog');
   });
 
+  test('Blog and FAQ sit under the Resources menu, which is marked current on a post', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto('/resources/blog/5-tips-for-sorting-your-recyclables');
+    const nav = page.locator('nav').first();
+    const trigger = nav.getByRole('button', { name: 'Resources' });
+    await expect(trigger).toHaveClass(/text-brand-700/);
+
+    await trigger.hover();
+    const menu = nav.locator(
+      `[id="${await trigger.getAttribute('aria-controls')}"]`,
+    );
+    await expect(menu.getByRole('link', { name: /^Guides/ })).toHaveAttribute(
+      'href',
+      '/resources',
+    );
+    await expect(menu.getByRole('link', { name: /^FAQ/ })).toHaveAttribute(
+      'href',
+      '/faq',
+    );
+    const blogItem = menu.getByRole('link', { name: /^Blog/ });
+    await expect(blogItem).toHaveAttribute('aria-current', 'page');
+    await blogItem.click();
+    await expect(page).toHaveURL('/resources/blog');
+  });
+
+  test('the navbar fits at the narrowest desktop width in BM', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto('/bm/resources/blog');
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= window.innerWidth,
+      ),
+    ).toBe(true);
+    await expect(
+      page.locator('nav').first().getByRole('link', { name: 'Minta Kutipan' }),
+    ).toBeInViewport({ ratio: 1 });
+  });
+
+  test('the mobile menu lists Blog under Resources', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 800 });
+    await page.goto('/');
+    await page.getByRole('button', { name: 'Open menu' }).click();
+    const menu = page.locator('#public-mobile-menu');
+    await menu.getByRole('button', { name: 'Resources' }).click();
+    await menu.getByRole('link', { name: 'Blog' }).click();
+    await expect(page).toHaveURL('/resources/blog');
+  });
+
+  test('a post ends with cards for other posts, never itself', async ({
+    page,
+  }) => {
+    const slug = '5-tips-for-sorting-your-recyclables';
+    await page.goto(`/resources/blog/${slug}`);
+    const more = page.getByRole('region', { name: 'More articles' });
+    const cards = more.getByRole('listitem');
+    await expect(cards.first()).toBeVisible();
+    expect(await cards.count()).toBeLessThanOrEqual(3);
+    await expect(more.locator(`a[href="/resources/blog/${slug}"]`)).toHaveCount(
+      0,
+    );
+    await expect(
+      more.getByRole('link', { name: /view all articles/i }),
+    ).toHaveAttribute('href', '/resources/blog');
+  });
+
   test('lists published posts and renders one by its slug', async ({
     page,
   }) => {

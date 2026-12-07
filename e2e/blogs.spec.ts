@@ -1,221 +1,292 @@
-import type { APIRequestContext } from '@playwright/test';
-import { expect, test } from '@playwright/test';
-import path from 'path';
+import {
+  type APIRequestContext,
+  expect,
+  type Page,
+  test,
+} from '@playwright/test';
 
-import { loginAs } from './helpers/auth';
+import { apiLoginAs, loginAs } from './helpers/auth';
+import { attachPhoto, E2E_PHOTO, mockStorageUploads } from './helpers/storage';
 
 /**
- * Blog Posts — covers the admin/staff lifecycle built for this module
- * (components/features/blogs/). Shaped like categories.spec.ts (one
- * shared-access model, not contact.spec.ts), since admin and staff have
- * identical permissions here (verified live — staff could POST/DELETE
- * via curl — against BlogPostViewSet + IsStaffOrReadOnly). Delete is a
- * soft-archive (BlogPostViewSet.perform_destroy sets status=archived,
- * same spirit as Categories' is_active), and the edit form's Status
- * field doubles as the only way to republish — same pattern as
- * Categories' reactivate-via-status.
- *
- * Publishing now requires a category (BlogPostSerializer.validate,
- * added alongside the module-expansion pass) — both tests below seed a
- * `posts`-module category via the API before attempting to publish,
- * same as they'd need to in real use.
+ * Blog post editor (admin + staff) as a step form — basics → content →
+ * publishing & SEO → review — and what it produces on the public post
+ * page: canonical, Open Graph, JSON-LD (BlogPosting + BreadcrumbList +
+ * FAQPage), noindex and the sitemap. Delete is a soft-archive.
  */
 
 const uniqueTitle = (label: string) => `E2E Blog Post ${label} ${Date.now()}`;
 
-const seedPostsCategory = async (request: APIRequestContext, name: string) => {
-  const res = await request.post('/api/v1/categories/', {
-    data: { name, module: 'posts' },
-  });
-  expect(res.ok()).toBe(true);
-  return (await res.json()).id as string;
-};
+const select = (page: Page, field: string, label: string) =>
+  page.locator(`[data-field="${field}"] select`).selectOption({ label });
 
-test.describe('Admin blog posts', () => {
-  test('creates, edits content/category/status, then archives a post', async ({
+const cont = (page: Page) =>
+  page.getByRole('button', { name: 'Continue', exact: true }).click();
+
+const stepHeading = (page: Page, name: string) =>
+  expect(page.getByRole('heading', { level: 2, name })).toBeVisible();
+
+const steps = (page: Page) =>
+  page.getByRole('navigation', { name: 'Blog post steps' });
+
+const archive = (request: APIRequestContext, id: string) =>
+  request.delete(`/api/v1/blogs/${id}/`);
+
+test.describe('Blog editor', () => {
+  test('admin writes a BM post through every step and it goes live with structured data', async ({
     page,
   }) => {
-    const title = uniqueTitle('Main');
-    const updatedTitle = `${title} Updated`;
-
+    const title = uniqueTitle('Steps');
+    await mockStorageUploads(page);
     await loginAs(page, 'admin');
-    const categoryId = await seedPostsCategory(
-      page.request,
-      uniqueTitle('Category'),
+    await page.goto('/admin/blogs/create');
+
+    // Continue checks only this step.
+    await stepHeading(page, 'Basics');
+    await cont(page);
+    await expect(page.locator('[data-field="title"] input')).toHaveAttribute(
+      'aria-invalid',
+      'true',
     );
-    await page.goto('/admin/blogs');
+    await stepHeading(page, 'Basics');
 
-    // Create: validation error stays on the page and shows inline
-    // errors — never navigates away.
-    await page.getByRole('link', { name: /new post/i }).click();
-    await page.getByRole('button', { name: 'Create post' }).click();
-    await expect(page.getByText('Title is required.')).toBeVisible();
-    await expect(page.getByText('Content is required.')).toBeVisible();
-
+    // Slug follows the title until edited by hand.
     await page.locator('[data-field="title"] input').fill(title);
-    await page
-      .locator('[data-field="content"] textarea')
-      .fill('Original body text.');
-
-    // Cover image reuses Storage Files' presigned-upload flow — this
-    // dev environment has no real storage configured, so the request
-    // fails with the backend's own graceful error, surfaced inline here
-    // exactly like storage-files.spec.ts asserts for the standalone
-    // upload modal.
-    await page
-      .locator('#cover-image-input')
-      .setInputFiles(path.join(__dirname, 'fixtures/sample-upload.txt'));
-    await expect(
-      page.getByText(
-        /failed to generate upload urls|storage configuration|storage isn't configured/i,
-      ),
-    ).toBeVisible();
-
-    await page.getByRole('button', { name: 'Create post' }).click();
-
-    // Create action navigates to the new record's details page, with
-    // the confirmation shown on arrival there. New posts are always
-    // created as Draft (the model default) — Status only becomes
-    // editable on the edit form.
-    await expect(page).toHaveURL(/\/admin\/blogs\/(?!create)[^/]+$/);
-    await expect(page.getByText(/post created/i)).toBeVisible();
-    await expect(page.getByRole('heading', { name: title })).toBeVisible();
-    await expect(page.getByText('Draft', { exact: true })).toBeVisible();
-
-    // Edit: Save has nothing to do until a field actually differs from
-    // what was loaded — disabled on arrival, not just while submitting.
-    await page.getByRole('button', { name: 'Actions' }).click();
-    await page.getByRole('menuitem', { name: 'Edit' }).click();
-    await expect(page).toHaveURL(/\/edit$/);
-
-    const saveButton = page.getByRole('button', { name: 'Save changes' });
-    await expect(saveButton).toBeDisabled();
-
-    await page.locator('[data-field="title"] input').fill(updatedTitle);
-    await page
-      .locator('[data-field="content"] textarea')
-      .fill('Updated body text.');
-    // Publishing requires a category — see BlogPostSerializer.validate.
-    await page
-      .locator('[data-field="category"] select')
-      .selectOption(categoryId);
-    await page
-      .locator('[data-field="status"] select')
-      .selectOption('published');
-    // The module-expansion fields: content type, difficulty, visibility,
-    // location and featured toggle.
-    await page
-      .locator('[data-field="content_type"] select')
-      .selectOption('guide');
-    await page
-      .locator('[data-field="difficulty_level"] select')
-      .selectOption('beginner');
-    await page.locator('[data-field="location"] input').fill('Klang Valley');
-    // SettingToggleInput's checkbox is visually hidden (sr-only) behind
-    // its own switch UI — click the switch-row label that wraps it
-    // instead (not the field's own outer label, hence .last()).
-    await page.locator('[data-field="is_featured"] label').last().click();
-    await expect(saveButton).toBeEnabled();
-    await saveButton.click();
-
-    // Update/edit action: navigates to the record's details page, with
-    // the confirmation shown on arrival there.
-    await expect(page).toHaveURL(/\/admin\/blogs\/(?!create)[^/]+$/);
-    await expect(page.getByText(/post updated/i)).toBeVisible();
-    await expect(
-      page.getByRole('heading', { name: updatedTitle }),
-    ).toBeVisible();
-    await expect(
-      page.getByText('Published', { exact: true }).first(),
-    ).toBeVisible();
-    // Publishing sets published_at server-side — no longer "Not
-    // published yet".
-    await expect(page.getByText('Not published yet')).not.toBeVisible();
-    // The module-expansion fields all round-tripped onto the details page.
-    await expect(page.getByText('Guide', { exact: true })).toBeVisible();
-    await expect(page.getByText('Beginner', { exact: true })).toBeVisible();
-    await expect(page.getByText('Featured', { exact: true })).toBeVisible();
-    await expect(page.getByText('Klang Valley')).toBeVisible();
-
-    // The category can't be deleted while a post still references it —
-    // CategoryViewSet.perform_destroy's existing collection_requests
-    // guard, extended to blog_posts alongside this module expansion.
-    const blockedDelete = await page.request.delete(
-      `/api/v1/categories/${categoryId}/`,
+    const expectedSlug = title.toLowerCase().replace(/\s+/g, '-');
+    await expect(page.locator('[data-field="slug"] input')).toHaveValue(
+      expectedSlug,
     );
-    expect(blockedDelete.status()).toBe(400);
+    await select(page, 'language', 'Bahasa Malaysia');
+    await select(page, 'category', 'Data security');
+    await select(page, 'content_type', 'How-to');
+    await cont(page);
 
-    // Archive (soft-delete): a secondary action launched from the
-    // details page stays put and refetches, showing the new state in
-    // place rather than navigating away.
-    await page.getByRole('button', { name: 'Actions' }).click();
-    await page.getByRole('menuitem', { name: 'Archive' }).click();
-    await page.getByRole('button', { name: 'Archive', exact: true }).click();
-    await expect(page.getByText(/post archived/i)).toBeVisible();
-    await expect(page.getByText('Archived', { exact: true })).toBeVisible();
-
-    // Reactivating (republishing) is only ever possible through the
-    // edit form's Status field — there's no separate restore action.
-    await page.getByRole('button', { name: 'Actions' }).click();
-    await page.getByRole('menuitem', { name: 'Edit' }).click();
-    const statusField = page.locator('[data-field="status"] select');
-    await expect(statusField).toHaveValue('archived');
-    await expect(saveButton).toBeDisabled();
-    await statusField.selectOption('published');
-    await expect(saveButton).toBeEnabled();
-    await saveButton.click();
+    await stepHeading(page, 'Content');
+    await cont(page);
     await expect(
-      page.getByText('Published', { exact: true }).first(),
+      page
+        .locator('[data-field="cover_image"]')
+        .getByText('Add a cover image.'),
     ).toBeVisible();
+    await attachPhoto(page.locator('[data-field="cover_image"]'));
+    await expect(
+      page.getByRole('button', { name: 'Remove cover image' }),
+    ).toBeVisible();
+    await page
+      .locator('[data-field="cover_image_alt"] input')
+      .fill('Komputer riba lama');
+    await page
+      .locator('[data-field="excerpt"] textarea')
+      .fill('Ringkasan pendek.');
+    // Rich text: a heading, then a paragraph with bold text.
+    await page.locator('[data-field="content"] [role="textbox"]').click();
+    await page.getByRole('button', { name: 'Heading', exact: true }).click();
+    await page.keyboard.type('Tajuk bahagian');
+    await page.keyboard.press('Enter');
+    await page.keyboard.type('Isi artikel tentang ');
+    await page.getByRole('button', { name: 'Bold', exact: true }).click();
+    await page.keyboard.type('pemusnahan data diperakui');
+    await page.getByRole('button', { name: 'Add question' }).click();
+    await page
+      .getByLabel('Question', { exact: true })
+      .fill('Adakah ia selamat?');
+    await page.getByLabel('Answer', { exact: true }).fill('Ya, diperakui.');
+    await cont(page);
 
-    // Clean up so repeated runs don't pile up. The category itself is
-    // left as harmless residue rather than deleted — the post is only
-    // archived, not actually removed, so it still references this
-    // category and the delete-blocked-while-in-use guard
-    // (CategoryViewSet.perform_destroy) would correctly reject it.
-    const postId = page.url().split('/').pop() as string;
-    await page.request.delete(`/api/v1/blogs/${postId}/`);
+    await stepHeading(page, 'Publishing & SEO');
+    await select(page, 'status', 'Published');
+    await page.locator('[data-field="meta_title"] input').fill('Tajuk carian');
+    await expect(page.getByText('12 / 60')).toBeVisible();
+    await cont(page);
+
+    // Review shows each step with an Edit link back to it.
+    await stepHeading(page, 'Review');
+    await expect(
+      page.getByText(`/resources/blog/${expectedSlug}`),
+    ).toBeVisible();
+    await expect(page.getByText('1 questions')).toBeVisible();
+    await page.getByRole('button', { name: 'Edit basics' }).click();
+    await stepHeading(page, 'Basics');
+    await steps(page)
+      .getByRole('button', { name: /Review/ })
+      .click();
+    await stepHeading(page, 'Review');
+
+    const saved = page.waitForResponse(
+      (r) =>
+        r.url().endsWith('/api/v1/blogs/') && r.request().method() === 'POST',
+    );
+    await page.getByRole('button', { name: 'Create post' }).click();
+    const post = await (await saved).json();
+    await expect(page).toHaveURL(new RegExp(`/admin/blogs/${post.id}$`));
+
+    try {
+      expect(post).toMatchObject({
+        slug: expectedSlug,
+        language: 'bm',
+        content_type: 'how_to',
+        status: 'published',
+        cover_image_alt: 'Komputer riba lama',
+        content:
+          '<h2>Tajuk bahagian</h2><p>Isi artikel tentang <strong>pemusnahan data diperakui</strong></p>',
+        faqs: [{ question: 'Adakah ia selamat?', answer: 'Ya, diperakui.' }],
+      });
+      expect(post.published_at).toBeTruthy();
+
+      // Public page: canonical at its own-language URL, JSON-LD built
+      // from the post, FAQ and the pickup / quote buttons.
+      const url = `https://recyclinghub.eco/bm/resources/blog/${expectedSlug}`;
+      const html = await (
+        await page.request.get(`/bm/resources/blog/${expectedSlug}`)
+      ).text();
+      expect(html).toContain(`<link rel="canonical" href="${url}"/>`);
+      expect(html).toContain('<title>Tajuk carian | Recycling Hub</title>');
+      expect(html).toContain(
+        '<h2>Tajuk bahagian</h2><p>Isi artikel tentang <strong>pemusnahan data diperakui</strong></p>',
+      );
+      const ld = JSON.parse(
+        /<script id="blog-post-schema"[^>]*>(.*?)<\/script>/s.exec(html)?.[1] ??
+          '{}',
+      );
+      const types = ld['@graph'].map(
+        (node: { '@type': string }) => node['@type'],
+      );
+      expect(types).toEqual([
+        'Organization',
+        'BlogPosting',
+        'BreadcrumbList',
+        'FAQPage',
+      ]);
+      expect(ld['@graph'][1]).toMatchObject({ inLanguage: 'ms-MY', url });
+      expect(ld['@graph'][0]).toMatchObject({
+        legalName: 'RECYCLING HUB SDN. BHD.',
+        telephone: '+60-11-6766-3035',
+      });
+
+      await page.context().clearCookies();
+      await page.goto(`/bm/resources/blog/${expectedSlug}`);
+      await expect(page.getByText('Adakah ia selamat?')).toBeVisible();
+      await expect(
+        page.locator('article').getByRole('link', { name: 'Minta kutipan' }),
+      ).toBeVisible();
+      await expect(page.getByText('Kemas kini terakhir')).toBeVisible();
+
+      // Hide from search engines → noindex, no JSON-LD, not in sitemap.
+      await apiLoginAs(page.request, 'admin');
+      await page.request.patch(`/api/v1/blogs/${post.id}/`, {
+        data: { no_index: true },
+      });
+      const hidden = await (
+        await page.request.get(`/bm/resources/blog/${expectedSlug}`)
+      ).text();
+      expect(hidden).toMatch(/name="robots" content="[^"]*noindex/);
+      expect(hidden).not.toContain('id="blog-post-schema"');
+      const sitemap = await (await page.request.get('/sitemap.xml')).text();
+      expect(sitemap).not.toContain(expectedSlug);
+    } finally {
+      await archive(page.request, post.id);
+    }
   });
-});
 
-test.describe('Staff blog posts', () => {
-  test('has the same create/edit/archive access as admin', async ({ page }) => {
-    const title = uniqueTitle('Staff');
-
-    await loginAs(page, 'qaStaff');
-    const categoryId = await seedPostsCategory(
-      page.request,
-      uniqueTitle('Staff Category'),
-    );
-    await page.goto('/staff/blogs');
-
-    await page.getByRole('link', { name: /new post/i }).click();
-    await page.locator('[data-field="title"] input').fill(title);
-    await page.locator('[data-field="content"] textarea').fill('Body text.');
-    await page.getByRole('button', { name: 'Create post' }).click();
-
-    await expect(page).toHaveURL(/\/staff\/blogs\/(?!create)[^/]+$/);
-    await expect(page.getByText(/post created/i)).toBeVisible();
-
-    const postId = page.url().split('/').pop() as string;
-
-    // Staff can publish content too — no admin-only restriction on this
-    // module, unlike contact messages. Publishing requires a category
-    // (BlogPostSerializer.validate).
-    const patchResponse = await page.request.patch(`/api/v1/blogs/${postId}/`, {
-      data: { status: 'published', category: categoryId },
+  test('edit: Save re-checks every step and lands on the first problem; nothing changed means nothing to save', async ({
+    page,
+  }) => {
+    await loginAs(page, 'admin');
+    const created = await page.request.post('/api/v1/blogs/', {
+      data: { title: uniqueTitle('Edit'), content: 'Draft body.' },
     });
-    expect(patchResponse.ok()).toBe(true);
-    const patched = await patchResponse.json();
-    expect(patched.published_at).not.toBeNull();
+    const { id } = await created.json();
+    try {
+      await page.goto(`/admin/blogs/${id}/edit`);
+      await steps(page)
+        .getByRole('button', { name: /Review/ })
+        .click();
+      await stepHeading(page, 'Review');
+      await expect(
+        page.getByRole('button', { name: 'Save changes' }),
+      ).toBeDisabled();
 
-    // And can archive it — soft delete, same as admin. There's no
-    // hard-delete endpoint for posts, so this row stays as harmless
-    // archived residue, same spirit as Categories' leftover inactive
-    // test rows.
-    const deleteResponse = await page.request.delete(
-      `/api/v1/blogs/${postId}/`,
-    );
-    expect(deleteResponse.status()).toBe(204);
+      await page.getByRole('button', { name: 'Edit publishing & seo' }).click();
+      await page.locator('[data-field="meta_title"] input').fill('Changed');
+      await steps(page)
+        .getByRole('button', { name: /Review/ })
+        .click();
+      await page.getByRole('button', { name: 'Save changes' }).click();
+
+      // No cover, alt text or excerpt yet → back to Content.
+      await stepHeading(page, 'Content');
+      await expect(
+        page
+          .locator('[data-field="cover_image"]')
+          .getByText('Add a cover image.'),
+      ).toBeVisible();
+      expect(page.url()).toContain(`/admin/blogs/${id}/edit`);
+    } finally {
+      await archive(page.request, id);
+    }
+  });
+
+  test('staff can save an edit through the same form', async ({ page }) => {
+    await loginAs(page, 'qaStaff');
+    const created = await page.request.post('/api/v1/blogs/', {
+      data: {
+        title: uniqueTitle('Staff'),
+        content: 'Body.',
+        excerpt: 'Summary.',
+        cover_image: E2E_PHOTO,
+        cover_image_alt: 'Alt',
+      },
+    });
+    const { id } = await created.json();
+    try {
+      await page.goto(`/staff/blogs/${id}/edit`);
+      await steps(page)
+        .getByRole('button', { name: /Publishing/ })
+        .click();
+      await select(page, 'status', 'Published');
+      await steps(page)
+        .getByRole('button', { name: /Review/ })
+        .click();
+      await page.getByRole('button', { name: 'Save changes' }).click();
+      await expect(page).toHaveURL(new RegExp(`/staff/blogs/${id}$`));
+      const post = await (
+        await page.request.get(`/api/v1/blogs/${id}/`)
+      ).json();
+      expect(post.status).toBe('published');
+      expect(post.published_at).toBeTruthy();
+    } finally {
+      await archive(page.request, id);
+    }
+  });
+
+  test('unsafe HTML in a post body never reaches the public page', async ({
+    page,
+  }) => {
+    await apiLoginAs(page.request, 'admin');
+    const created = await page.request.post('/api/v1/blogs/', {
+      data: {
+        title: uniqueTitle('Unsafe'),
+        content:
+          '<p>Safe text</p><script>window.pwned=1</script><img src=x onerror="window.pwned=1"><p><a href="javascript:window.pwned=1">x</a></p>',
+        excerpt: 'Summary.',
+        cover_image: E2E_PHOTO,
+        cover_image_alt: 'Alt',
+        status: 'published',
+      },
+    });
+    const post = await created.json();
+    try {
+      await page.context().clearCookies();
+      await page.goto(`/resources/blog/${post.slug}`);
+      await expect(
+        page.locator('article').getByText('Safe text'),
+      ).toBeVisible();
+      const html = await page.locator('article .rich-text').innerHTML();
+      expect(html).not.toMatch(/script|onerror|javascript:|<img/);
+      expect(await page.evaluate(() => 'pwned' in window)).toBe(false);
+    } finally {
+      await apiLoginAs(page.request, 'admin');
+      await archive(page.request, post.id);
+    }
   });
 });

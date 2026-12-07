@@ -35,22 +35,22 @@ const en = {
     home: {
       title: 'E-waste recycling Malaysia | Free pickup | Recycling Hub',
       description:
-        'E-waste recycling Malaysia: free pickup in Klang Valley, a minimum of 3 devices and instant DuitNow payment for households. Request your collection today.',
+        'Recycle electronics and home appliances: free home pickup in the Klang Valley for 3+ items, instant DuitNow payment, business collection across Malaysia.',
     },
     services: {
       title: 'E-waste collection services | Recycling Hub',
       description:
-        'E-waste collection services in Klang Valley: free household pickup for 3+ devices, bulk collection and certified data destruction. Request a quote.',
+        'Electronics and home appliance collection: free Klang Valley home pickup for 3+ items, business collection across Malaysia, certified data destruction.',
     },
     faq: {
       title: 'E-waste recycling FAQ | Recycling Hub',
       description:
-        'E-waste recycling FAQ: accepted devices, free pickup for at least 3 devices and instant DuitNow payment in Klang Valley. Read answers and request pickup.',
+        'E-waste FAQ: electronics and home appliances we accept, free Klang Valley home pickup for 3+ items, business collection across Malaysia.',
     },
     quote: {
       title: 'E-waste pickup quote | Recycling Hub',
       description:
-        'Get an e-waste pickup quote for bulk collection and certified data destruction in Klang Valley. Household pickup is free for 3+ devices. WhatsApp us.',
+        'Get a quote for business e-waste collection across Malaysia and certified data destruction. Home pickup in the Klang Valley is free for 3+ items.',
     },
   },
 
@@ -69,6 +69,23 @@ const en = {
     services: 'Services',
     solutions: 'Solutions',
     resources: 'Resources',
+    blog: 'Blog',
+    faq: 'FAQ',
+    resourceItems: {
+      guides: {
+        title: 'Guides',
+        summary:
+          'DOE registration, SW110 compliance and data destruction, explained.',
+      },
+      blog: {
+        title: 'Blog',
+        summary: 'Recycling tips, news and stories from our team.',
+      },
+      faq: {
+        title: 'FAQ',
+        summary: 'Quick answers on pickups, payment and documents.',
+      },
+    },
     viewAllServices: 'View All Services',
     viewAllSolutions: 'View All Solutions',
   },
@@ -77,7 +94,8 @@ const en = {
     generalEnquiries: 'General enquiries',
     partnerships: 'Partnerships',
 
-    tagline: 'Doorstep e-waste pickup in Klang Valley.',
+    tagline:
+      'Home pickup in the Klang Valley · Business collection across Malaysia',
     servicesHeading: 'Services',
     companyHeading: 'Company',
     legalHeading: 'Legal',
@@ -88,7 +106,6 @@ const en = {
         href: '/services/bulk-industrial-collection',
       },
       { label: 'How It Works', href: '/#how-it-works' },
-      { label: 'Track & Trace / Certificates', href: '/track-trace' },
     ],
     company: [
       { label: 'About Us', href: '/about' },
@@ -110,33 +127,76 @@ const en = {
       eyebrow: 'What we accept',
       headline: 'What can I recycle?',
       subtext:
-        'Tell us what you have and its condition. Household pickup in Klang Valley is free with at least 3 devices, and you are paid instantly via DuitNow.',
+        "We accept a wide range of electronic and electrical items and make sure they're processed responsibly.",
       categories: [
         {
-          title: 'Phones & tablets',
-          items: ['Smartphones', 'Tablets', 'Small personal gadgets'],
+          title: 'Mobile Devices',
+          description: 'Smartphones, feature phones, and accessories',
+          items: [
+            'iPhone & Android phones',
+            'Phone chargers & cases',
+            'Bluetooth devices',
+          ],
         },
         {
-          title: 'Laptops & computers',
-          items: ['Laptops', 'Desktop computers', 'Hard drives'],
+          title: 'Computers',
+          description: 'Laptops, desktops, and peripherals',
+          items: [
+            'Laptops & desktops',
+            'Keyboards & mice',
+            'Cables & adapters',
+          ],
         },
         {
-          title: 'Monitors & screens',
-          items: ['Computer monitors', 'Screens and displays'],
+          title: 'Business & Office Equipment',
+          description: 'All types of business and office equipment',
+          items: [
+            'Servers',
+            'Printers',
+            'Photocopiers',
+            'Modems',
+            'Routers',
+            'Receivers',
+            'Audio equipment',
+            'Industrial electronics',
+          ],
         },
         {
-          title: 'Office IT equipment',
-          items: ['Office IT equipment', 'Servers (business collection)'],
+          title: 'Displays',
+          description: 'Monitors, TVs, and screen devices',
+          items: ['Computer monitors', 'TVs', 'Projectors'],
+        },
+        {
+          title: 'Storage Devices',
+          description: 'Hard drives, SSDs, and memory cards',
+          items: [
+            'Internal & external drives',
+            'USB flash drives',
+            'Memory cards',
+          ],
+        },
+        {
+          title: 'Home Appliances',
+          description: 'All types of home electrical appliances',
+          items: [
+            'Microwaves',
+            'Blenders',
+            'Kettles',
+            'Fans',
+            'Vacuum cleaners',
+            'Irons and more',
+          ],
         },
       ],
       askFirst: {
-        title: 'Not sure? Ask us first',
-        body: 'Chargers and cables, batteries, damaged devices, appliances or anything not listed here: send us a photo on WhatsApp and the team will confirm before pickup.',
+        title: 'Not sure about an item?',
+        body: "Send us a photo on WhatsApp and we'll confirm before pickup.",
         cta: 'Send a photo on WhatsApp',
       },
       facts: [
-        'Free pickup with 3+ devices',
-        'Klang Valley',
+        'Free home pickup for 3+ items',
+        'Homes in the Klang Valley',
+        'Businesses across Malaysia',
         'Instant DuitNow payment',
         'DOE-registered',
       ],
@@ -144,10 +204,14 @@ const en = {
     },
 
     serviceArea: {
-      heading: 'E-waste pickup in Klang Valley',
+      heading: 'E-waste pickup in the Klang Valley',
       description:
-        'Ask about pickup in Kuala Lumpur, Petaling Jaya, Shah Alam, Subang Jaya, Klang, Puchong, Cheras, Cyberjaya and Putrajaya. Share your address so we can confirm collection access and timing.',
-      householdLink: 'Explore doorstep e-waste collection',
+        'Ask about home pickup in Kuala Lumpur, Petaling Jaya, Shah Alam, Subang Jaya, Klang, Puchong, Cheras, Cyberjaya and Putrajaya. Share your address so we can confirm collection access and timing.',
+      businessOutside: {
+        text: 'Business outside the Klang Valley? We collect across Malaysia — ',
+        link: 'request a quote',
+      },
+      householdLink: 'Explore doorstep e-waste collection for homes',
       businessLink: 'Arrange bulk e-waste collection',
       quoteLink: 'Request an e-waste pickup quote',
     },
@@ -158,7 +222,7 @@ const en = {
       headlineSuffix: '',
       imageAlt: 'Old televisions and electronic equipment on shelves',
       subheadline:
-        'E-waste recycling Malaysia starts at your doorstep. Recycling Hub offers free e-waste pickup in Klang Valley with a minimum of 3 devices and instant DuitNow payment for households. Businesses can arrange bulk collection, certified data destruction and compliance documents.',
+        'E-waste recycling Malaysia starts at your doorstep. Recycling Hub offers free home pickup in the Klang Valley for at least 3 items, with instant DuitNow payment. Businesses across Malaysia can arrange bulk collection, certified data destruction and compliance documents.',
       cta: 'Book Pickup',
       // TODO: replace with a real figure once available
       statCardLabel: 'Coming soon',
@@ -168,19 +232,19 @@ const en = {
     },
 
     trustStrip: {
-      label: 'Pickup options for households and businesses',
+      label: 'Pickup options for homes and businesses',
       stats: [
         {
           value: 'Free',
-          label: 'Household pickup in Klang Valley',
+          label: 'Home pickup in the Klang Valley',
         },
         {
-          value: '3 devices',
-          label: 'Minimum per household pickup',
+          value: '3 items',
+          label: 'Minimum per home pickup',
         },
         {
           value: 'DuitNow',
-          label: 'Instant household payment',
+          label: 'Instant payment for homes',
         },
         {
           value: 'Business',
@@ -239,12 +303,12 @@ const en = {
         {
           icon: 'plug',
           title: 'Clearing out a phone or laptop?',
-          body: 'Request collection for your old electronics with a minimum of 3 devices. Share the device type and condition so the team can discuss what you have before pickup.',
+          body: 'Request collection for your old electronic and electrical items with a minimum of 3 items. Share the item types and condition so the team can discuss what you have before pickup.',
         },
         {
           icon: 'shield',
           title: 'Retiring office equipment?',
-          body: 'Tell us your equipment types, estimated volume and collection address. Business pickup is quoted separately from free household collection.',
+          body: 'Tell us your equipment types, estimated volume and collection address anywhere in Malaysia. Business pickup is quoted separately from free home collection.',
         },
         {
           icon: 'lock',
@@ -279,7 +343,7 @@ const en = {
           'Certified data destruction with a serialized certificate',
           'Full chain-of-custody from pickup to processing',
           'ESG-ready diversion report for your sustainability records',
-          'Instant DuitNow payment for individual pickups',
+          'Instant DuitNow payment for home pickups',
           'A dedicated team that handles bulk collection for you',
         ],
       },
@@ -295,12 +359,12 @@ const en = {
         {
           label: 'Book & Schedule',
           headline:
-            'Book a pickup in under a minute — for 3 devices or a hundred.',
+            'Book a pickup in under a minute — for 3 items or a hundred.',
           checklist: [
             'Online form or WhatsApp booking',
-            'Flexible slots for households and offices',
+            'Flexible slots for homes and offices',
             'Bulk collection scheduled around your operations',
-            'No account or contract required for individuals',
+            'No account or contract required for homes',
             'Confirmation sent immediately after booking',
           ],
           // TODO: replace with real client quote
@@ -316,7 +380,7 @@ const en = {
           headline: 'Licensed collection, tracked from the moment we arrive.',
           checklist: [
             'DOE-registered, SW110-compliant collection team',
-            'Doorstep pickup for individuals in Klang Valley, on-site for businesses',
+            'Doorstep pickup for homes in the Klang Valley, on-site for businesses across Malaysia',
             'Every collected item logged at pickup',
             'Secure transport to our processing facility',
             'No device left unaccounted for',
@@ -367,20 +431,19 @@ const en = {
         },
         {
           label: 'Get Paid',
-          headline:
-            'Individuals get paid the moment their devices are collected.',
+          headline: 'Homes get paid the moment their items are collected.',
           checklist: [
             'Instant DuitNow payment on collection',
             'No waiting period or manual payout request',
             'Payment confirmed before our team leaves',
             'No hidden deductions',
-            'Works for 3 devices or a full clear-out',
+            'Works for 3 items or a full clear-out',
           ],
           // TODO: replace with real client quote
           quote:
             'I had a drawer full of old phones. Payment landed in DuitNow before the pickup team even left.',
           authorInitials: 'HS',
-          authorLabel: 'Household Seller',
+          authorLabel: 'Home Seller',
           authorRole: 'Petaling Jaya',
           mockupLabel: 'DuitNow Payment Confirmation',
         },
@@ -440,7 +503,7 @@ const en = {
             },
             {
               bold: 'Pick a convenient time',
-              rest: ' for doorstep collection in Klang Valley',
+              rest: ' for doorstep collection in the Klang Valley',
             },
             { bold: 'No account required', rest: ' to book a pickup' },
           ],
@@ -448,11 +511,11 @@ const en = {
         {
           number: '02',
           title: 'We Collect',
-          subtitle: 'Free, minimum 3 devices',
+          subtitle: 'Free, minimum 3 items',
           bullets: [
             { bold: 'Our team comes to you', rest: ' at the scheduled time' },
             {
-              bold: 'All personal devices accepted',
+              bold: 'All your accepted items',
               rest: ' in one visit',
             },
             { bold: 'No cost to you', rest: ' — collection is always free' },
@@ -469,7 +532,7 @@ const en = {
             },
             { bold: 'No waiting period', rest: ' or manual payout request' },
             {
-              bold: 'Your devices are recycled',
+              bold: 'Your items are recycled',
               rest: ' through certified channels',
             },
           ],
@@ -479,15 +542,15 @@ const en = {
 
     splitHero: {
       individual: {
-        badge: 'For Individuals',
+        badge: 'For Homes',
         headline: 'Free E-Waste Pickup You Can Trust.',
         description:
-          'Recycling Hub picks up your old phones, laptops, and gadgets for free across Klang Valley — DOE-registered and fully documented, with instant payment via DuitNow the moment we collect.',
+          'Recycling Hub picks up your old phones, laptops, home appliances and other electronic and electrical items for free across the Klang Valley — DOE-registered and fully documented, with instant payment via DuitNow the moment we collect.',
         features: [
-          'Free doorstep pickup in Klang Valley',
+          'Free doorstep pickup in the Klang Valley',
           'Instant DuitNow payment',
           'DOE-registered and fully documented',
-          'Minimum 3 devices, no paperwork',
+          'Minimum 3 items, no paperwork',
         ],
         cta: 'Book Pickup',
         ctaHref: '/request-pickup',
@@ -513,17 +576,17 @@ const en = {
       headline: 'Two Paths. One Compliant Recycling Partner.',
       models: [
         {
-          badge: 'For Individuals',
+          badge: 'For Homes',
           name: 'Recycle & Get Paid',
           price: 'Free',
           period: 'pickup + instant payout',
           description:
-            "No cost, no catch — individual pickup has always been free, and your DuitNow payout lands the moment we collect. That's the entire pricing story.",
+            "No cost, no catch — home pickup has always been free, and your DuitNow payout lands the moment we collect. That's the entire pricing story.",
           features: [
-            '$0 to you — always free for individuals',
+            '$0 to you — always free for homes',
             'Paid instantly via DuitNow at collection',
             'No hidden fees or deductions',
-            'Minimum 3 devices per pickup',
+            'Minimum 3 items per pickup',
           ],
           cta: 'Recycle & Get Paid',
           ctaHref: '/contact',
@@ -548,7 +611,7 @@ const en = {
         },
       ],
       footnote:
-        'Individual pickup is always free across Klang Valley — bulk and enterprise pricing is confirmed after a quick assessment of your volume.',
+        'Home pickup is always free across the Klang Valley — business collection across Malaysia is priced after a quick assessment of your volume.',
     },
 
     b2bSection: {
@@ -600,19 +663,19 @@ const en = {
       headlineAccent: 'a pickup',
       items: [
         {
-          question: 'How many devices do I need for pickup?',
+          question: 'Is pickup free, and is there a minimum?',
           answer:
-            'Household pickup in Klang Valley is free when you have at least 3 devices. Have fewer? Contact the team to discuss your options.',
+            'Home pickup in the Klang Valley is free for at least 3 items. Business collections are quoted separately.',
         },
         {
-          question: 'When is household payment made?',
+          question: 'When is payment made for home pickups?',
           answer:
-            'Payment is made instantly via DuitNow when we collect your household electronics. Discuss your devices with the team before pickup; business collections are quote-based.',
+            'Payment is made instantly via DuitNow when we collect your items from your home. Discuss your items with the team before pickup; business collections are quote-based.',
         },
         {
-          question: 'Unsure whether your electronics can be collected?',
+          question: 'What do you accept?',
           answer:
-            'Share the device types and condition with the team. Our full FAQ explains accepted devices, collection arrangements and business documentation.',
+            "We accept a wide range of electronic and electrical items in six categories: mobile devices, computers, business & office equipment, displays (including TVs), storage devices, and home appliances such as microwaves, kettles, fans and vacuum cleaners. Not sure about an item? Send a photo on WhatsApp and we'll confirm before pickup.",
         },
       ],
       seeMoreLabel: 'See all e-waste recycling FAQs',
@@ -623,30 +686,30 @@ const en = {
       eyebrow: 'Ready When You Are',
       headline: 'Free Pickup for You. Certified Disposal for Your Business.',
       subtext:
-        "Whether it's 3 old devices or a warehouse of retired equipment, Recycling Hub handles the collection, the certificates, and the paperwork. Request a bulk quote or WhatsApp us — either way, you'll have an answer within 24 hours.",
+        "Whether it's 3 old items or a warehouse of retired equipment, Recycling Hub handles the collection, the certificates, and the paperwork. Request a bulk quote or WhatsApp us — either way, you'll have an answer within 24 hours.",
       cta: 'Request Bulk Quote',
       ctaHref: '/request-quote?service=bulk-industrial-collection',
       whatsapp: 'WhatsApp Us',
-      note: 'No commitment required · Quote within 24 hours · Individual pickup always free',
+      note: 'No commitment required · Quote within 24 hours · Home pickup always free',
     },
   },
 
   services: {
     pageMeta: {
       'collection-pickup': {
-        title: 'Household e-waste pickup | Recycling Hub',
+        title: 'Home e-waste pickup | Recycling Hub',
         description:
-          'Free household e-waste pickup in Klang Valley for at least 3 devices, with instant DuitNow payment. Share a device list on WhatsApp to arrange collection.',
+          'Free home pickup in the Klang Valley for at least 3 electronic or electrical items, with instant DuitNow payment. Share a list on WhatsApp to arrange it.',
       },
       'bulk-industrial-collection': {
         title: 'Bulk e-waste collection Malaysia | Recycling Hub',
         description:
-          'Arrange bulk e-waste collection in Klang Valley for office IT equipment. Discuss data destruction and documents with the team. Request a quote on WhatsApp.',
+          'Arrange bulk e-waste collection across Malaysia for business and office equipment. Discuss data destruction and documents with us. Request a quote.',
       },
       'certified-data-destruction': {
         title: 'Certified data destruction Malaysia | Recycling Hub',
         description:
-          'Request certified data destruction for business devices in Klang Valley. Confirm handling and documentation before collection. Contact us on WhatsApp.',
+          'Request certified data destruction for business devices across Malaysia. Confirm handling and documentation before collection. Contact us on WhatsApp.',
       },
       'esg-reporting': {
         title: 'E-waste collection records | Recycling Hub',
@@ -654,14 +717,14 @@ const en = {
           'Ask about e-waste collection records for your business sustainability reporting. Confirm available information and document formats with us on WhatsApp.',
       },
       'material-recovery': {
-        title: 'Electronics recycling Klang Valley | Recycling Hub',
+        title: 'Electronics recycling Malaysia | Recycling Hub',
         description:
-          'Arrange electronics recycling in Klang Valley with free household pickup for at least 3 devices and instant DuitNow payment. Discuss your devices today.',
+          'Recycle electronics and home appliances: free Klang Valley home pickup for 3+ items with instant DuitNow payment, and business collection across Malaysia.',
       },
       'compliance-documentation': {
         title: 'Business collection documents | Recycling Hub',
         description:
-          'Request business collection documents for e-waste pickup in Klang Valley. Confirm your record requirements before collection. Ask for a quote on WhatsApp.',
+          'Request business collection documents for e-waste pickup across Malaysia. Confirm your record requirements before collection. Ask for a quote on WhatsApp.',
       },
     },
     supportHeading: {
@@ -672,13 +735,13 @@ const en = {
     pickupMeta: {
       title: 'Doorstep e-waste pickup | Recycling Hub',
       description:
-        'Arrange doorstep e-waste pickup in Klang Valley for at least 3 household devices. Collection is free with instant DuitNow payment. Request a callback now.',
+        'Arrange doorstep pickup in the Klang Valley for at least 3 items from your home. Collection is free with instant DuitNow payment. Request a callback now.',
     },
 
     intent: {
-      heading: 'E-waste disposal for households and businesses',
+      heading: 'E-waste disposal for homes and businesses',
       description:
-        'For a household clear-out, tell us about your old laptop, phone, computer or monitor. Ask about chargers and cables when booking. Business collections need a quote based on the equipment and volume.',
+        'For a home clear-out, tell us about your old electronic and electrical items — phones, laptops, monitors, TVs or home appliances. Business collections across Malaysia need a quote based on the equipment and volume.',
       dataLink: 'Certified data destruction in Malaysia',
       bulkLink: 'Bulk e-waste collection for businesses',
       quoteLink: 'Request an e-waste pickup quote',
@@ -689,11 +752,11 @@ const en = {
       headline: 'E-waste collection services',
       headlineAccent: '',
       description:
-        'Our e-waste collection services cover doorstep pickup in Klang Valley and bulk collection for businesses. Household pickup is free with a minimum of 3 devices. For office equipment, ask about certified data destruction, material recovery and compliance documents.',
+        'Our e-waste collection services cover doorstep pickup for homes in the Klang Valley and bulk collection for businesses across Malaysia. Home pickup is free with a minimum of 3 items. For office equipment, ask about certified data destruction, material recovery and compliance documents.',
     },
     // TODO: replace with the actual DOE (JAS) registration number once issued
     trustBar: [
-      'Free household pickup in Klang Valley',
+      'Free home pickup in the Klang Valley',
       'Certified data destruction for businesses',
     ],
     crossLink: {
@@ -712,7 +775,7 @@ const en = {
     learnMore: 'Learn more',
     freeIndividualNote: {
       prefix:
-        'Clearing out at least 3 personal devices? Individual pickup is free across Klang Valley — ',
+        'Clearing out at least 3 items? Home pickup is free across the Klang Valley — ',
       linkText: 'book directly via WhatsApp',
       suffix: ', no quote required.',
     },
@@ -723,14 +786,14 @@ const en = {
     },
     cards: {
       'collection-pickup': {
-        title: 'Household e-waste pickup',
+        title: 'Home e-waste pickup',
         summary:
-          'Free doorstep pickup in Klang Valley for at least 3 household devices, with instant DuitNow payment.',
+          'Free doorstep pickup in the Klang Valley for at least 3 items from your home, with instant DuitNow payment.',
       },
       'bulk-industrial-collection': {
         title: 'Business & bulk e-waste collection',
         summary:
-          'Quote-based collection for offices and organisations retiring computers, monitors and other IT equipment.',
+          'Quote-based collection across Malaysia for offices and organisations retiring business and office equipment.',
       },
       'certified-data-destruction': {
         title: 'Certified data destruction',
@@ -756,9 +819,9 @@ const en = {
     detail: {
       'collection-pickup': {
         description:
-          'Arrange collection for your old phones, laptops, computers and other electronics in Klang Valley. Household pickup is free for a minimum of 3 devices. Share the device types and address on WhatsApp so the team can confirm acceptance and collection arrangements.',
+          'Arrange collection for your old phones, laptops, home appliances and other electronic and electrical items in the Klang Valley. Home pickup is free for a minimum of 3 items. Share the item types and address on WhatsApp so the team can confirm collection arrangements.',
         included: [
-          'Minimum 3 devices for free household pickup',
+          'Minimum 3 items for free home pickup',
           'Share device types, condition and collection address',
           'Instant DuitNow payment on collection',
           'Collection timing confirmed with the team',
@@ -766,14 +829,14 @@ const en = {
         trust: {
           title: 'Before pickup',
           description:
-            'Ask about acceptance before handing over unusual items, appliances or damaged devices.',
+            'Not sure about an item? Send a photo on WhatsApp and we will confirm before pickup.',
         },
       },
       'bulk-industrial-collection': {
         description:
-          'Plan a business e-waste collection around the equipment you are retiring. Share an inventory, estimated quantities and your Klang Valley collection address. The team will confirm the scope, access arrangements and pricing before collection.',
+          'Plan a business e-waste collection around the equipment you are retiring. Share an inventory, estimated quantities and your collection address anywhere in Malaysia. The team will confirm the scope, access arrangements and pricing before collection.',
         included: [
-          'Office computers, monitors and IT equipment: confirm your inventory',
+          'Business and office equipment: confirm your inventory',
           'Quote based on equipment, volume and collection requirements',
           'Discuss building access and loading arrangements',
           'Request data destruction and documentation with your quote',
@@ -815,10 +878,10 @@ const en = {
       },
       'material-recovery': {
         description:
-          'Arrange electronics recycling as part of your household or business collection. Share the device types, condition and any handling concerns before pickup. Discuss the intended recycling route with the team rather than assuming every device is reused or every material is recovered.',
+          'Arrange electronics recycling as part of your home or business collection. Share the item types, condition and any handling concerns before pickup. Discuss the intended recycling route with the team rather than assuming every item is reused or every material is recovered.',
         included: [
           'Confirm acceptance for your electronics',
-          'Mention batteries, damaged items or other handling concerns',
+          'Mention any handling concerns before pickup',
           'Discuss recycling arrangements with the collection team',
         ],
         trust: {
@@ -929,7 +992,7 @@ const en = {
           'A serialized certificate of destruction is issued per asset or per batch — tied to the specific devices, not a generic statement',
           'Chain-of-custody tracking follows the device from collection to destruction, so nothing sits unaccounted for in between',
           'Available as a standalone request for a specific device, or bundled into any collection',
-          'Certificates are retrievable anytime via Track & Trace',
+          'Certificates are available anytime on request from our team',
         ],
         takeaway:
           'If a recycler can’t produce a serialized certificate tied to your specific devices, you have no proof your data was actually destroyed.',
@@ -968,7 +1031,7 @@ const en = {
           'Certificate of destruction included for any data-bearing assets, serialized and tied to the specific devices destroyed',
           'DOE-compliant collection and disposal paperwork retained for your records',
           'Documentation delivered at the time of collection or shortly after',
-          'Past documentation is retrievable anytime via Track & Trace, not just at the time of collection',
+          'Past documentation is available on request from our team, not just at the time of collection',
         ],
         takeaway:
           'Keep your certificate — it’s your proof of compliant, documented disposal if anyone ever asks.',
@@ -983,7 +1046,7 @@ const en = {
     meta: {
       title: 'E-waste solutions for businesses | Recycling Hub',
       description:
-        'Explore e-waste solutions for businesses and households in Klang Valley. Prepare devices, access and records for collection. Discuss needs on WhatsApp.',
+        'E-waste solutions for homes in the Klang Valley and businesses across Malaysia. Prepare items, access and records for collection. Discuss on WhatsApp.',
     },
 
     relatedServiceHeading: 'Relevant service',
@@ -992,46 +1055,46 @@ const en = {
       'corporate-enterprise': {
         title: 'Office IT retirement | Recycling Hub',
         description:
-          'Plan office IT retirement in Klang Valley with an approved asset list and building access details. Discuss collection scope and pricing on WhatsApp.',
+          'Plan office equipment retirement across Malaysia with an approved asset list and building access details. Discuss collection scope and pricing on WhatsApp.',
       },
       'individuals-households': {
-        title: 'Household electronics recycling | Recycling Hub',
+        title: 'Home electronics recycling | Recycling Hub',
         description:
-          'Prepare for household electronics recycling in Klang Valley: minimum 3 devices, free pickup and instant DuitNow payment. Arrange collection on WhatsApp.',
+          'Prepare for home electronics recycling in the Klang Valley: minimum 3 items, free pickup and instant DuitNow payment. Arrange collection on WhatsApp.',
       },
       'government-glc': {
         title: 'Public-sector IT disposal preparation | Recycling Hub',
         description:
-          'Prepare public-sector IT disposal with asset approvals and document requirements. Ask us to confirm collection scope in Klang Valley. Enquire on WhatsApp.',
+          'Prepare public-sector IT disposal with asset approvals and document requirements. Ask us to confirm collection scope anywhere in Malaysia.',
       },
       education: {
         title: 'School electronics clear-outs | Recycling Hub',
         description:
-          'Plan school electronics clear-outs in Klang Valley with room-by-room inventories and access times. Discuss collection and data needs with us on WhatsApp.',
+          'Plan school electronics clear-outs across Malaysia with room-by-room inventories and access times. Discuss collection and data needs with us on WhatsApp.',
       },
       healthcare: {
         title: 'Healthcare IT retirement | Recycling Hub',
         description:
-          'Plan healthcare IT retirement in Klang Valley with internal approval, device checks and data-handling requirements. Discuss collection scope on WhatsApp.',
+          'Plan healthcare IT retirement across Malaysia with internal approval, device checks and data-handling requirements. Discuss collection scope on WhatsApp.',
       },
       ngo: {
         title: 'NGO electronics clear-outs | Recycling Hub',
         description:
-          'Organise NGO electronics clear-outs in Klang Valley with an organiser, device list and handover location. Confirm pricing and timing with us on WhatsApp.',
+          'Organise NGO electronics clear-outs across Malaysia with an organiser, device list and handover location. Confirm pricing and timing with us on WhatsApp.',
       },
     },
 
     householdMeta: {
-      title: 'Household electronics recycling | Recycling Hub',
+      title: 'Home electronics recycling | Recycling Hub',
       description:
-        'Recycle household electronics in Klang Valley with free pickup for at least 3 devices and instant DuitNow payment. Contact Recycling Hub to arrange pickup.',
+        'Recycle electronics and home appliances in the Klang Valley with free home pickup for 3+ items and instant DuitNow payment. Contact us to arrange pickup.',
     },
     hero: {
       eyebrow: 'Who we help',
       headline: 'E-waste solutions for businesses',
-      headlineAccent: 'and households',
+      headlineAccent: 'and homes',
       description:
-        'Choose the guidance that matches your organisation or home. Each solution explains what to prepare, who to involve and which service to discuss before arranging collection in Klang Valley.',
+        'Choose the guidance that matches your organisation or home. Each solution explains what to prepare, who to involve and which service to discuss before arranging collection — at home in the Klang Valley or for businesses across Malaysia.',
     },
     crossLink: {
       text: 'Ready to choose what you need?',
@@ -1055,9 +1118,9 @@ const en = {
           'Plan an office equipment clear-out with an inventory, an internal owner and agreed access arrangements.',
       },
       'individuals-households': {
-        title: 'Household electronics recycling',
+        title: 'Home electronics recycling',
         summary:
-          'Prepare at least 3 old household devices for pickup and discuss device condition before collection.',
+          'Prepare at least 3 old items from your home for pickup and discuss their condition before collection.',
       },
       'government-glc': {
         title: 'Public-sector IT disposal preparation',
@@ -1083,7 +1146,7 @@ const en = {
     detail: {
       'corporate-enterprise': {
         framing:
-          'When replacing office IT, start with the devices your organisation has approved for retirement. Prepare an asset list, separate equipment still in use and identify who will authorise the handover. Share your Klang Valley site details so the team can discuss collection requirements.',
+          'When replacing office IT, start with the devices your organisation has approved for retirement. Prepare an asset list, separate equipment still in use and identify who will authorise the handover. Share your site details anywhere in Malaysia so the team can discuss collection requirements.',
         whyUs: [
           'List equipment types, quantities and asset references',
           'Confirm internal approval and a handover contact',
@@ -1096,16 +1159,16 @@ const en = {
       },
       'individuals-households': {
         framing:
-          'Gather the old electronics you want to clear from your home and check that you have at least 3 devices for free household pickup in Klang Valley. Tell the team what you have and where you live. Back up personal files and sign out of accounts before handing over your devices.',
+          'Gather the old electronics you want to clear from your home and check that you have at least 3 items for free home pickup in the Klang Valley. Tell the team what you have and where you live. Back up personal files and sign out of accounts before handing over your devices.',
         whyUs: [
           'Check device acceptance and condition with the team',
-          'Have at least 3 household devices ready for pickup',
+          'Have at least 3 items ready for pickup',
           'Remove SIM cards and back up files you want to keep',
           'Mention condo access or building collection rules',
         ],
         serviceSlug: 'collection-pickup',
-        serviceLabel: 'Household e-waste pickup',
-        ctaLabel: 'Arrange household pickup',
+        serviceLabel: 'Home e-waste pickup',
+        ctaLabel: 'Arrange home pickup',
       },
       'government-glc': {
         framing:
@@ -1171,13 +1234,158 @@ const en = {
     >,
   },
 
+  about: {
+    meta: {
+      title: 'About — Recycling Hub E-Waste Collection & Disposal',
+      description:
+        'A Malaysia-based team running DOE-registered, documented collection of electronic and electrical items for homes and businesses.',
+    },
+    hero: {
+      eyebrow: 'Who We Are',
+      headline: 'Our Founders.',
+      headlineAccent: 'One Mandate: Built for Malaysia.',
+      description:
+        'We are a team based in the Klang Valley. We built Recycling Hub because Malaysian homes and businesses deserved an e-waste collector that was registered, documented, and honest about what happens to your items after pickup.',
+    },
+    foundation: {
+      eyebrow: 'Who We Are',
+      heading: 'Vision, Mission & Values',
+      labels: ['Vision', 'Mission', 'Core Values'],
+      visionTitle: 'Our Vision',
+      vision:
+        'A Malaysia where no old electronic or electrical item ends up with an informal scrap dealer — every collection registered, every item accounted for, and every byte of data properly destroyed.',
+      missionTitle: 'Our Mission',
+      mission:
+        'To make DOE-registered, fully documented e-waste collection the easy default — free for homes, compliant and reported for businesses, and safe for your data either way.',
+      valuesTitle: 'Core Values',
+      values: [
+        {
+          title: 'Compliance-First',
+          description:
+            'Every collection — home or business — is carried out under our DOE-registered status, with SW110 scheduled-waste compliance for business volumes. We do not run informal collection rounds.',
+        },
+        {
+          title: 'Built for Malaysia',
+          description:
+            'We operate under Malaysian e-waste regulation, not a generic global playbook — DOE registration, SW110 classification, and DuitNow payment, built around how collection actually works here.',
+        },
+        {
+          title: 'Simplicity',
+          description:
+            'Free doorstep pickup for homes in the Klang Valley, minimum 3 items, no paperwork. Transparent quoting for business collection across Malaysia. We remove the uncertainty that makes disposal feel complicated.',
+        },
+        {
+          title: 'Data Security',
+          description:
+            'Every data-bearing device goes through certified data destruction, with a serialized certificate and full chain-of-custody tracking from collection to destruction.',
+        },
+      ],
+    },
+    insight: {
+      heading: 'What “Handled Properly” Actually Means',
+      body: 'Every data-bearing device we collect gets a serialized certificate of destruction and a chain-of-custody record from pickup to processing — the exact paperwork an auditor, a compliance officer, or you would ask for if anything about that device were ever in question.',
+    },
+    stats: {
+      badge: 'At a Glance',
+      heading: 'What You Can Count On',
+      items: [
+        { value: 'DOE', label: 'Registered E-Waste Collector' },
+        { value: 'Free', label: 'Doorstep Pickup for Homes' },
+        { value: 'Instant', label: 'DuitNow Payment on Collection' },
+        { value: 'SW110', label: 'Compliant Business Collection' },
+      ],
+    },
+    whoWeWorkWith: {
+      eyebrow: 'Who We Work With',
+      headline: 'Built for Malaysia at Every Scale',
+      categories: [
+        {
+          label: 'Homes',
+          description:
+            'Anyone clearing out old phones, laptops, home appliances or a drawer of dead electronics in the Klang Valley — free doorstep pickup, minimum 3 items, instant DuitNow payment.',
+        },
+        {
+          label: 'Corporate & Enterprise',
+          description:
+            'Offices, warehouses, and factories across Malaysia generating e-waste on an ongoing basis — recurring SW110-compliant collection, certified data destruction, and ESG reporting.',
+        },
+        {
+          label: 'Government & NGOs',
+          description:
+            'Public sector agencies, GLCs, and registered non-profits that need procurement-ready compliance and transparent, auditable documentation.',
+        },
+      ],
+    },
+    founders: {
+      eyebrow: 'The Team',
+      heading: 'Our Founders',
+      people: [
+        {
+          name: 'Anas Alhaj',
+          role: 'Chief Executive Officer',
+          initials: 'AA',
+          hidden: false,
+        },
+        {
+          name: 'Adnan Madi',
+          role: 'Chief Technology Officer',
+          initials: 'AM',
+          hidden: false,
+        },
+        // TODO: name + role of the third founder. Hidden from the live
+        // page until filled in — set `hidden: false` once it is.
+        { name: 'TODO: name', role: 'TODO: role', initials: '', hidden: true },
+      ],
+    },
+  },
+
+  blog: {
+    meta: {
+      title: 'Blog | E-waste recycling guides & news | Recycling Hub',
+      description:
+        'Guides, how-tos and news on recycling electronic and electrical items in Malaysia, from Recycling Hub.',
+    },
+    hero: {
+      eyebrow: 'Resources',
+      headline: 'From the blog',
+      description:
+        'Recycling guides, compliance updates and news from the Recycling Hub team.',
+    },
+    breadcrumbHome: 'Home',
+    breadcrumbBlog: 'Blog',
+    featured: 'Featured',
+    readMore: 'Read more',
+    previous: 'Previous',
+    next: 'Next',
+    pageOf: 'Page {page} of {total}',
+    emptyTitle: 'No posts published yet',
+    emptyDescription: 'Check back soon for guides and news.',
+    back: 'Back to the blog',
+    lastUpdated: 'Last updated',
+    minRead: '{count} min read',
+    faqHeading: 'Frequently asked questions',
+    moreHeading: 'More articles',
+    viewAll: 'View all articles',
+    cta: {
+      heading: 'Ready to recycle?',
+      body: 'Free home pickup in the Klang Valley for at least 3 items, paid instantly via DuitNow. Businesses across Malaysia can request a quote.',
+      pickup: 'Request a pickup',
+      quote: 'Get a business quote',
+    },
+    contentTypes: {
+      guide: 'Guide',
+      how_to: 'How-to',
+      news: 'News',
+      case_study: 'Case study',
+    },
+  },
   contact: {
     hero: {
       eyebrow: 'Get In Touch',
       headline: 'Not Sure If You Need This?',
       headlineAccent: "Let's Find Out.",
       description:
-        "Just WhatsApp us, or send a message below. We'll help you figure out whether individual pickup or bulk collection fits your situation — and get you a quote if you need one. No commitment, no pressure.",
+        "Just WhatsApp us, or send a message below. We'll help you figure out whether home pickup or business collection fits your situation — and get you a quote if you need one. No commitment, no pressure.",
     },
     faq: {
       eyebrow: 'Quick Answers',
@@ -1196,12 +1404,12 @@ const en = {
         {
           question: 'Do I need to prepare anything before reaching out?',
           answer:
-            "No preparation needed. It helps if you know roughly how many devices you're looking to clear out and whether it's for personal use or a business — but even if you don't, we can work through it together over WhatsApp or email.",
+            "No preparation needed. It helps if you know roughly how many items you're looking to clear out and whether it's for your home or a business — but even if you don't, we can work through it together over WhatsApp or email.",
         },
         {
           question: 'Is getting a quote really free?',
           answer:
-            "Yes, completely. There's no obligation to proceed. Send us your details and we'll review your situation, answer your questions, and give you a clear picture of whether individual pickup or bulk collection fits — plus a quote if bulk collection applies.",
+            "Yes, completely. There's no obligation to proceed. Send us your details and we'll review your situation, answer your questions, and give you a clear picture of whether home pickup or business collection fits — plus a quote if business collection applies.",
         },
       ],
     },
@@ -1248,52 +1456,50 @@ const en = {
     headline: 'E-waste recycling FAQ',
     headlineAccent: '',
     subtext:
-      'This e-waste recycling FAQ covers household pickup in Klang Valley, business collection and the documents you may need. Household pickup is free with a minimum of 3 devices and instant DuitNow payment.',
+      'This e-waste recycling FAQ covers home pickup in the Klang Valley, business collection across Malaysia and the documents you may need. Home pickup is free with a minimum of 3 items and instant DuitNow payment.',
     categories: [
       {
-        name: 'Devices and collection areas',
+        name: 'Accepted items and collection areas',
         items: [
           {
-            question: 'What e-waste is accepted?',
+            question: 'What do you accept?',
             answer:
-              'Contact us about phones, tablets, laptops, computers, monitors and office IT equipment. Share a list or photos first, especially for appliances or unusual items, so the team can confirm acceptance.',
+              "We accept a wide range of electronic and electrical items in six categories: mobile devices, computers, business & office equipment, displays (including TVs), storage devices, and home appliances such as microwaves, kettles, fans and vacuum cleaners. Not sure about an item? Send a photo on WhatsApp and we'll confirm before pickup.",
           },
           {
             question: 'Where is pickup available?',
             answer:
-              'Our service area is Klang Valley. Share your collection address when enquiring so we can confirm access and collection arrangements. No specific pickup window is guaranteed before confirmation.',
+              'Home pickup is available across the Klang Valley. Business collections are available across Malaysia — tell us your location when you request a quote.',
           },
           {
-            question:
-              "What if my item isn't listed, is damaged or has a battery?",
+            question: "What if my item isn't listed?",
             answer:
-              'Send us a photo or a short list on WhatsApp before booking. Mention batteries, damaged devices, chargers and cables or unusual items so the team can confirm acceptance and handling before pickup.',
+              "Send us a photo or a short list on WhatsApp before booking and we'll confirm before pickup.",
           },
           {
-            question: 'How should I prepare my devices before pickup?',
+            question: 'How should I prepare my items before pickup?',
             answer:
               'Back up anything you need, sign out of your accounts (such as Apple ID or Google) and remove SIM and memory cards. Keep chargers and cables together and mention them when booking. Businesses that need proof their data was destroyed can request certified data destruction.',
           },
         ],
       },
       {
-        name: 'Household pickup and payment',
+        name: 'Home pickup and payment',
         items: [
           {
-            question:
-              'Is e-waste pickup free, and is there a minimum quantity?',
+            question: 'Is pickup free, and is there a minimum?',
             answer:
-              'Household e-waste pickup in Klang Valley is free for at least 3 devices per pickup. Business or bulk collections are quoted separately.',
+              'Home pickup in the Klang Valley is free for at least 3 items. Business collections are quoted separately.',
           },
           {
             question: 'How do I get paid for old electronics?',
             answer:
-              'Household payment is made instantly via DuitNow on collection. Tell the team what devices you have and their condition before pickup. We do not publish fixed prices for individual devices.',
+              'Payment for home pickups is made instantly via DuitNow on collection. Tell the team what items you have and their condition before pickup. We do not publish fixed prices for individual items.',
           },
           {
             question: 'How do I request a pickup?',
             answer:
-              'Use Request a Pickup or contact the team on WhatsApp. Share the device types and collection address. The team will confirm the collection arrangements with you.',
+              'Use Request a Pickup or contact the team on WhatsApp. Share the item types and collection address. The team will confirm the collection arrangements with you.',
           },
         ],
       },
@@ -1303,7 +1509,7 @@ const en = {
           {
             question: 'How is bulk e-waste collection priced?',
             answer:
-              'Business collection is quote-based. Share the device types, estimated quantity and pickup location. Tell us if you need certified data destruction or compliance documents so the quote can reflect those requirements.',
+              'Business collection across Malaysia is quote-based. Share the item types, estimated quantity and pickup location. Tell us if you need certified data destruction or compliance documents so the quote can reflect those requirements.',
           },
           {
             question: 'Can businesses request certified data destruction?',
@@ -1324,7 +1530,7 @@ const en = {
             question:
               'How can I check my collection status or request a certificate?',
             answer:
-              'Use Track & Trace with your collection reference, if available. Otherwise, describe the collection so the team can locate the record and confirm what documentation is available.',
+              'Contact us on WhatsApp or by email with your collection reference, if you have one. Otherwise, describe the collection so the team can locate the record and confirm what documentation is available.',
           },
         ],
       },
@@ -1355,13 +1561,13 @@ const en = {
       eyebrow: 'What You Can Request',
       headline: 'Documentation for Any Collection',
       subtext:
-        'Whether it was a free individual pickup or a bulk enterprise collection, you can request the paperwork that goes with it.',
+        'Whether it was a free home pickup or a business collection, you can request the paperwork that goes with it.',
     },
     requestInfo: [
       {
         title: 'Certificate of Destruction',
         description:
-          'Serialized proof that a data-bearing device was destroyed to a certified standard — available for bulk and enterprise collections, and on request for individual pickups.',
+          'Serialized proof that a data-bearing device was destroyed to a certified standard — available for bulk and enterprise collections, and on request for home pickups.',
       },
       {
         title: 'ESG Diversion Report',
@@ -1418,7 +1624,7 @@ const en = {
       headline: 'E-waste pickup quote',
       headlineAccent: '',
       description:
-        'Request an e-waste pickup quote for office or bulk electronics in Klang Valley. Share your equipment types and estimated volume, and mention any certified data destruction or compliance documents you need. Household pickup for at least 3 devices is free and does not need a bulk e-waste quote.',
+        'Request an e-waste pickup quote for business and office equipment anywhere in Malaysia. Share your equipment types, estimated volume and location, and mention any certified data destruction or compliance documents you need. Home pickup in the Klang Valley for at least 3 items is free and does not need a quote.',
     },
     form: {
       emailPlaceholder: 'you@example.com',
@@ -1445,8 +1651,8 @@ const en = {
     },
     footerNote: {
       prefix:
-        'Household pickup in Klang Valley is free for at least 3 devices and does not need a quote — ',
-      linkText: 'request free household pickup via WhatsApp',
+        'Home pickup in the Klang Valley is free for at least 3 items and does not need a quote — ',
+      linkText: 'request free home pickup via WhatsApp',
       suffix: '.',
     },
   },
@@ -1457,7 +1663,7 @@ const en = {
       headline: 'Request a',
       headlineAccent: 'Pickup.',
       description:
-        'Tell us what you have and where to collect it. Free household pickup requires at least 3 devices; the team will confirm the arrangements.',
+        'Tell us what you have and where to collect it. Free home pickup in the Klang Valley requires at least 3 items; the team will confirm the arrangements.',
     },
     confirmation: {
       callbackTitle: 'Callback request received',
@@ -1485,7 +1691,7 @@ const en = {
       callback: {
         title: 'Request a Callback',
         description:
-          "Leave your number and we'll call you back. Household pickup requires at least 3 devices.",
+          "Leave your number and we'll call you back. Home pickup requires at least 3 items.",
       },
       business: {
         title: 'Business / Bulk',
@@ -1499,7 +1705,7 @@ const en = {
       errorSummary: 'Please check your contact number.',
       heading: 'Request a Callback',
       subheading:
-        "Leave your number and we'll call you back. Household pickup requires at least 3 devices.",
+        "Leave your number and we'll call you back. Home pickup requires at least 3 items.",
       phone: 'Phone',
       phonePlaceholder: 'Enter your contact number',
       errorPhoneRequired: 'Please enter your contact number.',
@@ -1577,6 +1783,10 @@ const en = {
       photosHelper:
         'Photos of what we should collect — at least 1, up to 4 (JPG, PNG or WebP, 5 MB each).',
       photosAdd: 'Add photo',
+      categories: 'What are you recycling?',
+      categoriesHelper: 'Minimum 3 items for free home pickup',
+      categoryOther: 'Other (describe or attach a photo)',
+      categoriesNoteLabel: 'Items',
       errorPhotosRequired: 'Please add at least one photo.',
       errorFullNameRequired: 'Please enter your full name.',
       errorEmailInvalid: 'Enter a valid email address.',
@@ -1606,18 +1816,18 @@ const en = {
           "The terms that govern your use of Recycling Hub's collection and disposal services.",
       },
       lastUpdatedLine:
-        'Last updated: 15 August 2026 · Effective date: 15 August 2026',
+        'Last updated: 7 December 2026 · Effective date: 7 December 2026',
       sections: [
         {
           title: '1. Acceptance of Terms',
           blocks: [
             {
               type: 'p',
-              text: 'By accessing our website (recyclinghub.eco), booking a pickup, or otherwise engaging Recycling Hub ("we", "us", "our") for any service, you agree to be bound by these Terms of Service. If you do not agree, please do not use our website or services.',
+              text: 'By accessing our website (recyclinghub.eco), booking a pickup, or otherwise engaging Recycling Hub, operated by RECYCLING HUB SDN. BHD. (202601029453 / 1691548-U) ("we", "us", "our"), for any service, you agree to be bound by these Terms of Service. If you do not agree, please do not use our website or services.',
             },
             {
               type: 'p',
-              text: 'These terms apply to individuals booking a personal pickup and to businesses engaging us for bulk or enterprise collection. We may update these terms from time to time; continued use of our services after changes are posted constitutes acceptance of the revised terms.',
+              text: 'These terms apply to homes booking a home pickup and to businesses engaging us for bulk or enterprise collection. We may update these terms from time to time; continued use of our services after changes are posted constitutes acceptance of the revised terms.',
             },
           ],
         },
@@ -1648,7 +1858,7 @@ const en = {
           blocks: [
             {
               type: 'p',
-              text: 'We accept phones and tablets, laptops and computers, monitors and displays, office and IT equipment, and data storage devices. If you are unsure whether an item is covered, contact us before booking and we will confirm.',
+              text: 'We accept a wide range of electronic and electrical items across six categories: mobile devices, computers, business & office equipment, displays (including TVs), storage devices, and home appliances such as microwaves, kettles, fans and vacuum cleaners. If you are unsure whether an item is covered, send us a photo on WhatsApp before booking and we will confirm before pickup.',
             },
             {
               type: 'p',
@@ -1711,15 +1921,15 @@ const en = {
           blocks: [
             {
               type: 'p',
-              text: 'Ownership of a device transfers to Recycling Hub once it is collected. Any data-bearing device we collect is processed through certified destruction, whether wiped or physically destroyed depending on the device and condition.',
+              text: 'Ownership of a device transfers to Recycling Hub once it is collected. Any data-bearing device we collect goes through certified data destruction.',
             },
             {
               type: 'p-link',
               prefix:
                 'For business and enterprise collections, a certificate of destruction covering the assets collected is available on request. Individual pickups do not automatically receive a certificate, but one can be requested through our ',
-              linkText: 'certificate request page',
+              linkText: 'contact page',
               suffix: '.',
-              href: '/track-trace',
+              href: '/contact',
             },
           ],
         },
@@ -1795,7 +2005,7 @@ const en = {
         description: 'How we collect, use, and protect your information.',
       },
       lastUpdatedLine:
-        'Last updated: 15 August 2026 · Effective date: 15 August 2026',
+        'Last updated: 7 December 2026 · Effective date: 7 December 2026',
       sections: [
         {
           title: '1. Who We Are',
@@ -1803,7 +2013,7 @@ const en = {
             {
               type: 'p-link',
               prefix:
-                'Recycling Hub ("we", "us", "our") is a DOE-registered e-waste collection and recycling company operating in Malaysia, serving both individuals and businesses. Our registered contact email is ',
+                'Recycling Hub ("we", "us", "our") is operated by RECYCLING HUB SDN. BHD. (202601029453 / 1691548-U), a DOE-registered e-waste collection and recycling company operating in Malaysia, serving homes in the Klang Valley and businesses across Malaysia. Our registered contact email is ',
               linkText: BRAND.email,
               suffix: '.',
               href: `mailto:${BRAND.email}`,

@@ -1,3 +1,4 @@
+import type { GetStaticProps } from 'next';
 import { type FormEvent, type ReactElement, useEffect, useState } from 'react';
 import {
   LuClipboardCheck,
@@ -286,5 +287,9 @@ TrackTracePage.getLayout = (page: ReactElement) => (
     {page}
   </PublicLayout>
 );
+
+// Hidden for now: the page returns 404 and nothing links to it. Remove
+// this to bring it back (and restore the nav/footer/sitemap links).
+export const getStaticProps: GetStaticProps = async () => ({ notFound: true });
 
 export default TrackTracePage;

@@ -7,6 +7,7 @@ import { useToast } from '../../../ui/toast/ToastContext';
 import type { OrderPhoto } from '../components/shared/PickupPhotosUploader';
 import {
   buildPublicPayload,
+  categoryLabels,
   fillTemplate,
   PUBLIC_INITIAL_STATE,
   PUBLIC_STEP_IDS,
@@ -24,9 +25,8 @@ import { useCreatePickupRequest } from './useCreatePickupRequest';
  * and submit. An accepted reference remains visible until the visitor
  * explicitly starts another request. */
 const usePublicPickupRequestForm = () => {
-  const {
-    pickupRequest: { form: copy },
-  } = useDictionary();
+  const dictionary = useDictionary();
+  const copy = dictionary.pickupRequest.form;
   const toast = useToast();
   const { execute: createRequest, loading: submitting } =
     useCreatePickupRequest();
@@ -34,6 +34,8 @@ const usePublicPickupRequestForm = () => {
   const [formData, setFormData] =
     useState<PublicFormState>(PUBLIC_INITIAL_STATE);
   const [photos, setPhotos] = useState<OrderPhoto[]>([]);
+  /** Ticked item categories, as indexes into categoryLabels(). */
+  const [categories, setCategories] = useState<number[]>([]);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [selectedLocation, setSelectedLocation] =
     useState<SelectedAddress | null>(null);
@@ -86,6 +88,11 @@ const usePublicPickupRequestForm = () => {
     setReached((r) => Math.max(r, nextIndex));
   };
 
+  const toggleCategory = (index: number) =>
+    setCategories((prev) =>
+      prev.includes(index) ? prev.filter((i) => i !== index) : [...prev, index],
+    );
+
   const back = () => setStepIndex((i) => Math.max(i - 1, 0));
 
   /** Jump to any step already reached. */
@@ -98,6 +105,7 @@ const usePublicPickupRequestForm = () => {
   const reset = () => {
     setFormData(PUBLIC_INITIAL_STATE);
     setPhotos([]);
+    setCategories([]);
     setSelectedLocation(null);
     setErrors({});
     setCompleted(new Set());
@@ -125,7 +133,7 @@ const usePublicPickupRequestForm = () => {
     }
 
     try {
-      const payload = buildPublicPayload(formData, photos);
+      const payload = buildPublicPayload(formData, photos, categories);
       const result = await createRequest(payload);
       setReceipt({ reference: result.id, phone: payload.phone_number });
     } catch (err) {
@@ -151,6 +159,9 @@ const usePublicPickupRequestForm = () => {
     completed,
     formData,
     photos,
+    categories,
+    categoryLabels: categoryLabels(dictionary),
+    toggleCategory,
     errors,
     selectedLocation,
     setSelectedLocation,
