@@ -46,17 +46,33 @@ const getFinanceRecord = (id: string): Promise<FinanceRecordListItem> =>
   apiFetch(`/finance/${id}/`);
 
 // POST /finance/verify-reimburse/ — accounting/admin/staff, single or
-// bulk. `proof`, if given, is one file key applied to every id in the
-// batch (one reimbursement proof per action, not per record — same as
-// the driver's own batch drop-off proof).
+// bulk. `reference` (the bank/DuitNow transaction reference) is required
+// and `proof` optional; both apply to every id in the batch. A reference
+// already recorded on another payout is refused
+// (`code: "duplicate_reference"`) unless `confirmDuplicateReference`.
+type VerifyAndReimbursePayload = {
+  reference: string;
+  proof?: string;
+  confirmDuplicateReference?: boolean;
+};
+
 const verifyAndReimburse = (
   ids: string[],
-  proof: string,
+  {
+    reference,
+    proof = '',
+    confirmDuplicateReference = false,
+  }: VerifyAndReimbursePayload,
 ): Promise<FinanceRecordListItem[]> =>
   apiFetch('/finance/verify-reimburse/', {
     method: 'POST',
-    json: { ids, proof },
+    json: {
+      ids,
+      reference,
+      proof,
+      confirm_duplicate_reference: confirmDuplicateReference,
+    },
   });
 
 export { getFinanceRecord, listFinanceRecords, verifyAndReimburse };
-export type { ListFinanceRecordsParams, Paginated };
+export type { ListFinanceRecordsParams, Paginated, VerifyAndReimbursePayload };

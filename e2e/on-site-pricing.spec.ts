@@ -46,7 +46,9 @@ test('a new on-site material has a price and increases the recorded payment', as
     { data: { is_active: true } },
   );
   expect(activated.ok(), await activated.text()).toBe(true);
-  const drivers = await page.request.get('/api/v1/accounts/drivers/');
+  const drivers = await page.request.get(
+    '/api/v1/accounts/drivers/?page_size=100',
+  );
   const driver = (await drivers.json()).results.find(
     (row: { user: { id: string } }) => row.user.id === user.id,
   );
@@ -69,9 +71,7 @@ test('a new on-site material has a price and increases the recorded payment', as
   if (await unit.isEnabled()) await unit.selectOption('kg');
   const price = dialog.locator('[data-field="new-item-price-0"] input');
   await price.fill('5.25');
-  await expect(
-    dialog.getByText('RM 25.25', { exact: true }).first(),
-  ).toBeVisible();
+  await expect(dialog.getByText(/^RM\s?25\.25$/).first()).toBeVisible();
   await page.screenshot({
     path: test.info().outputPath('collect-desktop.png'),
     animations: 'disabled',

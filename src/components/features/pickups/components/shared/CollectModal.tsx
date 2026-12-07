@@ -68,6 +68,13 @@ const EMPTY_NEW_ITEM: NewItemRow = {
   price: '',
 };
 
+const MONEY_PATTERN = /^[0-9]{1,8}(?:[.][0-9]{1,2})?$/;
+
+const toCents = (value: string | null | undefined) => {
+  const amount = Number(value);
+  return Number.isFinite(amount) && amount >= 0 ? Math.round(amount * 100) : 0;
+};
+
 const PAYMENT_METHOD_OPTIONS = [
   { value: 'duitnow', label: 'DuitNow' },
   { value: 'bank_transfer', label: 'Bank transfer' },
@@ -80,7 +87,9 @@ const PAYMENT_METHOD_OPTIONS = [
  * them to a second screen later. Also where the driver corrects an
  * existing item's category/quantity, or adds a brand-new material
  * found on-site — both go to the backend in the same `collect()` call
- * (see the extended `items` payload shape on CollectPickupPayload). */
+ * (see the extended `items` payload shape on CollectPickupPayload).
+ * The price of the listed materials can be corrected here too: per item
+ * when the order was priced per item, otherwise as one total. */
 const CollectModal = ({
   requestId,
   open,
@@ -116,6 +125,11 @@ const CollectModal = ({
     {},
   );
   const [newItems, setNewItems] = useState<NewItemRow[]>([]);
+  // Itemized orders: each listed material's price, by item id.
+  // Lump-sum orders: one price for all listed materials.
+  const itemized = items.some((item) => item.agreed_price != null);
+  const [itemPrices, setItemPrices] = useState<Record<string, string>>({});
+  const [listedPrice, setListedPrice] = useState('');
   // Unit/quantity problems — per existing item (by id) and per new row.
   const [itemErrors, setItemErrors] = useState<
     Record<string, Record<string, string>>
@@ -136,8 +150,15 @@ const CollectModal = ({
     setItemCategories(
       Object.fromEntries(items.map((item) => [item.id, item.category.id])),
     );
+    setItemPrices(
+      Object.fromEntries(
+        // Prices can arrive as numbers on some payloads; the form edits strings.
+        items.map((item) => [item.id, String(item.agreed_price ?? '')]),
+      ),
+    );
+    setListedPrice(agreedPrice != null ? String(agreedPrice) : '');
     setNewItems([]);
-  }, [open, items]);
+  }, [open, items, agreedPrice]);
 
   const updateFormData = (field: string, value: string) => {
     setFormData((prev) => ({ ...prev, [field]: value }));
@@ -145,7 +166,7 @@ const CollectModal = ({
   };
 
   // An existing item's fields are keyed by its id in this form.
-  const errorFor = (id: string, key: 'category' | 'quantity') => {
+  const errorFor = (id: string, key: 'category' | 'quantity' | 'price') => {
     const message = itemErrors[id]?.[key];
     return message ? { [id]: t(message) } : undefined;
   };
@@ -174,15 +195,16 @@ const CollectModal = ({
     );
   };
 
-  const additionalCents = newItems.reduce((total, row) => {
-    const amount = Number(row.price);
-    return (
-      total +
-      (Number.isFinite(amount) && amount >= 0 ? Math.round(amount * 100) : 0)
-    );
-  }, 0);
-  const totalCents =
-    Math.round(Number(agreedPrice ?? 0) * 100) + additionalCents;
+  const additionalCents = newItems.reduce(
+    (total, row) => total + toCents(row.price),
+    0,
+  );
+  const agreedCents = toCents(agreedPrice);
+  const listedCents = itemized
+    ? items.reduce((total, item) => total + toCents(itemPrices[item.id]), 0)
+    : toCents(listedPrice);
+  const totalCents = listedCents + additionalCents;
+  const priceChanged = agreedPrice != null && listedCents !== agreedCents;
 
   const addNewItemRow = () =>
     setNewItems((prev) => [...prev, { ...EMPTY_NEW_ITEM }]);
@@ -216,9 +238,19 @@ const CollectModal = ({
       ) {
         rowErrors.category = `That material isn't measured in ${QUANTITY_UNIT_LABELS[item.quantity_unit as QuantityUnit] ?? item.quantity_unit}.`;
       }
+      if (itemized && !MONEY_PATTERN.test((itemPrices[item.id] ?? '').trim())) {
+        rowErrors.price =
+          'Enter a valid price, using up to 2 decimal places. Use 0 for no charge.';
+      }
       if (Object.keys(rowErrors).length) nextItemErrors[item.id] = rowErrors;
     });
     setItemErrors(nextItemErrors);
+    if (agreedPrice != null && !itemized) {
+      if (!MONEY_PATTERN.test(listedPrice.trim())) {
+        nextErrors.listed_price =
+          'Enter a valid price, using up to 2 decimal places.';
+      }
+    }
 
     // New on-site items: only rows with something filled in are sent.
     const nextNewItemErrors = newItems.map((row) => {
@@ -233,7 +265,7 @@ const CollectModal = ({
       );
       if (!row.collected_quantity.trim())
         rowErrors.collected_quantity = 'Enter the collected quantity.';
-      if (!/^[0-9]{1,8}(?:[.][0-9]{1,2})?$/.test(row.price.trim())) {
+      if (!MONEY_PATTERN.test(row.price.trim())) {
         rowErrors.price =
           'Enter a valid price, using up to 2 decimal places. Use 0 for no charge.';
       }
@@ -246,6 +278,8 @@ const CollectModal = ({
     setNewItemErrors(nextNewItemErrors);
     if (totalCents > 9999999999)
       nextErrors.price = 'The total payment is too large.';
+    else if (agreedPrice != null && totalCents < 1)
+      nextErrors.price = 'The total payment must be more than RM0.00.';
     setErrors(nextErrors);
 
     return (
@@ -263,6 +297,8 @@ const CollectModal = ({
     setApiError('');
     setItemQuantities({});
     setItemCategories({});
+    setItemPrices({});
+    setListedPrice('');
     setNewItems([]);
     setItemErrors({});
     setNewItemErrors([]);
@@ -289,12 +325,16 @@ const CollectModal = ({
 
     const existingItemEntries = items.map((item) => {
       const categoryChanged = itemCategories[item.id] !== item.category.id;
+      const price = (itemPrices[item.id] ?? '').trim();
+      const priceChangedForItem =
+        itemized && toCents(price) !== toCents(item.agreed_price);
       return {
         id: item.id,
         collected_quantity: itemQuantities[item.id] || undefined,
         ...(categoryChanged && itemCategories[item.id]
           ? { category: itemCategories[item.id] }
           : {}),
+        ...(priceChangedForItem ? { price } : {}),
       };
     });
     const newItemEntries = newItems
@@ -316,6 +356,11 @@ const CollectModal = ({
       await collect(requestId, {
         note: formData.note || undefined,
         ...(anyItemEntries && { items: anyItemEntries }),
+        ...(!itemized &&
+          agreedPrice != null &&
+          toCents(listedPrice) !== agreedCents && {
+            agreed_price: listedPrice.trim(),
+          }),
         ...(showPaymentFields && {
           // The server calculates the agreed amount plus validated
           // on-site item prices; do not trust a client-computed total.
@@ -407,7 +452,11 @@ const CollectModal = ({
                   {t('Collected materials')}
                 </h3>
                 <p className="mt-1 text-xs text-slate-500">
-                  {t('Confirm the category and actual quantity for each item.')}
+                  {t(
+                    itemized
+                      ? 'Confirm the category, actual quantity and price for each item.'
+                      : 'Confirm the category and actual quantity for each item.',
+                  )}
                 </p>
               </div>
             </div>
@@ -415,7 +464,7 @@ const CollectModal = ({
               {items.map((item) => (
                 <div
                   key={item.id}
-                  className="grid grid-cols-1 gap-x-4 rounded-xl bg-slate-50 px-3 pt-3 sm:grid-cols-2"
+                  className={`grid grid-cols-1 gap-x-4 rounded-xl bg-slate-50 px-3 pt-3 ${itemized ? 'sm:grid-cols-3' : 'sm:grid-cols-2'}`}
                 >
                   <SelectField
                     label={t('Category ({value0})', {
@@ -447,6 +496,33 @@ const CollectModal = ({
                       setItemQuantities((prev) => ({ ...prev, [field]: value }))
                     }
                   />
+                  {itemized && (
+                    <div className="min-w-0">
+                      <InputField
+                        label={t('Price')}
+                        field={item.id}
+                        dataField={`item-price-${item.category.name}`}
+                        type="number"
+                        min="0"
+                        step="0.01"
+                        prefix="RM"
+                        required={false}
+                        formData={itemPrices}
+                        errors={errorFor(item.id, 'price')}
+                        updateFormData={(field, value) =>
+                          setItemPrices((prev) => ({ ...prev, [field]: value }))
+                        }
+                      />
+                      {toCents(itemPrices[item.id]) !==
+                        toCents(item.agreed_price) && (
+                        <p className="-mt-3 mb-4 text-xs text-amber-700">
+                          {t('Agreed: RM{amount}', {
+                            amount: Number(item.agreed_price).toFixed(2),
+                          })}
+                        </p>
+                      )}
+                    </div>
+                  )}
                 </div>
               ))}
             </div>
@@ -583,13 +659,42 @@ const CollectModal = ({
         {agreedPrice != null && (
           <div className="rounded-2xl border border-brand-200 bg-brand-50 p-4 text-sm">
             <dl className="space-y-2">
-              <div className="flex justify-between gap-3">
-                <dt>{t('Existing amount')}</dt>
-                <dd>
-                  {t('RM')}
-                  {Number(agreedPrice).toFixed(2)}
-                </dd>
-              </div>
+              {itemized ? (
+                <div className="flex justify-between gap-3">
+                  <dt>{t('Listed materials')}</dt>
+                  <dd>
+                    {t('RM')}
+                    {(listedCents / 100).toFixed(2)}
+                  </dd>
+                </div>
+              ) : (
+                <div className="-mb-2">
+                  <InputField
+                    label={t('Price for listed materials')}
+                    field="listed_price"
+                    type="number"
+                    min="0"
+                    step="0.01"
+                    prefix="RM"
+                    required={false}
+                    formData={{ listed_price: listedPrice }}
+                    errors={
+                      errors.listed_price
+                        ? { listed_price: t(errors.listed_price) }
+                        : undefined
+                    }
+                    updateFormData={(_field, value) => {
+                      setListedPrice(value);
+                      setErrors((prev) => ({ ...prev, listed_price: '' }));
+                    }}
+                  />
+                  <p className="-mt-3 mb-4 text-xs text-slate-600">
+                    {t(
+                      'Change it if the customer had more or less than estimated.',
+                    )}
+                  </p>
+                </div>
+              )}
               <div className="flex justify-between gap-3">
                 <dt>{t('New materials')}</dt>
                 <dd>
@@ -605,6 +710,14 @@ const CollectModal = ({
                 </dd>
               </div>
             </dl>
+            {priceChanged && (
+              <p className="mt-3 text-xs text-amber-700">
+                {t(
+                  'Price changed from the agreed RM{amount}. Accounting will see the change when reviewing this payment.',
+                  { amount: (agreedCents / 100).toFixed(2) },
+                )}
+              </p>
+            )}
           </div>
         )}
         <AlertBanner message={t(errors.price ?? '')} />

@@ -5,6 +5,7 @@ import { useState } from 'react';
 import {
   LuArrowLeft,
   LuCalendar,
+  LuHash,
   LuMapPin,
   LuPackage,
   LuTruck,
@@ -259,6 +260,17 @@ const FinanceRecordDetailsView = ({
                 icon={<LuUserCheck className="size-4" />}
                 label={t('Reimbursed by')}
                 value={record.reimbursed_by}
+              />
+            )}
+            {record.reimbursement_reference && (
+              <InfoRow
+                icon={<LuHash className="size-4" />}
+                label={t('Payment reference')}
+                value={
+                  <span className="break-all font-mono">
+                    {record.reimbursement_reference}
+                  </span>
+                }
               />
             )}
             {record.reimbursed_at && (

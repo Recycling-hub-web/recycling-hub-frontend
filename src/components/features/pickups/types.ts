@@ -65,6 +65,9 @@ type PickupRequestItem = {
   quantity_unit: string;
   collected_quantity: string | null;
   on_site_price?: string | null;
+  /** This material's own agreed price when the order was priced per
+   * item; null for a lump-sum order (use the order's `price`). */
+  agreed_price?: string | null;
 };
 
 /** One of up to 4 reference photos attached at Order creation — see

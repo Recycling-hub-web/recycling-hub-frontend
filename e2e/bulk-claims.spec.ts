@@ -39,8 +39,12 @@ test('admin records one payment for two claims from the same driver', async ({
   await expect(dialog.getByText('RM 150.00', { exact: true })).toBeVisible();
   await dialog.getByRole('button', { name: 'Confirm payment' }).click();
   await expect(
-    dialog.getByText('Upload proof of the combined payment.'),
+    dialog.getByText('Enter the reference of the combined payment.'),
   ).toBeVisible();
+  const reference = `DN-E2E-BULK-${Date.now()}`;
+  await dialog
+    .locator('[data-field="bulk_payment_reference"] input')
+    .fill(reference);
   await mockStorageUploads(page);
   await attachPhoto(dialog.locator('[data-field="bulk_payment_proof"]'));
   await page.setViewportSize({ width: 390, height: 844 });
@@ -68,6 +72,10 @@ test('admin records one payment for two claims from the same driver', async ({
   expect(records.map((record) => record.amount_approved).sort()).toEqual([
     '100.00',
     '50.00',
+  ]);
+  expect(records.map((record) => record.payment_reference)).toEqual([
+    reference,
+    reference,
   ]);
   expect(records[0].payment_proof.file_key).toBeTruthy();
   expect(records[0].payment_proof.file_key).toBe(

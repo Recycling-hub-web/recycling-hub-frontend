@@ -47,6 +47,8 @@ type FinanceRecordListItem = {
   payment_method: FinancePaymentMethod | '';
   proof_of_payment: ProofOfPayment;
   reimbursement_proof: ProofOfPayment;
+  /** Bank/DuitNow transaction reference of the pay-back to the driver. */
+  reimbursement_reference: string;
   status: FinanceStatus;
   claimed_at: string | null;
   verified_at: string | null;
