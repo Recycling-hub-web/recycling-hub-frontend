@@ -69,6 +69,23 @@ const en = {
     services: 'Services',
     solutions: 'Solutions',
     resources: 'Resources',
+    blog: 'Blog',
+    faq: 'FAQ',
+    resourceItems: {
+      guides: {
+        title: 'Guides',
+        summary:
+          'DOE registration, SW110 compliance and data destruction, explained.',
+      },
+      blog: {
+        title: 'Blog',
+        summary: 'Recycling tips, news and stories from our team.',
+      },
+      faq: {
+        title: 'FAQ',
+        summary: 'Quick answers on pickups, payment and documents.',
+      },
+    },
     viewAllServices: 'View All Services',
     viewAllSolutions: 'View All Solutions',
   },
@@ -1347,6 +1364,8 @@ const en = {
     lastUpdated: 'Last updated',
     minRead: '{count} min read',
     faqHeading: 'Frequently asked questions',
+    moreHeading: 'More articles',
+    viewAll: 'View all articles',
     cta: {
       heading: 'Ready to recycle?',
       body: 'Free home pickup in the Klang Valley for at least 3 items, paid instantly via DuitNow. Businesses across Malaysia can request a quote.',

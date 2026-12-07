@@ -1,22 +1,28 @@
 'use client';
 
 import Link from 'next/link';
-import { LuArrowLeft, LuClock } from 'react-icons/lu';
+import { LuArrowLeft, LuArrowRight, LuClock } from 'react-icons/lu';
 
 import { useDictionary } from '../../../../hooks/useDictionary';
 import { Button } from '../../../ui/buttons/Button';
 import { AppDate } from '../../../ui/date/AppDate';
 import { fillTemplate } from '../../pickups/models/publicPickupRequestModel';
 import type { BlogPost } from '../types';
+import { PublicBlogCard } from './PublicBlogCard';
 
 type PublicBlogPostViewProps = {
   post: BlogPost;
+  /** Other published posts, shown as cards under the post. */
+  morePosts?: BlogPost[];
 };
 
 /** Renders the anonymous API response fetched by the page on the server:
  * the post, its FAQs (when it has any) and the pickup / quote buttons
  * every post ends with. */
-const PublicBlogPostView = ({ post }: PublicBlogPostViewProps) => {
+const PublicBlogPostView = ({
+  post,
+  morePosts = [],
+}: PublicBlogPostViewProps) => {
   const { blog } = useDictionary();
 
   return (
@@ -111,6 +117,35 @@ const PublicBlogPostView = ({ post }: PublicBlogPostViewProps) => {
           </div>
         </aside>
       </div>
+
+      {morePosts.length > 0 && (
+        <section
+          className="mx-auto mt-16 max-w-6xl px-5 md:px-8"
+          aria-labelledby="more-posts"
+        >
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <h2
+              id="more-posts"
+              className="font-montserrat text-2xl font-extrabold text-neutral-950"
+            >
+              {blog.moreHeading}
+            </h2>
+            <Link
+              href="/resources/blog"
+              className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-brand-700 hover:text-brand-800"
+            >
+              {blog.viewAll} <LuArrowRight className="size-4" />
+            </Link>
+          </div>
+          <ul className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {morePosts.map((more) => (
+              <li key={more.id}>
+                <PublicBlogCard post={more} headingLevel="h3" />
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
     </article>
   );
 };

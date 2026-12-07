@@ -62,6 +62,23 @@ const bm: Dictionary = {
     services: 'Perkhidmatan',
     solutions: 'Penyelesaian',
     resources: 'Sumber',
+    blog: 'Blog',
+    faq: 'Soalan Lazim',
+    resourceItems: {
+      guides: {
+        title: 'Panduan',
+        summary:
+          'Pendaftaran DOE, pematuhan SW110 dan pemusnahan data, diterangkan.',
+      },
+      blog: {
+        title: 'Blog',
+        summary: 'Tip kitar semula, berita dan cerita daripada pasukan kami.',
+      },
+      faq: {
+        title: 'Soalan Lazim',
+        summary: 'Jawapan pantas tentang kutipan, bayaran dan dokumen.',
+      },
+    },
     viewAllServices: 'Lihat Semua Perkhidmatan',
     viewAllSolutions: 'Lihat Semua Penyelesaian',
   },
@@ -1352,6 +1369,8 @@ const bm: Dictionary = {
     lastUpdated: 'Kemas kini terakhir',
     minRead: '{count} minit bacaan',
     faqHeading: 'Soalan lazim',
+    moreHeading: 'Artikel lain',
+    viewAll: 'Lihat semua artikel',
     cta: {
       heading: 'Sedia untuk kitar semula?',
       body: 'Kutipan rumah percuma di Lembah Klang untuk sekurang-kurangnya 3 barang, dibayar serta-merta melalui DuitNow. Perniagaan di seluruh Malaysia boleh meminta sebut harga.',
