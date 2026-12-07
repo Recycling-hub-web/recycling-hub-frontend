@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { LuPlus } from 'react-icons/lu';
 
 import { ApiError } from '../../../../lib/api';
@@ -11,8 +11,8 @@ import { FilterSelect } from '../../../ui/FilterSelect';
 import { ConfirmModal } from '../../../ui/modal/ConfirmModal';
 import { PageHeader } from '../../../ui/PageHeader';
 import { useToast } from '../../../ui/toast/ToastContext';
-import { NONE_CATEGORY, STATUS_FILTER_OPTIONS } from '../constants';
-import { useBlogPosts, useDeleteBlogPost, usePostCategories } from '../hooks';
+import { STATUS_FILTER_OPTIONS } from '../constants';
+import { useBlogPosts, useDeleteBlogPost } from '../hooks';
 import type { BlogPost, BlogStatus } from '../types';
 import { BlogPostTable } from './BlogPostTable';
 
@@ -48,17 +48,6 @@ const BlogPostsView = ({ basePath }: BlogPostsViewProps) => {
     search: search || undefined,
   });
   const { execute: deletePost, loading: deleting } = useDeleteBlogPost();
-  const categoryOptions = usePostCategories();
-
-  const categoryNameById = useMemo(
-    () =>
-      Object.fromEntries(
-        categoryOptions
-          .filter((o) => o.value !== NONE_CATEGORY)
-          .map((o) => [o.value, o.label]),
-      ),
-    [categoryOptions],
-  );
 
   const handleStatusFilterChange = (value: string) => {
     setStatusFilter(value as BlogStatus | '');
@@ -123,7 +112,6 @@ const BlogPostsView = ({ basePath }: BlogPostsViewProps) => {
         error={error}
         onRetry={refetch}
         basePath={basePath}
-        categoryNameById={categoryNameById}
         onDeleteRequest={setPendingDelete}
       />
 

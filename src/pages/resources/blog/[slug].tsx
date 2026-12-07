@@ -76,27 +76,14 @@ export const getServerSideProps: GetServerSideProps<
   const post = await serverGet<BlogPost>(`/blogs/${encodeURIComponent(slug)}/`);
   if (!post || post.status !== 'published') return { notFound: true };
 
-  // "More articles": same category first, then the newest — both in the
-  // post's language, never the post itself. A failed fetch just means
-  // fewer cards.
-  const lang = encodeURIComponent(post.language);
-  const [sameCategory, latest] = await Promise.all([
-    post.category
-      ? serverGet<Paginated<BlogPost>>(
-          `/blogs/?language=${lang}&category=${encodeURIComponent(post.category)}`,
-        )
-      : null,
-    serverGet<Paginated<BlogPost>>(`/blogs/?language=${lang}`),
-  ]);
-  const seen = new Set([post.id]);
-  const morePosts: BlogPost[] = [];
-  [...(sameCategory?.results ?? []), ...(latest?.results ?? [])].forEach(
-    (candidate) => {
-      if (morePosts.length >= MORE_POSTS || seen.has(candidate.id)) return;
-      seen.add(candidate.id);
-      morePosts.push(candidate);
-    },
+  // "More articles": the newest other posts in the post's language. A
+  // failed fetch just means no cards.
+  const latest = await serverGet<Paginated<BlogPost>>(
+    `/blogs/?language=${encodeURIComponent(post.language)}`,
   );
+  const morePosts = (latest?.results ?? [])
+    .filter((candidate) => candidate.id !== post.id)
+    .slice(0, MORE_POSTS);
   return { props: { post, morePosts } };
 };
 

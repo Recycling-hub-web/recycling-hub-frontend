@@ -1,20 +1,6 @@
 import type { BadgeVariant } from '../../ui/badges/variants';
 import type { BlogContentType, BlogLanguage, BlogStatus } from './types';
 
-// Blog posts are categorized against the same generic Category model as
-// Material Categories, just a different module — see
-// apps.blogs.models.BlogPost.category's `limit_choices_to`. Migration
-// blogs/0003 creates the four the editor offers: Home recycling,
-// Business & compliance, Data security, Company news.
-const CATEGORY_MODULE = 'posts' as const;
-
-// SelectField always renders its own disabled `<option value="">Select
-// ...</option>` ahead of whatever options are passed in — an actual
-// "none" choice can't use value: '' too, or the disabled placeholder
-// wins the display (see recycling-hub-categories-module memory). Same
-// sentinel pattern reused for every optional single-select below.
-const NONE_CATEGORY = 'none' as const;
-
 const STATUS_LABELS: Record<BlogStatus, string> = {
   draft: 'Draft',
   published: 'Published',
@@ -67,12 +53,10 @@ const LANGUAGE_OPTIONS = (Object.keys(LANGUAGE_LABELS) as BlogLanguage[]).map(
 );
 
 export {
-  CATEGORY_MODULE,
   CONTENT_TYPE_LABELS,
   CONTENT_TYPE_OPTIONS,
   LANGUAGE_LABELS,
   LANGUAGE_OPTIONS,
-  NONE_CATEGORY,
   STATUS_BADGE_VARIANT,
   STATUS_FILTER_OPTIONS,
   STATUS_LABELS,

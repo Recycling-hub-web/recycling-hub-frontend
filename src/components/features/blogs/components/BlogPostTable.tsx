@@ -31,7 +31,6 @@ type BlogPostTableProps = {
   /** /super-admin/blogs or /staff/blogs — one component serves both role
    * areas, same as every other table this session. */
   basePath: string;
-  categoryNameById: Record<string, string>;
   onDeleteRequest: (post: BlogPost) => void;
 };
 
@@ -49,11 +48,10 @@ const BlogPostTable = ({
   error,
   onRetry,
   basePath,
-  categoryNameById,
   onDeleteRequest,
 }: BlogPostTableProps) => {
   const router = useRouter();
-  const columnCount = 5;
+  const columnCount = 4;
 
   const renderRows = () => {
     if (loading) return <TableLoadingRow colSpan={columnCount} />;
@@ -123,9 +121,6 @@ const BlogPostTable = ({
             </div>
           </div>
         </td>
-        <td className="max-w-[160px] truncate px-6 py-4 text-slate-500">
-          {p.category ? categoryNameById[p.category] ?? '—' : '—'}
-        </td>
         <td className="px-6 py-4">
           <StatusBadge variant={STATUS_BADGE_VARIANT[p.status]}>
             {STATUS_LABELS[p.status]}
@@ -190,9 +185,6 @@ const BlogPostTable = ({
           <tr>
             <th className="px-6 py-3 text-left font-semibold text-slate-500">
               Title
-            </th>
-            <th className="px-6 py-3 text-left font-semibold text-slate-500">
-              Category
             </th>
             <th className="px-6 py-3 text-left font-semibold text-slate-500">
               Status

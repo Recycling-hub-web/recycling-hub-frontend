@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import {
   LuArrowLeft,
   LuCalendar,
@@ -12,7 +12,6 @@ import {
   LuLanguages,
   LuPencil,
   LuStar,
-  LuTag,
   LuTrash2,
 } from 'react-icons/lu';
 
@@ -37,7 +36,6 @@ import {
 } from '../constants';
 import { useBlogPost, useDeleteBlogPost } from '../hooks';
 import { htmlToText } from '../models/blogPostFormModel';
-import { getCategoryName } from '../services/blogService';
 
 type BlogPostDetailsViewProps = {
   postId: string;
@@ -53,27 +51,6 @@ const BlogPostDetailsView = ({
   const { post, loading, error, refetch } = useBlogPost(postId);
   const { execute: deletePost, loading: deleting } = useDeleteBlogPost();
   const [confirmOpen, setConfirmOpen] = useState(false);
-  const [categoryName, setCategoryName] = useState<string | null>(null);
-
-  useEffect(() => {
-    const categoryId = post?.category;
-    if (!categoryId) {
-      setCategoryName(null);
-      return undefined;
-    }
-    let cancelled = false;
-    getCategoryName(categoryId)
-      .then((category) => {
-        if (!cancelled) setCategoryName(category.name);
-      })
-      .catch(() => {
-        if (!cancelled) setCategoryName(null);
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, [post?.category]);
-
   const handleConfirmDelete = async () => {
     if (!post) return;
     try {
@@ -176,11 +153,6 @@ const BlogPostDetailsView = ({
 
       <Card className="p-5">
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-          <InfoRow
-            icon={<LuTag className="size-4" />}
-            label="Category"
-            value={categoryName ?? (post.category ? 'Loading…' : 'None')}
-          />
           <InfoRow
             icon={<LuCalendar className="size-4" />}
             label="Published"
