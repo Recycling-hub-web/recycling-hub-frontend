@@ -55,7 +55,9 @@ const Footer = () => {
               >
                 {BRAND.email}
               </a>
-              <span className="text-xs text-slate-500">{BRAND.legalName}</span>
+              <span className="text-xs text-slate-500">
+                {BRAND.companyLine}
+              </span>
               <span className="text-xs text-slate-600">
                 {BRAND.businessHours}
               </span>

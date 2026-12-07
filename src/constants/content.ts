@@ -31,6 +31,8 @@ export const ASSETS = {
 export const BRAND = {
   name: 'Recycling Hub',
   legalName: 'RECYCLING HUB SDN. BHD.',
+  registrationNo: '202601029453 (1691548-U)',
+  companyLine: 'RECYCLING HUB SDN. BHD. (202601029453 / 1691548-U)',
   tagline: 'Certified E-Waste Collection & Disposal for Malaysia.',
   email: 'info@recyclinghub.eco',
   phone: '+60 11-6766 3035',
@@ -60,13 +62,6 @@ export const BRAND = {
 // Each hero now speaks directly to the reader's specific concern on that page, not a generic brand statement.
 
 export const PAGE_HEROES = {
-  about: {
-    eyebrow: 'Who We Are',
-    headline: 'Three Founders.',
-    headlineAccent: 'One Mandate: Built for Malaysia.',
-    description:
-      'We are a team based in Klang Valley. We built Recycling Hub because Malaysian households and businesses deserved an e-waste collector that was registered, documented, and honest about what happens to your devices after pickup.',
-  },
   pricing: {
     eyebrow: 'Pricing',
     headline: 'Fixed Price. No Retainers.',
@@ -144,140 +139,6 @@ export const HOW_IT_WORKS = {
       description:
         'Receive instant DuitNow payment the moment your devices are collected.',
     },
-  ],
-};
-
-// ─── About ────────────────────────────────────────────────────────────────────
-// Headline names the team size (three engineers) — human and honest for a startup.
-// Body copy names Klang Valley — where the company operates, consistent with the Klang Valley-only pickup service area.
-// Team bios rewritten to emphasise Recycling Hub-specific roles, not just academic credentials.
-
-export const ABOUT = {
-  eyebrow: 'Who We Are',
-  headline:
-    'Three Founders Building the E-Waste Collector Malaysia Actually Needs.',
-  body: 'Recycling Hub is based in Klang Valley, Malaysia. We saw how much e-waste was ending up with informal scrap dealers, with no registration, no data destruction, and no paper trail, and built the alternative we always wished existed: DOE-registered, fully documented, and honest about what happens to your devices after we collect them.',
-  team: [
-    {
-      name: 'Kedir Jabir',
-      role: 'Co-Founder · Software Engineer',
-      tagline: 'Backend Engineer · Systems & Operations',
-      bio: 'ALX Software Engineering graduate with hands-on experience in production web systems. Leads backend architecture and operational systems at Recycling Hub.',
-      linkedin: 'https://www.linkedin.com/in/ibnu-jabir/',
-      initials: 'IJ',
-    },
-    {
-      name: 'Adnan Madi',
-      role: 'Co-Founder · Frontend Developer',
-      tagline: 'Frontend Engineer · MSc candidate at Universiti Malaya',
-      bio: 'Software engineer specialising in web systems and UI engineering. Based in Petaling Jaya, Selangor. Leads product and frontend development at Recycling Hub.',
-      linkedin: 'https://www.linkedin.com/in/adnan-madi417/',
-      initials: 'AM',
-    },
-    {
-      name: 'Abderrahmane Bouzemlal',
-      role: 'Co-Founder · Software Engineering',
-      tagline: 'Backend Engineer · Django & REST APIs',
-      bio: 'Specialises in backend web applications using Django and REST APIs. Leads data systems and booking infrastructure at Recycling Hub.',
-      linkedin: 'https://www.linkedin.com/in/abderrahmanebouzemlal/',
-      initials: 'AB',
-    },
-  ],
-};
-
-// Values: grounded in the same claims already established and evidenced under /services and
-// /resources (DOE/SW110 status, certified data destruction, free individual pickup) — no new,
-// unverifiable claims about the team's expertise or operations introduced here.
-
-export const ABOUT_VALUES = [
-  {
-    title: 'Compliance-First',
-    description:
-      'Every collection — individual or bulk — is carried out under our DOE-registered status, with SW110 scheduled-waste compliance for business volumes. We do not run informal collection rounds.',
-    icon: 'shield',
-  },
-  {
-    title: 'Built for Malaysia',
-    description:
-      'We operate under Malaysian e-waste regulation, not a generic global playbook — DOE registration, SW110 classification, and DuitNow payment, built around how collection actually works here.',
-    icon: 'map',
-  },
-  {
-    title: 'Simplicity',
-    description:
-      'Free doorstep pickup for individuals in Klang Valley, minimum 3 devices, no paperwork. Transparent quoting for bulk and enterprise collection. We eliminate the uncertainty that makes disposal feel complicated.',
-    icon: 'zap',
-  },
-  {
-    title: 'Data Security',
-    description:
-      'Every data-bearing device goes through certified data destruction — physical, not a reversible software wipe — with a serialized certificate and full chain-of-custody tracking from collection to destruction.',
-    icon: 'lock',
-  },
-];
-
-// Timeline: milestones grounded only in facts already established elsewhere on the site (DOE
-// registration, SW110 compliance, the platform itself existing). TODO: confirm exact founding
-// year and milestone order against actual company history before treating this as final —
-// carried over from the previous (unverified) timeline rather than newly invented here.
-
-export const ABOUT_TIMELINE = [
-  {
-    year: '2024',
-    title: 'Recycling Hub Founded',
-    description:
-      'Founded to give Malaysian households and businesses a properly registered, documented alternative to informal scrap collection — one that treats device data and compliance paperwork as seriously as the electronics themselves.',
-  },
-  {
-    year: '2024',
-    title: 'DOE Registration Secured',
-    description:
-      'Registered as a DOE e-waste collector, putting every collection — individual or bulk — under regulated, auditable status instead of an informal scrap channel.',
-  },
-  {
-    year: '2025',
-    title: 'SW110 Compliance Framework Built',
-    description:
-      'Built out the scheduled-waste compliance process for bulk and industrial collection — consignment notes, certified data destruction, and documentation ready for audit.',
-  },
-  {
-    year: '2025',
-    title: 'Recyclinghub.eco Launched',
-    description:
-      'Launched the platform for booking free individual pickup in Klang Valley, requesting bulk quotes, and retrieving collection certificates via Track & Trace.',
-  },
-];
-
-// Who We Work With: categories mirror the market segments already established under /solutions
-// (Individuals & Households, Corporate & Enterprise, Government/NGO) rather than inventing new
-// customer types. "systems" replaced with accepted device categories — the accounting-software
-// list made no sense once this section covers e-waste collection, not e-invoice integration.
-
-export const ABOUT_WHO_WE_WORK_WITH = {
-  eyebrow: 'Who We Work With',
-  headline: 'Built for Malaysia at Every Scale',
-  categories: [
-    {
-      label: 'Individuals & Households',
-      description:
-        'Anyone clearing out old phones, laptops, or a drawer of dead electronics in Klang Valley — free doorstep pickup, minimum 3 devices, instant DuitNow payment.',
-    },
-    {
-      label: 'Corporate & Enterprise',
-      description:
-        'Offices, warehouses, and factories generating e-waste on an ongoing basis — recurring SW110-compliant collection, certified data destruction, and ESG reporting.',
-    },
-    {
-      label: 'Government & NGOs',
-      description:
-        'Public sector agencies, GLCs, and registered non-profits that need procurement-ready compliance and transparent, auditable documentation.',
-    },
-  ],
-  deviceCategories: [
-    'Phones & Tablets',
-    'Laptops & Computers',
-    'Monitors & Displays',
-    'Small Office IT Peripherals',
   ],
 };
 

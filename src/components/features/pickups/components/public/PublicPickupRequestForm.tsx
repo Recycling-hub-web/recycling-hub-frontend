@@ -267,6 +267,39 @@ const PublicPickupRequestForm = () => {
                           {form.selectedLocation.longitude.toFixed(5)}
                         </p>
                       )}
+                      <fieldset className="mb-5" data-field="categories">
+                        <legend className="text-sm font-semibold text-slate-900">
+                          {copy.categories}
+                        </legend>
+                        <p className="mt-1 text-xs text-slate-500">
+                          {copy.categoriesHelper}
+                        </p>
+                        <div className="mt-3 flex flex-wrap gap-2">
+                          {form.categoryLabels.map((label, index) => {
+                            const checked = form.categories.includes(index);
+                            return (
+                              <label
+                                key={label}
+                                className={`flex min-h-9 cursor-pointer items-center gap-2 rounded-full border px-3 py-1.5 text-sm transition-colors ${
+                                  checked
+                                    ? 'border-brand-500 bg-brand-50 text-brand-700'
+                                    : 'border-slate-200 text-slate-600 hover:bg-slate-50'
+                                }`}
+                              >
+                                <input
+                                  type="checkbox"
+                                  name="categories"
+                                  checked={checked}
+                                  disabled={submitting}
+                                  onChange={() => form.toggleCategory(index)}
+                                  className="accent-brand-600"
+                                />
+                                {label}
+                              </label>
+                            );
+                          })}
+                        </div>
+                      </fieldset>
                       <PickupPhotosUploader
                         value={form.photos}
                         onChange={form.changePhotos}
@@ -328,6 +361,13 @@ const PublicPickupRequestForm = () => {
                             {
                               label: copy.pickupAddress,
                               value: formData.pickup_address,
+                            },
+                            {
+                              label: copy.categories,
+                              value: [...form.categories]
+                                .sort((a, b) => a - b)
+                                .map((i) => form.categoryLabels[i])
+                                .join(', '),
                             },
                             {
                               label: copy.photos,

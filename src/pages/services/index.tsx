@@ -6,6 +6,7 @@ import { Meta } from '../../components/layout/Meta';
 import { PublicSeoSchema } from '../../components/layout/PublicSeoSchema';
 import { ServicesGrid } from '../../components/public/services/ServicesGrid';
 import { ServicesTrustBar } from '../../components/public/services/ServicesTrustBar';
+import { AcceptedItemsSection } from '../../components/public/shared/AcceptedItemsSection';
 import { ReusableHero } from '../../components/ui/hero';
 import { useDictionary } from '../../hooks/useDictionary';
 import { PublicLayout } from '../../layouts/PublicLayout';
@@ -29,6 +30,7 @@ const ServicesPage: NextPageWithLayout = () => {
       />
       <ServicesTrustBar />
       <ServicesGrid />
+      <AcceptedItemsSection />
       <section className="bg-white px-5 pb-16 md:px-8">
         <div className="mx-auto max-w-3xl">
           <h2 className="text-2xl font-bold text-neutral-950">

@@ -15,6 +15,16 @@ const ServiceAreaSection = () => {
         <p className="mt-4 leading-relaxed text-slate-600">
           {serviceArea.description}
         </p>
+        <p className="mt-3 leading-relaxed text-slate-600">
+          {serviceArea.businessOutside.text}
+          <Link
+            href="/request-quote"
+            className="font-semibold text-brand-700 underline underline-offset-4"
+          >
+            {serviceArea.businessOutside.link}
+          </Link>
+          .
+        </p>
         <div className="mt-6 flex flex-col gap-4 text-brand-700 underline underline-offset-4">
           <Link href="/services/collection-pickup">
             {serviceArea.householdLink}

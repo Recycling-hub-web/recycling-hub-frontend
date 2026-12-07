@@ -2,7 +2,7 @@ import {
   joinPhoneNumber,
   validatePhoneNumber,
 } from '../../../../constants/dialCodes';
-import type { Dictionary } from '../../../../locales/en';
+import { type Dictionary, en } from '../../../../locales/en';
 import { fieldLimit, validateText } from '../../../form/validation';
 import type { OrderPhoto } from '../components/shared/PickupPhotosUploader';
 import type { PickupRequestCreatePayload } from '../services/pickupService';
@@ -110,19 +110,47 @@ const validatePublicStep = (
   return errors;
 };
 
+/** The item categories a visitor can tick on the "What to collect"
+ * step, by index: the six accepted categories (same list as the
+ * "What can I recycle?" section), then "Other". */
+const categoryLabels = (dictionary: Dictionary) => [
+  ...dictionary.home.accepted.categories.map((c) => c.title),
+  dictionary.pickupRequest.form.categoryOther,
+];
+
+/** The note sent to the API: the ticked categories (always in English,
+ * so staff read one wording whatever language the visitor used) on the
+ * first line, then the visitor's own note. There's no categories field
+ * on the API, so they travel in `note`. */
+const buildPublicNote = (note: string, categories: number[]) => {
+  const labels = categoryLabels(en);
+  const picked = [...categories]
+    .sort((a, b) => a - b)
+    .map((i) => labels[i])
+    .filter(Boolean);
+  const lines = [
+    picked.length
+      ? `${en.pickupRequest.form.categoriesNoteLabel}: ${picked.join(', ')}`
+      : '',
+    note.trim(),
+  ].filter(Boolean);
+  return lines.join('\n\n') || undefined;
+};
+
 /** The POST body — key for key, the single-page form's (keys left
  * `undefined` are dropped when sent). Always a business request: the
  * public site has no individual option. */
 const buildPublicPayload = (
   data: PublicFormState,
   photos: OrderPhoto[],
+  categories: number[] = [],
 ): PickupRequestCreatePayload => ({
   full_name: data.full_name.trim(),
   email: data.email.trim() || undefined,
   phone_number: joinPhoneNumber(data.phone_dial_code, data.phone_local.trim()),
   request_type: 'business',
   pickup_address: data.pickup_address.trim(),
-  note: data.note.trim() || undefined,
+  note: buildPublicNote(data.note, categories),
   photos: photos.map((p) => p.file_key),
 });
 
@@ -137,7 +165,9 @@ const fillTemplate = (
   );
 
 export {
+  buildPublicNote,
   buildPublicPayload,
+  categoryLabels,
   fillTemplate,
   PUBLIC_INITIAL_STATE,
   PUBLIC_STEP_FIELDS,

@@ -2,13 +2,15 @@ import { motion } from 'framer-motion';
 import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
 
-import { ABOUT_VALUES, ASSETS, LOGO_SIZE } from '../../../constants/content';
+import { ASSETS, LOGO_SIZE } from '../../../constants/content';
+import { useDictionary } from '../../../hooks/useDictionary';
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
-const LABELS = ['Vision', 'Mission', 'Core Values'];
-
 const FoundationSection = () => {
+  const {
+    about: { foundation },
+  } = useDictionary();
   const [activeIndex, setActiveIndex] = useState(0);
   const sectionRefs = useRef<(HTMLDivElement | null)[]>([]);
 
@@ -53,10 +55,10 @@ const FoundationSection = () => {
           className="mb-20 text-center"
         >
           <p className="text-xs font-semibold uppercase tracking-widest text-slate-600">
-            Who We Are
+            {foundation.eyebrow}
           </p>
           <h2 className="mt-3 font-montserrat text-4xl font-bold tracking-tight text-neutral-950 md:text-5xl">
-            Vision, Mission &amp; Values
+            {foundation.heading}
           </h2>
         </motion.div>
 
@@ -66,7 +68,7 @@ const FoundationSection = () => {
           <div className="hidden shrink-0 lg:block lg:w-72">
             <div className="sticky top-1/3">
               <ul className="space-y-6">
-                {LABELS.map((label, i) => (
+                {foundation.labels.map((label, i) => (
                   <li key={label}>
                     <button
                       type="button"
@@ -115,12 +117,10 @@ const FoundationSection = () => {
                   />
                 </div>
                 <h3 className="font-montserrat text-2xl font-bold text-neutral-950">
-                  Our Vision
+                  {foundation.visionTitle}
                 </h3>
                 <p className="mt-4 text-base leading-relaxed text-slate-500">
-                  A Malaysia where no old device ends up with an informal scrap
-                  dealer — every collection registered, every device accounted
-                  for, and every byte of data properly destroyed.
+                  {foundation.vision}
                 </p>
               </motion.div>
             </div>
@@ -149,12 +149,10 @@ const FoundationSection = () => {
                   />
                 </div>
                 <h3 className="font-montserrat text-2xl font-bold text-white">
-                  Our Mission
+                  {foundation.missionTitle}
                 </h3>
                 <p className="mt-4 text-base leading-relaxed text-white/75">
-                  To make DOE-registered, fully documented e-waste collection
-                  the easy default — free for individuals, compliant and
-                  reported for businesses, and safe for your data either way.
+                  {foundation.mission}
                 </p>
               </motion.div>
             </div>
@@ -183,10 +181,10 @@ const FoundationSection = () => {
                   />
                 </div>
                 <h3 className="font-montserrat text-2xl font-bold text-neutral-950">
-                  Core Values
+                  {foundation.valuesTitle}
                 </h3>
                 <ul className="mt-6 space-y-4">
-                  {ABOUT_VALUES.map((v) => (
+                  {foundation.values.map((v) => (
                     <li key={v.title} className="flex items-start gap-3">
                       <span className="mt-[7px] size-1.5 shrink-0 rounded-full bg-brand-500" />
                       <p className="text-sm leading-relaxed text-slate-500">

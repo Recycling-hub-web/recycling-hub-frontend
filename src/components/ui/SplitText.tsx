@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import { Fragment } from 'react';
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
@@ -56,14 +57,19 @@ const SplitText = ({
         gap: '0.25em',
       }}
     >
+      {/* The flex gap spaces the words visually; the ' ' text nodes keep
+          real spaces in the text that crawlers, copy-paste and screen
+          readers see (whitespace-only flex children are not rendered). */}
       {text.split(' ').map((w, i) => (
-        <motion.span
-          key={`${w}-${i}`}
-          variants={word}
-          style={{ display: 'inline-block', willChange: 'transform' }}
-        >
-          {w}
-        </motion.span>
+        <Fragment key={`${w}-${i}`}>
+          {i > 0 && ' '}
+          <motion.span
+            variants={word}
+            style={{ display: 'inline-block', willChange: 'transform' }}
+          >
+            {w}
+          </motion.span>
+        </Fragment>
       ))}
     </MotionTag>
   );

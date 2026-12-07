@@ -28,22 +28,22 @@ const bm: Dictionary = {
     home: {
       title: 'Kitar semula sisa elektronik | Recycling Hub',
       description:
-        'Kitar semula sisa elektronik di Lembah Klang: pickup percuma dengan minimum 3 peranti untuk isi rumah, bayaran DuitNow serta-merta. Minta kutipan hari ini.',
+        'Kitar semula elektronik dan perkakas rumah: kutipan rumah percuma di Lembah Klang untuk 3+ barang, bayaran DuitNow segera, kutipan perniagaan seluruh Malaysia.',
     },
     services: {
       title: 'Perkhidmatan kutipan e-waste | Recycling Hub',
       description:
-        'Perkhidmatan kutipan e-waste di Lembah Klang: pickup rumah percuma untuk 3+ peranti, kutipan pukal dan pemusnahan data. Hubungi kami untuk sebut harga.',
+        'Kutipan elektronik dan perkakas rumah: kutipan rumah percuma di Lembah Klang untuk 3+ barang, kutipan perniagaan seluruh Malaysia, pemusnahan data diperakui.',
     },
     faq: {
       title: 'Soalan lazim kitar semula e-waste | Recycling Hub',
       description:
-        'Soalan lazim kitar semula e-waste: peranti diterima, pickup rumah percuma minimum 3 peranti dan bayaran DuitNow di Lembah Klang. Baca dan minta kutipan.',
+        'Soalan lazim e-waste: elektronik dan perkakas rumah yang diterima, kutipan rumah percuma di Lembah Klang untuk 3+ barang, kutipan perniagaan seluruh Malaysia.',
     },
     quote: {
       title: 'Sebut harga pickup e-waste | Recycling Hub',
       description:
-        'Minta sebut harga pickup e-waste untuk kutipan pukal di Lembah Klang. Pickup rumah percuma untuk 3+ peranti. Hubungi kami melalui WhatsApp.',
+        'Minta sebut harga kutipan e-waste perniagaan di seluruh Malaysia dan pemusnahan data diperakui. Kutipan rumah di Lembah Klang percuma untuk 3+ barang.',
     },
   },
 
@@ -70,7 +70,8 @@ const bm: Dictionary = {
     generalEnquiries: 'Pertanyaan umum',
     partnerships: 'Kerjasama',
 
-    tagline: 'Pickup e-waste di rumah di Lembah Klang.',
+    tagline:
+      'Kutipan di rumah di Lembah Klang · Kutipan perniagaan di seluruh Malaysia',
     servicesHeading: 'Perkhidmatan',
     companyHeading: 'Syarikat',
     legalHeading: 'Perundangan',
@@ -103,43 +104,86 @@ const bm: Dictionary = {
       eyebrow: 'Apa yang kami terima',
       headline: 'Apa yang boleh saya kitar semula?',
       subtext:
-        'Beritahu kami apa yang anda ada dan keadaannya. Pickup isi rumah di Lembah Klang adalah percuma untuk sekurang-kurangnya 3 peranti, dan anda dibayar serta-merta melalui DuitNow.',
+        'Kami menerima pelbagai barangan elektronik dan elektrik, dan memastikan semuanya diproses secara bertanggungjawab.',
       categories: [
         {
-          title: 'Telefon & tablet',
-          items: ['Telefon pintar', 'Tablet', 'Gajet peribadi kecil'],
+          title: 'Peranti Mudah Alih',
+          description: 'Telefon pintar, telefon biasa dan aksesori',
+          items: [
+            'Telefon iPhone & Android',
+            'Pengecas & sarung telefon',
+            'Peranti Bluetooth',
+          ],
         },
         {
-          title: 'Laptop & komputer',
-          items: ['Laptop', 'Komputer meja', 'Cakera keras'],
+          title: 'Komputer',
+          description: 'Komputer riba, komputer meja dan periferal',
+          items: [
+            'Komputer riba & meja',
+            'Papan kekunci & tetikus',
+            'Kabel & penyesuai',
+          ],
         },
         {
-          title: 'Monitor & skrin',
-          items: ['Monitor komputer', 'Skrin dan paparan'],
+          title: 'Peralatan Perniagaan & Pejabat',
+          description: 'Semua jenis peralatan perniagaan dan pejabat',
+          items: [
+            'Pelayan (server)',
+            'Pencetak',
+            'Mesin fotostat',
+            'Modem',
+            'Penghala (router)',
+            'Penerima (receiver)',
+            'Peralatan audio',
+            'Elektronik industri',
+          ],
         },
         {
-          title: 'Peralatan IT pejabat',
-          items: ['Peralatan IT pejabat', 'Pelayan (kutipan perniagaan)'],
+          title: 'Paparan',
+          description: 'Monitor, TV dan peranti skrin',
+          items: ['Monitor komputer', 'TV', 'Projektor'],
+        },
+        {
+          title: 'Peranti Storan',
+          description: 'Cakera keras, SSD dan kad memori',
+          items: ['Pemacu dalaman & luaran', 'Pemacu kilat USB', 'Kad memori'],
+        },
+        {
+          title: 'Perkakas Rumah',
+          description: 'Semua jenis perkakas elektrik rumah',
+          items: [
+            'Ketuhar gelombang mikro',
+            'Pengisar',
+            'Cerek',
+            'Kipas',
+            'Pembersih vakum',
+            'Seterika dan banyak lagi',
+          ],
         },
       ],
       askFirst: {
-        title: 'Tidak pasti? Tanya kami dahulu',
-        body: 'Pengecas dan kabel, bateri, peranti rosak, perkakas elektrik atau apa-apa yang tidak disenaraikan di sini: hantar gambar kepada kami melalui WhatsApp dan pasukan kami akan mengesahkannya sebelum pickup.',
+        title: 'Tidak pasti tentang sesuatu barang?',
+        body: 'Hantar gambar melalui WhatsApp dan kami akan sahkan sebelum kutipan.',
         cta: 'Hantar gambar melalui WhatsApp',
       },
       facts: [
-        'Pickup percuma untuk 3+ peranti',
-        'Lembah Klang',
+        'Kutipan rumah percuma untuk 3+ barang',
+        'Rumah di Lembah Klang',
+        'Perniagaan di seluruh Malaysia',
         'Bayaran serta-merta DuitNow',
         'Berdaftar dengan DOE',
       ],
-      requestPickup: 'Minta pickup',
+      requestPickup: 'Minta kutipan',
     },
 
     serviceArea: {
-      heading: 'Pickup e-waste di Lembah Klang',
+      heading: 'Kutipan e-waste di Lembah Klang',
       description:
-        'Tanya tentang pickup di Kuala Lumpur, Petaling Jaya, Shah Alam, Subang Jaya, Klang, Puchong, Cheras, Cyberjaya dan Putrajaya. Kongsi alamat anda supaya kami boleh mengesahkan akses dan masa kutipan.',
+        'Tanya tentang kutipan di rumah di Kuala Lumpur, Petaling Jaya, Shah Alam, Subang Jaya, Klang, Puchong, Cheras, Cyberjaya dan Putrajaya. Kongsi alamat anda supaya kami boleh mengesahkan akses dan masa kutipan.',
+      businessOutside: {
+        text: 'Perniagaan di luar Lembah Klang? Kami membuat kutipan di seluruh Malaysia — ',
+        link: 'minta sebut harga',
+      },
       householdLink: 'Ketahui perkhidmatan kutipan e-waste di rumah',
       businessLink: 'Urus kutipan e-waste pukal',
       quoteLink: 'Minta sebut harga pickup e-waste',
@@ -151,7 +195,7 @@ const bm: Dictionary = {
       headlineSuffix: '',
       imageAlt: 'Televisyen lama dan peralatan elektronik di atas rak',
       subheadline:
-        'Kitar semula sisa elektronik bermula di depan pintu anda. Recycling Hub menawarkan pickup e-waste percuma di Lembah Klang dengan minimum 3 peranti dan bayaran DuitNow serta-merta untuk isi rumah. Perniagaan boleh mengatur kutipan pukal, pemusnahan data bertauliah dan dokumen pematuhan.',
+        'Kitar semula sisa elektronik bermula di depan pintu anda. Recycling Hub menawarkan kutipan rumah percuma di Lembah Klang untuk sekurang-kurangnya 3 barang, dengan bayaran DuitNow serta-merta. Perniagaan di seluruh Malaysia boleh mengatur kutipan pukal, pemusnahan data diperakui dan dokumen pematuhan.',
       cta: 'Tempah Kutipan',
       statCardLabel: 'Akan datang',
       statCardValue: 'Statistik sebenar',
@@ -159,19 +203,19 @@ const bm: Dictionary = {
     },
 
     trustStrip: {
-      label: 'Pilihan kutipan untuk isi rumah dan perniagaan',
+      label: 'Pilihan kutipan untuk rumah dan perniagaan',
       stats: [
         {
           value: 'Percuma',
-          label: 'Pickup rumah di Lembah Klang',
+          label: 'Kutipan rumah di Lembah Klang',
         },
         {
-          value: '3 peranti',
+          value: '3 barang',
           label: 'Minimum untuk pickup rumah',
         },
         {
           value: 'DuitNow',
-          label: 'Bayaran isi rumah serta-merta',
+          label: 'Bayaran serta-merta untuk rumah',
         },
         {
           value: 'Perniagaan',
@@ -230,7 +274,7 @@ const bm: Dictionary = {
         {
           icon: 'plug',
           title: 'Ada telefon atau laptop lama?',
-          body: 'Minta kutipan peranti lama dengan minimum 3 peranti. Kongsi jenis dan keadaan peranti supaya pasukan kami boleh berbincang dengan anda sebelum pickup.',
+          body: 'Minta kutipan barangan elektronik dan elektrik lama anda dengan minimum 3 barang. Kongsi jenis dan keadaan barang supaya pasukan kami boleh berbincang dengan anda sebelum kutipan.',
         },
         {
           icon: 'shield',
@@ -271,7 +315,7 @@ const bm: Dictionary = {
           'Pemusnahan data bertauliah dengan sijil bersiri',
           'Rantaian jagaan penuh dari kutipan hingga pemprosesan',
           'Laporan pengalihan sedia ESG untuk rekod kelestarian anda',
-          'Bayaran DuitNow segera untuk kutipan individu',
+          'Bayaran DuitNow segera untuk kutipan rumah',
           'Pasukan khusus yang menguruskan kutipan pukal untuk anda',
         ],
       },
@@ -287,12 +331,12 @@ const bm: Dictionary = {
         {
           label: 'Tempah & Jadualkan',
           headline:
-            'Tempah kutipan dalam kurang seminit — untuk 3 peranti atau seratus.',
+            'Tempah kutipan dalam kurang seminit — untuk 3 barang atau seratus.',
           checklist: [
             'Tempahan melalui borang dalam talian atau WhatsApp',
-            'Slot fleksibel untuk isi rumah dan pejabat',
+            'Slot fleksibel untuk rumah dan pejabat',
             'Kutipan pukal dijadualkan mengikut operasi anda',
-            'Tiada akaun atau kontrak diperlukan untuk individu',
+            'Tiada akaun atau kontrak diperlukan untuk rumah',
             'Pengesahan dihantar sejurus selepas tempahan',
           ],
           // TODO: replace with real client quote
@@ -308,7 +352,7 @@ const bm: Dictionary = {
           headline: 'Kutipan berlesen, dijejaki sejak saat kami tiba.',
           checklist: [
             'Pasukan kutipan berdaftar DOE, mematuhi SW110',
-            'Kutipan di rumah untuk individu di Klang Valley, di tapak untuk perniagaan',
+            'Kutipan di rumah di Lembah Klang, di tapak untuk perniagaan di seluruh Malaysia',
             'Setiap item yang dikutip direkod semasa kutipan',
             'Pengangkutan selamat ke fasiliti pemprosesan kami',
             'Tiada peranti yang tidak direkodkan',
@@ -361,19 +405,19 @@ const bm: Dictionary = {
         },
         {
           label: 'Dapat Bayaran',
-          headline: 'Individu dibayar sejurus peranti mereka dikutip.',
+          headline: 'Rumah dibayar sejurus barang mereka dikutip.',
           checklist: [
             'Bayaran DuitNow segera semasa kutipan',
             'Tiada tempoh menunggu atau permintaan bayaran manual',
             'Bayaran disahkan sebelum pasukan kami beredar',
             'Tiada potongan tersembunyi',
-            'Sesuai untuk 3 peranti atau pembersihan penuh',
+            'Sesuai untuk 3 barang atau pembersihan penuh',
           ],
           // TODO: replace with real client quote
           quote:
             'Saya ada satu laci penuh telefon lama. Bayaran masuk ke DuitNow sebelum pun pasukan kutipan beredar.',
           authorInitials: 'HS',
-          authorLabel: 'Penjual Individu',
+          authorLabel: 'Penjual dari Rumah',
           authorRole: 'Petaling Jaya',
           mockupLabel: 'Pengesahan Bayaran DuitNow',
         },
@@ -441,14 +485,14 @@ const bm: Dictionary = {
         {
           number: '02',
           title: 'Kami Mengutip',
-          subtitle: 'Percuma, minimum 3 peranti',
+          subtitle: 'Percuma, minimum 3 barang',
           bullets: [
             {
               bold: 'Pasukan kami datang kepada anda',
               rest: ' pada masa yang dijadualkan',
             },
             {
-              bold: 'Semua peranti peribadi diterima',
+              bold: 'Semua barang anda yang diterima',
               rest: ' dalam satu lawatan',
             },
             {
@@ -481,7 +525,7 @@ const bm: Dictionary = {
 
     splitHero: {
       individual: {
-        badge: 'Untuk Individu',
+        badge: 'Untuk Rumah',
         headline: 'Kutipan E-Sisa Percuma Yang Boleh Dipercayai.',
         description:
           'Recycling Hub mengutip telefon, komputer riba, dan gajet lama anda secara percuma di seluruh Klang Valley — berdaftar DOE dan didokumenkan sepenuhnya, dengan bayaran segera melalui DuitNow sebaik sahaja kami mengutip.',
@@ -489,7 +533,7 @@ const bm: Dictionary = {
           'Kutipan percuma di rumah di Klang Valley',
           'Bayaran DuitNow segera',
           'Berdaftar DOE dan didokumenkan sepenuhnya',
-          '3 peranti, tiada dokumen',
+          '3 barang, tiada dokumen',
         ],
         cta: 'Tempah Kutipan',
         ctaHref: '/request-pickup',
@@ -515,17 +559,17 @@ const bm: Dictionary = {
       headline: 'Dua Laluan. Satu Rakan Kongsi Kitar Semula Bertauliah.',
       models: [
         {
-          badge: 'Untuk Individu',
+          badge: 'Untuk Rumah',
           name: 'Kitar Semula & Dapat Bayaran',
           price: 'Percuma',
           period: 'kutipan + bayaran segera',
           description:
-            'Tiada kos, tiada muslihat — kutipan individu sentiasa percuma, dan bayaran DuitNow anda masuk sebaik sahaja kami mengutip. Itulah keseluruhan cerita harga kami.',
+            'Tiada kos, tiada muslihat — kutipan rumah sentiasa percuma, dan bayaran DuitNow anda masuk sebaik sahaja kami mengutip. Itulah keseluruhan cerita harga kami.',
           features: [
-            'RM0 kepada anda — sentiasa percuma untuk individu',
+            'RM0 kepada anda — sentiasa percuma untuk rumah',
             'Dibayar segera melalui DuitNow semasa kutipan',
             'Tiada yuran atau potongan tersembunyi',
-            'Minimum 3 peranti setiap kutipan',
+            'Minimum 3 barang setiap kutipan',
           ],
           cta: 'Kitar Semula & Dapat Bayaran',
           ctaHref: '/contact',
@@ -550,7 +594,7 @@ const bm: Dictionary = {
         },
       ],
       footnote:
-        'Kutipan individu sentiasa percuma di seluruh Klang Valley — harga pukal dan perusahaan disahkan selepas penilaian ringkas jumlah anda.',
+        'Kutipan rumah sentiasa percuma di seluruh Lembah Klang — kutipan perniagaan di seluruh Malaysia diberi harga selepas penilaian ringkas jumlah anda.',
     },
 
     b2bSection: {
@@ -602,19 +646,19 @@ const bm: Dictionary = {
       headlineAccent: 'pickup',
       items: [
         {
-          question: 'Berapa peranti diperlukan untuk pickup?',
+          question: 'Adakah kutipan percuma, dan adakah minimum?',
           answer:
-            'Pickup rumah di Lembah Klang percuma untuk sekurang-kurangnya 3 peranti. Jika kurang, hubungi pasukan kami untuk membincangkan pilihan anda.',
+            'Kutipan rumah di Lembah Klang adalah percuma untuk sekurang-kurangnya 3 barang. Kutipan perniagaan diberi sebut harga secara berasingan.',
         },
         {
-          question: 'Bila bayaran isi rumah dibuat?',
+          question: 'Bila bayaran untuk kutipan rumah dibuat?',
           answer:
-            'Bayaran dibuat serta-merta melalui DuitNow semasa peranti rumah anda dikutip. Bincangkan peranti anda dengan pasukan kami terlebih dahulu; kutipan perniagaan mengikut sebut harga.',
+            'Bayaran dibuat serta-merta melalui DuitNow semasa barang di rumah anda dikutip. Bincangkan barang anda dengan pasukan kami terlebih dahulu; kutipan perniagaan mengikut sebut harga.',
         },
         {
-          question: 'Tidak pasti peranti anda boleh dikutip?',
+          question: 'Apa yang anda terima?',
           answer:
-            'Kongsi jenis dan keadaan peranti dengan pasukan kami. FAQ penuh menerangkan peranti yang diterima, urusan kutipan dan dokumen perniagaan.',
+            'Kami menerima pelbagai barangan elektronik dan elektrik dalam enam kategori: peranti mudah alih, komputer, peralatan perniagaan & pejabat, paparan (termasuk TV), peranti storan dan perkakas rumah seperti ketuhar gelombang mikro, cerek, kipas dan pembersih vakum. Tidak pasti tentang sesuatu barang? Hantar gambar melalui WhatsApp dan kami akan sahkan sebelum kutipan.',
         },
       ],
       seeMoreLabel: 'Lihat semua soalan lazim e-waste',
@@ -626,11 +670,11 @@ const bm: Dictionary = {
       headline:
         'Kutipan Percuma Untuk Anda. Pelupusan Bertauliah Untuk Perniagaan Anda.',
       subtext:
-        'Sama ada 3 peranti lama atau segudang peralatan yang telah bersara, Recycling Hub menguruskan kutipan, sijil, dan dokumen. Minta sebut harga pukal atau WhatsApp kami — kedua-duanya, anda akan mendapat jawapan dalam masa 24 jam.',
+        'Sama ada 3 barang lama atau segudang peralatan yang telah bersara, Recycling Hub menguruskan kutipan, sijil, dan dokumen. Minta sebut harga pukal atau WhatsApp kami — kedua-duanya, anda akan mendapat jawapan dalam masa 24 jam.',
       cta: 'Minta Sebut Harga Pukal',
       ctaHref: '/request-quote?service=bulk-industrial-collection',
       whatsapp: 'WhatsApp Kami',
-      note: 'Tiada komitmen diperlukan · Sebut harga dalam masa 24 jam · Kutipan individu sentiasa percuma',
+      note: 'Tiada komitmen diperlukan · Sebut harga dalam masa 24 jam · Kutipan rumah sentiasa percuma',
     },
   },
 
@@ -639,17 +683,17 @@ const bm: Dictionary = {
       'collection-pickup': {
         title: 'Pickup e-waste rumah | Recycling Hub',
         description:
-          'Pickup e-waste rumah percuma di Lembah Klang untuk minimum 3 peranti, dengan bayaran DuitNow serta-merta. Kongsi senarai peranti anda melalui WhatsApp.',
+          'Kutipan rumah percuma di Lembah Klang untuk sekurang-kurangnya 3 barangan elektronik atau elektrik, dengan bayaran DuitNow serta-merta. Kongsi senarai melalui WhatsApp.',
       },
       'bulk-industrial-collection': {
         title: 'Kutipan e-waste pukal | Recycling Hub',
         description:
-          'Aturkan kutipan e-waste pukal untuk peralatan IT pejabat di Lembah Klang. Bincangkan pemusnahan data dan dokumen. Minta sebut harga melalui WhatsApp.',
+          'Aturkan kutipan e-waste pukal di seluruh Malaysia untuk peralatan perniagaan dan pejabat. Bincangkan pemusnahan data dan dokumen. Minta sebut harga.',
       },
       'certified-data-destruction': {
         title: 'Pemusnahan data bertauliah | Recycling Hub',
         description:
-          'Minta pemusnahan data bertauliah untuk peranti perniagaan di Lembah Klang. Sahkan kaedah dan dokumentasi sebelum kutipan. Hubungi kami melalui WhatsApp.',
+          'Minta pemusnahan data diperakui untuk peranti perniagaan di seluruh Malaysia. Sahkan kaedah dan dokumentasi sebelum kutipan. Hubungi kami melalui WhatsApp.',
       },
       'esg-reporting': {
         title: 'Rekod kutipan e-waste | Recycling Hub',
@@ -659,12 +703,12 @@ const bm: Dictionary = {
       'material-recovery': {
         title: 'Kitar semula elektronik | Recycling Hub',
         description:
-          'Aturkan kitar semula elektronik di Lembah Klang dengan pickup rumah percuma untuk minimum 3 peranti dan bayaran DuitNow. Hubungi kami melalui WhatsApp.',
+          'Kitar semula elektronik dan perkakas rumah: kutipan rumah percuma di Lembah Klang untuk 3+ barang dengan bayaran DuitNow, dan kutipan perniagaan seluruh Malaysia.',
       },
       'compliance-documentation': {
         title: 'Dokumentasi kutipan perniagaan | Recycling Hub',
         description:
-          'Minta dokumentasi kutipan e-waste perniagaan di Lembah Klang. Sahkan keperluan rekod organisasi anda sebelum kutipan. Minta sebut harga melalui WhatsApp.',
+          'Minta dokumentasi kutipan e-waste perniagaan di seluruh Malaysia. Sahkan keperluan rekod organisasi anda sebelum kutipan. Minta sebut harga melalui WhatsApp.',
       },
     },
     supportHeading: {
@@ -675,7 +719,7 @@ const bm: Dictionary = {
     pickupMeta: {
       title: 'Pickup e-waste di rumah | Recycling Hub',
       description:
-        'Minta pickup e-waste di rumah di Lembah Klang untuk minimum 3 peranti. Kutipan percuma dengan bayaran DuitNow serta-merta. Hubungi kami untuk kutipan.',
+        'Minta kutipan di rumah di Lembah Klang untuk minimum 3 barang. Kutipan percuma dengan bayaran DuitNow serta-merta. Hubungi kami untuk kutipan.',
     },
 
     intent: {
@@ -692,10 +736,10 @@ const bm: Dictionary = {
       headline: 'Perkhidmatan kutipan e-waste',
       headlineAccent: '',
       description:
-        'Perkhidmatan kutipan e-waste kami merangkumi pickup di rumah di Lembah Klang dan kutipan pukal untuk perniagaan. Pickup rumah percuma dengan minimum 3 peranti. Untuk peralatan pejabat, tanya tentang pemusnahan data bertauliah, pemulihan bahan dan dokumen pematuhan.',
+        'Perkhidmatan kutipan e-waste kami merangkumi kutipan di rumah di Lembah Klang dan kutipan pukal untuk perniagaan di seluruh Malaysia. Kutipan rumah percuma dengan minimum 3 barang. Untuk peralatan pejabat, tanya tentang pemusnahan data diperakui, pemulihan bahan dan dokumen pematuhan.',
     },
     trustBar: [
-      'Pickup rumah percuma di Lembah Klang',
+      'Kutipan rumah percuma di Lembah Klang',
       'Pemusnahan data bertauliah untuk perniagaan',
     ],
     crossLink: {
@@ -714,7 +758,7 @@ const bm: Dictionary = {
     learnMore: 'Ketahui lebih lanjut',
     freeIndividualNote: {
       prefix:
-        'Ingin melupuskan sekurang-kurangnya 3 peranti peribadi? Kutipan individu adalah percuma di seluruh Klang Valley — ',
+        'Ingin melupuskan sekurang-kurangnya 3 barang? Kutipan rumah adalah percuma di seluruh Lembah Klang — ',
       linkText: 'tempah terus melalui WhatsApp',
       suffix: ', tiada sebut harga diperlukan.',
     },
@@ -727,12 +771,12 @@ const bm: Dictionary = {
       'collection-pickup': {
         title: 'Pickup e-waste rumah',
         summary:
-          'Pickup rumah percuma di Lembah Klang untuk minimum 3 peranti, dengan bayaran DuitNow serta-merta.',
+          'Kutipan rumah percuma di Lembah Klang untuk minimum 3 barang, dengan bayaran DuitNow serta-merta.',
       },
       'bulk-industrial-collection': {
         title: 'Kutipan e-waste perniagaan & pukal',
         summary:
-          'Kutipan mengikut sebut harga untuk pejabat dan organisasi yang melupuskan komputer, monitor dan peralatan IT.',
+          'Kutipan mengikut sebut harga di seluruh Malaysia untuk pejabat dan organisasi yang melupuskan peralatan perniagaan dan pejabat.',
       },
       'certified-data-destruction': {
         title: 'Pemusnahan data bertauliah',
@@ -747,7 +791,7 @@ const bm: Dictionary = {
       'material-recovery': {
         title: 'Kitar semula elektronik',
         summary:
-          'Aturkan kitar semula peranti elektronik lama dan bincangkan keperluan pengendalian mengikut jenis peranti.',
+          'Aturkan kitar semula barangan elektronik dan elektrik lama dan bincangkan keperluan pengendalian mengikut jenis barang.',
       },
       'compliance-documentation': {
         title: 'Dokumentasi kutipan perniagaan',
@@ -758,24 +802,24 @@ const bm: Dictionary = {
     detail: {
       'collection-pickup': {
         description:
-          'Aturkan kutipan telefon, laptop, komputer dan peranti elektronik lama anda di Lembah Klang. Pickup rumah percuma untuk minimum 3 peranti. Kongsi jenis peranti dan alamat melalui WhatsApp supaya pasukan kami boleh mengesahkan penerimaan dan urusan kutipan.',
+          'Aturkan kutipan telefon, komputer riba, perkakas rumah dan barangan elektronik dan elektrik lama anda di Lembah Klang. Kutipan rumah percuma untuk minimum 3 barang. Kongsi jenis barang dan alamat melalui WhatsApp supaya pasukan kami boleh mengesahkan urusan kutipan.',
         included: [
-          'Minimum 3 peranti untuk pickup rumah percuma',
-          'Kongsi jenis, keadaan peranti dan alamat kutipan',
+          'Minimum 3 barang untuk kutipan rumah percuma',
+          'Kongsi jenis, keadaan barang dan alamat kutipan',
           'Bayaran DuitNow serta-merta semasa kutipan',
           'Masa kutipan disahkan bersama pasukan kami',
         ],
         trust: {
           title: 'Sebelum pickup',
           description:
-            'Tanya tentang penerimaan terlebih dahulu untuk barang luar biasa, perkakas atau peranti yang rosak.',
+            'Tidak pasti tentang sesuatu barang? Hantar gambar melalui WhatsApp dan kami akan sahkan sebelum kutipan.',
         },
       },
       'bulk-industrial-collection': {
         description:
-          'Rancang kutipan e-waste perniagaan mengikut peralatan yang hendak dilupuskan. Kongsi inventori, anggaran kuantiti dan alamat kutipan di Lembah Klang. Pasukan kami akan mengesahkan skop, akses dan harga sebelum kutipan.',
+          'Rancang kutipan e-waste perniagaan mengikut peralatan yang hendak dilupuskan. Kongsi inventori, anggaran kuantiti dan alamat kutipan anda di mana-mana di Malaysia. Pasukan kami akan mengesahkan skop, akses dan harga sebelum kutipan.',
         included: [
-          'Sahkan inventori komputer, monitor dan peralatan IT pejabat',
+          'Sahkan inventori peralatan perniagaan dan pejabat',
           'Sebut harga mengikut peralatan, kuantiti dan keperluan kutipan',
           'Bincangkan akses bangunan dan urusan pemuatan',
           'Minta pemusnahan data dan dokumentasi bersama sebut harga',
@@ -817,10 +861,10 @@ const bm: Dictionary = {
       },
       'material-recovery': {
         description:
-          'Aturkan kitar semula elektronik sebagai sebahagian daripada kutipan rumah atau perniagaan. Kongsi jenis, keadaan peranti dan keperluan pengendalian sebelum pickup. Bincangkan laluan kitar semula dengan pasukan kami tanpa menganggap semua peranti digunakan semula atau semua bahan dipulihkan.',
+          'Aturkan kitar semula elektronik sebagai sebahagian daripada kutipan rumah atau perniagaan. Kongsi jenis, keadaan barang dan keperluan pengendalian sebelum kutipan. Bincangkan laluan kitar semula dengan pasukan kami tanpa menganggap semua barang digunakan semula atau semua bahan dipulihkan.',
         included: [
-          'Sahkan penerimaan peranti elektronik anda',
-          'Maklumkan bateri, barang rosak atau keperluan pengendalian lain',
+          'Sahkan barangan elektronik dan elektrik anda',
+          'Maklumkan sebarang keperluan pengendalian sebelum kutipan',
           'Bincangkan urusan kitar semula dengan pasukan kutipan',
         ],
         trust: {
@@ -986,7 +1030,7 @@ const bm: Dictionary = {
     meta: {
       title: 'Penyelesaian e-waste perniagaan | Recycling Hub',
       description:
-        'Terokai penyelesaian e-waste untuk perniagaan dan isi rumah di Lembah Klang. Sediakan peranti, akses dan rekod kutipan. Hubungi kami melalui WhatsApp.',
+        'Penyelesaian e-waste untuk rumah di Lembah Klang dan perniagaan di seluruh Malaysia. Sediakan barang, akses dan rekod kutipan. Hubungi kami melalui WhatsApp.',
     },
 
     relatedServiceHeading: 'Perkhidmatan berkaitan',
@@ -995,46 +1039,46 @@ const bm: Dictionary = {
       'corporate-enterprise': {
         title: 'Pelupusan IT pejabat | Recycling Hub',
         description:
-          'Rancang pelupusan IT pejabat di Lembah Klang dengan senarai aset dan butiran akses bangunan. Bincangkan skop dan harga kutipan melalui WhatsApp kami.',
+          'Rancang pelupusan peralatan pejabat di seluruh Malaysia dengan senarai aset dan butiran akses bangunan. Bincangkan skop dan harga kutipan melalui WhatsApp.',
       },
       'individuals-households': {
         title: 'Kitar semula elektronik rumah | Recycling Hub',
         description:
-          'Sedia untuk kitar semula elektronik rumah di Lembah Klang: minimum 3 peranti, pickup percuma dan bayaran DuitNow. Aturkan kutipan melalui WhatsApp kami.',
+          'Sedia untuk kitar semula elektronik rumah di Lembah Klang: minimum 3 barang, kutipan percuma dan bayaran DuitNow. Aturkan kutipan melalui WhatsApp kami.',
       },
       'government-glc': {
         title: 'Persediaan pelupusan IT sektor awam | Recycling Hub',
         description:
-          'Sediakan pelupusan IT sektor awam dengan kelulusan aset dan keperluan dokumen. Sahkan skop kutipan di Lembah Klang. Hubungi kami melalui WhatsApp hari ini.',
+          'Sediakan pelupusan IT sektor awam dengan kelulusan aset dan keperluan dokumen. Sahkan skop kutipan di mana-mana di Malaysia melalui WhatsApp.',
       },
       education: {
         title: 'Pengosongan elektronik sekolah | Recycling Hub',
         description:
-          'Rancang pengosongan elektronik sekolah di Lembah Klang dengan inventori bilik dan masa akses. Bincangkan kutipan serta keperluan data melalui WhatsApp.',
+          'Rancang pengosongan elektronik sekolah di seluruh Malaysia dengan inventori bilik dan masa akses. Bincangkan kutipan serta keperluan data melalui WhatsApp.',
       },
       healthcare: {
         title: 'Pelupusan IT kesihatan | Recycling Hub',
         description:
-          'Rancang pelupusan IT kesihatan di Lembah Klang dengan kelulusan dalaman, semakan peranti dan keperluan data. Bincangkan skop kutipan melalui WhatsApp kami.',
+          'Rancang pelupusan IT kesihatan di seluruh Malaysia dengan kelulusan dalaman, semakan peranti dan keperluan data. Bincangkan skop kutipan melalui WhatsApp.',
       },
       ngo: {
         title: 'Pengosongan elektronik NGO | Recycling Hub',
         description:
-          'Urus pengosongan elektronik NGO di Lembah Klang dengan penyelaras, senarai peranti dan lokasi penyerahan. Sahkan harga dan masa melalui WhatsApp kami.',
+          'Urus pengosongan elektronik NGO di seluruh Malaysia dengan penyelaras, senarai barang dan lokasi penyerahan. Sahkan harga dan masa melalui WhatsApp kami.',
       },
     },
 
     householdMeta: {
       title: 'Kitar semula elektronik rumah | Recycling Hub',
       description:
-        'Kitar semula elektronik rumah di Lembah Klang dengan pickup percuma untuk minimum 3 peranti dan bayaran DuitNow serta-merta. Hubungi kami untuk kutipan.',
+        'Kitar semula elektronik dan perkakas rumah di Lembah Klang dengan kutipan rumah percuma untuk 3+ barang dan bayaran DuitNow serta-merta. Hubungi kami.',
     },
     hero: {
       eyebrow: 'Siapa yang kami bantu',
       headline: 'Penyelesaian e-waste untuk perniagaan',
-      headlineAccent: 'dan isi rumah',
+      headlineAccent: 'dan rumah',
       description:
-        'Pilih panduan yang sesuai untuk organisasi atau rumah anda. Setiap penyelesaian menerangkan persediaan, pegawai yang perlu dilibatkan dan perkhidmatan untuk dibincangkan sebelum kutipan di Lembah Klang.',
+        'Pilih panduan yang sesuai untuk organisasi atau rumah anda. Setiap penyelesaian menerangkan persediaan, pegawai yang perlu dilibatkan dan perkhidmatan untuk dibincangkan sebelum kutipan — di rumah di Lembah Klang atau untuk perniagaan di seluruh Malaysia.',
     },
     crossLink: {
       text: 'Bersedia memilih keperluan anda?',
@@ -1060,7 +1104,7 @@ const bm: Dictionary = {
       'individuals-households': {
         title: 'Kitar semula elektronik rumah',
         summary:
-          'Sediakan minimum 3 peranti rumah lama untuk pickup dan bincangkan keadaan peranti sebelum kutipan.',
+          'Sediakan minimum 3 barang lama dari rumah anda untuk kutipan dan bincangkan keadaannya sebelum kutipan.',
       },
       'government-glc': {
         title: 'Persediaan pelupusan IT sektor awam',
@@ -1086,7 +1130,7 @@ const bm: Dictionary = {
     detail: {
       'corporate-enterprise': {
         framing:
-          'Apabila menggantikan IT pejabat, mulakan dengan peranti yang organisasi anda telah luluskan untuk dilupuskan. Sediakan senarai aset, asingkan peralatan yang masih digunakan dan kenal pasti pegawai yang akan membenarkan penyerahan. Kongsi butiran lokasi di Lembah Klang untuk membincangkan keperluan kutipan.',
+          'Apabila menggantikan IT pejabat, mulakan dengan peranti yang organisasi anda telah luluskan untuk dilupuskan. Sediakan senarai aset, asingkan peralatan yang masih digunakan dan kenal pasti pegawai yang akan membenarkan penyerahan. Kongsi butiran lokasi anda di mana-mana di Malaysia untuk membincangkan keperluan kutipan.',
         whyUs: [
           'Senaraikan jenis, kuantiti dan rujukan aset',
           'Sahkan kelulusan dalaman dan pegawai penyerahan',
@@ -1099,10 +1143,10 @@ const bm: Dictionary = {
       },
       'individuals-households': {
         framing:
-          'Kumpulkan peranti elektronik lama yang hendak dikeluarkan dari rumah dan pastikan sekurang-kurangnya 3 peranti tersedia untuk pickup rumah percuma di Lembah Klang. Beritahu pasukan kami jenis peranti dan alamat anda. Sandarkan fail peribadi dan log keluar daripada akaun sebelum menyerahkan peranti.',
+          'Kumpulkan barangan elektronik dan elektrik lama yang hendak dikeluarkan dari rumah dan pastikan sekurang-kurangnya 3 barang tersedia untuk kutipan rumah percuma di Lembah Klang. Beritahu pasukan kami jenis barang dan alamat anda. Sandarkan fail peribadi dan log keluar daripada akaun sebelum menyerahkan peranti.',
         whyUs: [
-          'Sahkan penerimaan dan keadaan peranti dengan pasukan kami',
-          'Sediakan minimum 3 peranti rumah untuk pickup',
+          'Sahkan jenis dan keadaan barang dengan pasukan kami',
+          'Sediakan minimum 3 barang untuk kutipan',
           'Keluarkan kad SIM dan sandarkan fail yang ingin disimpan',
           'Maklumkan akses kondominium atau peraturan kutipan bangunan',
         ],
@@ -1174,13 +1218,123 @@ const bm: Dictionary = {
     >,
   },
 
+  about: {
+    meta: {
+      title: 'Tentang Kami — Kutipan & Pelupusan E-Waste Recycling Hub',
+      description:
+        'Pasukan di Malaysia yang menjalankan kutipan barangan elektronik dan elektrik berdaftar DOE dan didokumenkan untuk rumah dan perniagaan.',
+    },
+    hero: {
+      eyebrow: 'Siapa Kami',
+      headline: 'Pengasas Kami.',
+      headlineAccent: 'Satu Misi: Dibina untuk Malaysia.',
+      description:
+        'Kami ialah pasukan yang berpangkalan di Lembah Klang. Kami membina Recycling Hub kerana rumah dan perniagaan di Malaysia layak mendapat pengutip e-waste yang berdaftar, didokumenkan dan telus tentang apa yang berlaku kepada barangan anda selepas kutipan.',
+    },
+    foundation: {
+      eyebrow: 'Siapa Kami',
+      heading: 'Visi, Misi & Nilai',
+      labels: ['Visi', 'Misi', 'Nilai Teras'],
+      visionTitle: 'Visi Kami',
+      vision:
+        'Malaysia di mana tiada barangan elektronik atau elektrik lama berakhir di tangan peniaga besi buruk tidak formal — setiap kutipan berdaftar, setiap barang direkodkan, dan setiap bait data dimusnahkan dengan betul.',
+      missionTitle: 'Misi Kami',
+      mission:
+        'Menjadikan kutipan e-waste berdaftar DOE dan didokumenkan sepenuhnya sebagai pilihan yang mudah — percuma untuk rumah, patuh dan dilaporkan untuk perniagaan, dan selamat untuk data anda.',
+      valuesTitle: 'Nilai Teras',
+      values: [
+        {
+          title: 'Pematuhan Diutamakan',
+          description:
+            'Setiap kutipan — rumah atau perniagaan — dijalankan di bawah status berdaftar DOE kami, dengan pematuhan buangan terjadual SW110 untuk jumlah perniagaan. Kami tidak menjalankan kutipan tidak formal.',
+        },
+        {
+          title: 'Dibina untuk Malaysia',
+          description:
+            'Kami beroperasi di bawah peraturan e-waste Malaysia, bukan panduan global yang umum — pendaftaran DOE, klasifikasi SW110 dan bayaran DuitNow, dibina mengikut cara kutipan sebenarnya berfungsi di sini.',
+        },
+        {
+          title: 'Mudah',
+          description:
+            'Kutipan percuma di depan pintu untuk rumah di Lembah Klang, minimum 3 barang, tanpa kertas kerja. Sebut harga yang telus untuk kutipan perniagaan di seluruh Malaysia. Kami menghapuskan ketidakpastian yang menjadikan pelupusan terasa rumit.',
+        },
+        {
+          title: 'Keselamatan Data',
+          description:
+            'Setiap peranti yang menyimpan data melalui pemusnahan data yang diperakui, dengan sijil bersiri dan penjejakan rantaian jagaan penuh dari kutipan hingga pemusnahan.',
+        },
+      ],
+    },
+    insight: {
+      heading: 'Maksud Sebenar “Dikendalikan dengan Betul”',
+      body: 'Setiap peranti yang menyimpan data yang kami kutip menerima sijil pemusnahan bersiri dan rekod rantaian jagaan dari kutipan hingga pemprosesan — dokumen tepat yang akan diminta oleh juruaudit, pegawai pematuhan atau anda sendiri jika timbul sebarang persoalan tentang peranti tersebut.',
+    },
+    stats: {
+      badge: 'Sepintas Lalu',
+      heading: 'Apa yang Anda Boleh Harapkan',
+      items: [
+        { value: 'DOE', label: 'Pengutip E-Waste Berdaftar' },
+        { value: 'Percuma', label: 'Kutipan di Depan Pintu untuk Rumah' },
+        { value: 'Segera', label: 'Bayaran DuitNow semasa Kutipan' },
+        { value: 'SW110', label: 'Kutipan Perniagaan yang Patuh' },
+      ],
+    },
+    whoWeWorkWith: {
+      eyebrow: 'Siapa yang Kami Bantu',
+      headline: 'Dibina untuk Malaysia pada Setiap Skala',
+      categories: [
+        {
+          label: 'Rumah',
+          description:
+            'Sesiapa yang mahu membuang telefon, komputer riba, perkakas rumah atau laci penuh barangan elektronik rosak di Lembah Klang — kutipan percuma di depan pintu, minimum 3 barang, bayaran DuitNow serta-merta.',
+        },
+        {
+          label: 'Korporat & Perusahaan',
+          description:
+            'Pejabat, gudang dan kilang di seluruh Malaysia yang menghasilkan e-waste secara berterusan — kutipan berkala yang patuh SW110, pemusnahan data yang diperakui dan laporan ESG.',
+        },
+        {
+          label: 'Kerajaan & NGO',
+          description:
+            'Agensi sektor awam, GLC dan badan bukan untung berdaftar yang memerlukan pematuhan sedia untuk perolehan serta dokumentasi yang telus dan boleh diaudit.',
+        },
+      ],
+    },
+    founders: {
+      eyebrow: 'Pasukan Kami',
+      heading: 'Pengasas Kami',
+      people: [
+        {
+          name: 'Anas Alhaj',
+          role: 'Ketua Pegawai Eksekutif',
+          initials: 'AA',
+          hidden: false,
+        },
+        {
+          name: 'Adnan Madi',
+          role: 'Ketua Pegawai Teknologi',
+          initials: 'AM',
+          hidden: false,
+        },
+        // TODO: nama + jawatan pengasas ketiga. Disembunyikan daripada
+        // halaman sehingga diisi — tetapkan `hidden: false` selepas itu.
+        {
+          name: 'TODO: nama',
+          role: 'TODO: jawatan',
+          initials: '',
+          hidden: true,
+        },
+      ],
+    },
+  },
+
   contact: {
     hero: {
       eyebrow: 'Hubungi Kami',
       headline: 'Tidak Pasti Sama Ada Anda Memerlukan Ini?',
       headlineAccent: 'Mari Kita Ketahui.',
       description:
-        'WhatsApp kami sahaja, atau hantar mesej di bawah. Kami akan bantu anda tentukan sama ada kutipan individu atau kutipan pukal sesuai dengan situasi anda — dan berikan sebut harga jika anda memerlukannya. Tiada komitmen, tiada tekanan.',
+        'WhatsApp kami sahaja, atau hantar mesej di bawah. Kami akan bantu anda tentukan sama ada kutipan rumah atau kutipan perniagaan sesuai dengan situasi anda — dan berikan sebut harga jika anda memerlukannya. Tiada komitmen, tiada tekanan.',
     },
     faq: {
       eyebrow: 'Jawapan Pantas',
@@ -1199,12 +1353,12 @@ const bm: Dictionary = {
         {
           question: 'Perlukah saya sediakan apa-apa sebelum menghubungi anda?',
           answer:
-            'Tiada persediaan diperlukan. Ia membantu jika anda tahu secara kasar berapa banyak peranti yang ingin dilupuskan dan sama ada untuk kegunaan peribadi atau perniagaan — tetapi jika tidak pun, kami boleh selesaikannya bersama melalui WhatsApp atau e-mel.',
+            'Tiada persediaan diperlukan. Ia membantu jika anda tahu secara kasar berapa banyak barang yang ingin dilupuskan dan sama ada untuk rumah atau perniagaan — tetapi jika tidak pun, kami boleh selesaikannya bersama melalui WhatsApp atau e-mel.',
         },
         {
           question: 'Adakah mendapatkan sebut harga ini benar-benar percuma?',
           answer:
-            'Ya, sepenuhnya. Tiada kewajipan untuk meneruskan. Hantar butiran anda dan kami akan menyemak situasi anda, menjawab soalan anda, dan memberi gambaran jelas sama ada kutipan individu atau kutipan pukal yang sesuai — ditambah sebut harga jika kutipan pukal berkenaan.',
+            'Ya, sepenuhnya. Tiada kewajipan untuk meneruskan. Hantar butiran anda dan kami akan menyemak situasi anda, menjawab soalan anda, dan memberi gambaran jelas sama ada kutipan rumah atau kutipan perniagaan yang sesuai — ditambah sebut harga jika kutipan perniagaan berkenaan.',
         },
       ],
     },
@@ -1252,7 +1406,7 @@ const bm: Dictionary = {
     headline: 'Soalan lazim kitar semula e-waste',
     headlineAccent: '',
     subtext:
-      'Soalan lazim kitar semula e-waste ini menerangkan pickup rumah di Lembah Klang, kutipan perniagaan dan dokumen yang mungkin anda perlukan. Pickup rumah percuma dengan minimum 3 peranti, dengan bayaran DuitNow serta-merta.',
+      'Soalan lazim kitar semula e-waste ini menerangkan kutipan rumah di Lembah Klang, kutipan perniagaan di seluruh Malaysia dan dokumen yang mungkin anda perlukan. Kutipan rumah percuma dengan minimum 3 barang, dengan bayaran DuitNow serta-merta.',
     categories: [
       {
         name: 'Peranti dan kawasan kutipan',
@@ -1260,22 +1414,21 @@ const bm: Dictionary = {
           {
             question: 'Apakah e-waste yang diterima?',
             answer:
-              'Hubungi kami tentang telefon, tablet, laptop, komputer, monitor dan peralatan IT pejabat. Kongsi senarai atau gambar terlebih dahulu, terutama untuk perkakas atau barang luar biasa, supaya pasukan kami boleh mengesahkan penerimaan.',
+              'Kami menerima pelbagai barangan elektronik dan elektrik dalam enam kategori: peranti mudah alih, komputer, peralatan perniagaan & pejabat, paparan (termasuk TV), peranti storan dan perkakas rumah seperti ketuhar gelombang mikro, cerek, kipas dan pembersih vakum. Tidak pasti tentang sesuatu barang? Hantar gambar melalui WhatsApp dan kami akan sahkan sebelum kutipan.',
           },
           {
             question: 'Di manakah pickup tersedia?',
             answer:
-              'Kawasan perkhidmatan kami ialah Lembah Klang. Kongsi alamat kutipan semasa menghubungi kami supaya akses dan urusan kutipan boleh disahkan. Slot pickup tidak dijamin sebelum pengesahan.',
+              'Kutipan rumah tersedia di seluruh Lembah Klang. Kutipan perniagaan tersedia di seluruh Malaysia — beritahu kami lokasi anda semasa meminta sebut harga.',
           },
           {
-            question:
-              'Bagaimana jika barang saya tiada dalam senarai, rosak atau mempunyai bateri?',
+            question: 'Bagaimana jika barang saya tiada dalam senarai?',
             answer:
-              'Hantar gambar atau senarai ringkas kepada kami melalui WhatsApp sebelum menempah. Nyatakan bateri, peranti rosak, pengecas dan kabel atau barang luar biasa supaya pasukan kami boleh mengesahkan penerimaan dan pengendaliannya sebelum pickup.',
+              'Hantar gambar atau senarai ringkas kepada kami melalui WhatsApp sebelum menempah dan kami akan sahkan sebelum kutipan.',
           },
           {
             question:
-              'Bagaimana saya perlu menyediakan peranti sebelum pickup?',
+              'Bagaimana saya perlu menyediakan barang sebelum kutipan?',
             answer:
               'Buat sandaran data yang anda perlukan, log keluar daripada akaun anda (seperti Apple ID atau Google) dan keluarkan kad SIM serta kad memori. Simpan pengecas dan kabel bersama-sama dan nyatakannya semasa menempah. Perniagaan yang memerlukan bukti data mereka dimusnahkan boleh meminta pemusnahan data bertauliah.',
           },
@@ -1287,17 +1440,17 @@ const bm: Dictionary = {
           {
             question: 'Adakah pickup e-waste percuma dan ada kuantiti minimum?',
             answer:
-              'Pickup e-waste untuk isi rumah di Lembah Klang percuma untuk sekurang-kurangnya 3 peranti setiap kutipan. Kutipan perniagaan atau pukal diberi sebut harga berasingan.',
+              'Kutipan rumah di Lembah Klang adalah percuma untuk sekurang-kurangnya 3 barang. Kutipan perniagaan diberi sebut harga secara berasingan.',
           },
           {
-            question: 'Bagaimana saya dibayar untuk peranti lama?',
+            question: 'Bagaimana saya dibayar untuk barang elektronik lama?',
             answer:
-              'Bayaran isi rumah dibuat serta-merta melalui DuitNow semasa kutipan. Beritahu pasukan kami jenis dan keadaan peranti sebelum pickup. Kami tidak menerbitkan harga tetap untuk setiap peranti.',
+              'Bayaran untuk kutipan rumah dibuat serta-merta melalui DuitNow semasa kutipan. Beritahu pasukan kami jenis dan keadaan barang sebelum kutipan. Kami tidak menerbitkan harga tetap untuk setiap barang.',
           },
           {
             question: 'Bagaimana saya meminta pickup?',
             answer:
-              'Gunakan Minta Kutipan atau hubungi pasukan kami melalui WhatsApp. Kongsi jenis peranti dan alamat kutipan. Pasukan kami akan mengesahkan urusan kutipan dengan anda.',
+              'Gunakan Minta Kutipan atau hubungi pasukan kami melalui WhatsApp. Kongsi jenis barang dan alamat kutipan. Pasukan kami akan mengesahkan urusan kutipan dengan anda.',
           },
         ],
       },
@@ -1307,7 +1460,7 @@ const bm: Dictionary = {
           {
             question: 'Bagaimana harga kutipan e-waste pukal ditentukan?',
             answer:
-              'Kutipan perniagaan mengikut sebut harga. Kongsi jenis peranti, anggaran kuantiti dan lokasi pickup. Nyatakan jika anda memerlukan pemusnahan data bertauliah atau dokumen pematuhan supaya keperluan itu diambil kira.',
+              'Kutipan perniagaan di seluruh Malaysia mengikut sebut harga. Kongsi jenis barang, anggaran kuantiti dan lokasi kutipan. Nyatakan jika anda memerlukan pemusnahan data diperakui atau dokumen pematuhan supaya keperluan itu diambil kira.',
           },
           {
             question: 'Bolehkah perniagaan meminta pemusnahan data bertauliah?',
@@ -1359,13 +1512,13 @@ const bm: Dictionary = {
       eyebrow: 'Apa Yang Anda Boleh Minta',
       headline: 'Dokumentasi untuk Sebarang Kutipan',
       subtext:
-        'Sama ada ia kutipan individu percuma atau kutipan perusahaan pukal, anda boleh minta dokumen yang berkaitan dengannya.',
+        'Sama ada ia kutipan rumah percuma atau kutipan perniagaan, anda boleh minta dokumen yang berkaitan dengannya.',
     },
     requestInfo: [
       {
         title: 'Sijil Pemusnahan',
         description:
-          'Bukti bersiri bahawa peranti membawa data telah dimusnahkan mengikut piawaian bertauliah — tersedia untuk kutipan pukal dan perusahaan, dan atas permintaan untuk kutipan individu.',
+          'Bukti bersiri bahawa peranti membawa data telah dimusnahkan mengikut piawaian diperakui — tersedia untuk kutipan pukal dan perusahaan, dan atas permintaan untuk kutipan rumah.',
       },
       {
         title: 'Laporan Pengalihan ESG',
@@ -1422,7 +1575,7 @@ const bm: Dictionary = {
       headline: 'Sebut harga pickup e-waste',
       headlineAccent: '',
       description:
-        'Minta sebut harga pickup e-waste untuk peranti pejabat atau kutipan pukal di Lembah Klang. Kongsi jenis peralatan dan anggaran kuantiti, serta keperluan pemusnahan data bertauliah atau dokumen pematuhan. Pickup rumah untuk sekurang-kurangnya 3 peranti adalah percuma dan tidak memerlukan sebut harga pukal.',
+        'Minta sebut harga kutipan e-waste untuk peralatan perniagaan dan pejabat di mana-mana di Malaysia. Kongsi jenis peralatan, anggaran kuantiti dan lokasi, serta keperluan pemusnahan data diperakui atau dokumen pematuhan. Kutipan rumah di Lembah Klang untuk sekurang-kurangnya 3 barang adalah percuma dan tidak memerlukan sebut harga.',
     },
     form: {
       emailPlaceholder: 'anda@contoh.com',
@@ -1449,7 +1602,7 @@ const bm: Dictionary = {
     },
     footerNote: {
       prefix:
-        'Pickup rumah di Lembah Klang percuma untuk sekurang-kurangnya 3 peranti dan tidak memerlukan sebut harga — ',
+        'Kutipan rumah di Lembah Klang percuma untuk sekurang-kurangnya 3 barang dan tidak memerlukan sebut harga — ',
       linkText: 'minta pickup rumah percuma melalui WhatsApp',
       suffix: '.',
     },
@@ -1461,7 +1614,7 @@ const bm: Dictionary = {
       headline: 'Minta',
       headlineAccent: 'Kutipan.',
       description:
-        'Beritahu kami jenis peranti dan lokasi kutipan. Pickup rumah percuma memerlukan sekurang-kurangnya 3 peranti; pasukan kami akan mengesahkan urusannya.',
+        'Beritahu kami barang yang anda ada dan lokasi kutipan. Kutipan rumah percuma di Lembah Klang memerlukan sekurang-kurangnya 3 barang; pasukan kami akan mengesahkan urusannya.',
     },
     confirmation: {
       callbackTitle: 'Permintaan panggilan balik diterima',
@@ -1489,7 +1642,7 @@ const bm: Dictionary = {
       callback: {
         title: 'Minta Panggilan Balik',
         description:
-          'Tinggalkan nombor anda dan kami akan hubungi anda. Pickup rumah memerlukan sekurang-kurangnya 3 peranti.',
+          'Tinggalkan nombor anda dan kami akan hubungi anda. Kutipan rumah memerlukan sekurang-kurangnya 3 barang.',
       },
       business: {
         title: 'Perniagaan / Pukal',
@@ -1503,7 +1656,7 @@ const bm: Dictionary = {
       errorSummary: 'Sila semak nombor hubungan anda.',
       heading: 'Minta Panggilan Balik',
       subheading:
-        'Tinggalkan nombor anda dan kami akan hubungi anda. Pickup rumah memerlukan sekurang-kurangnya 3 peranti.',
+        'Tinggalkan nombor anda dan kami akan hubungi anda. Kutipan rumah memerlukan sekurang-kurangnya 3 barang.',
       phone: 'Telefon',
       phonePlaceholder: 'Masukkan nombor hubungan anda',
       errorPhoneRequired: 'Sila masukkan nombor hubungan anda.',
@@ -1584,6 +1737,10 @@ const bm: Dictionary = {
       photosHelper:
         'Gambar barang yang perlu kami kutip — sekurang-kurangnya 1, hingga 4 (JPG, PNG atau WebP, 5 MB setiap satu).',
       photosAdd: 'Tambah gambar',
+      categories: 'Apa yang anda kitar semula?',
+      categoriesHelper: 'Minimum 3 barang untuk kutipan rumah percuma',
+      categoryOther: 'Lain-lain (terangkan atau lampirkan gambar)',
+      categoriesNoteLabel: 'Barang',
       errorPhotosRequired: 'Sila tambah sekurang-kurangnya satu gambar.',
       errorFullNameRequired: 'Sila masukkan nama penuh anda.',
       errorEmailInvalid: 'Masukkan alamat e-mel yang sah.',
@@ -1614,18 +1771,18 @@ const bm: Dictionary = {
           'Terma yang mengawal penggunaan anda terhadap perkhidmatan kutipan dan pelupusan Recycling Hub.',
       },
       lastUpdatedLine:
-        'Kemas kini terakhir: 15 Ogos 2026 · Tarikh berkuat kuasa: 15 Ogos 2026',
+        'Kemas kini terakhir: 7 Disember 2026 · Tarikh berkuat kuasa: 7 Disember 2026',
       sections: [
         {
           title: '1. Penerimaan Terma',
           blocks: [
             {
               type: 'p',
-              text: 'Dengan mengakses laman web kami (recyclinghub.eco), menempah kutipan, atau melibatkan Recycling Hub ("kami") bagi sebarang perkhidmatan, anda bersetuju untuk terikat dengan Terma Perkhidmatan ini. Jika anda tidak bersetuju, sila jangan gunakan laman web atau perkhidmatan kami.',
+              text: 'Dengan mengakses laman web kami (recyclinghub.eco), menempah kutipan, atau melibatkan Recycling Hub, dikendalikan oleh RECYCLING HUB SDN. BHD. (202601029453 / 1691548-U) ("kami"), bagi sebarang perkhidmatan, anda bersetuju untuk terikat dengan Terma Perkhidmatan ini. Jika anda tidak bersetuju, sila jangan gunakan laman web atau perkhidmatan kami.',
             },
             {
               type: 'p',
-              text: 'Terma ini terpakai kepada individu yang menempah kutipan peribadi dan kepada perniagaan yang melibatkan kami untuk kutipan pukal atau perusahaan. Kami boleh mengemas kini terma ini dari semasa ke semasa; penggunaan berterusan perkhidmatan kami selepas perubahan disiarkan membentuk penerimaan terhadap terma yang disemak.',
+              text: 'Terma ini terpakai kepada rumah yang menempah kutipan di rumah dan kepada perniagaan yang melibatkan kami untuk kutipan pukal atau perusahaan. Kami boleh mengemas kini terma ini dari semasa ke semasa; penggunaan berterusan perkhidmatan kami selepas perubahan disiarkan membentuk penerimaan terhadap terma yang disemak.',
             },
           ],
         },
@@ -1656,7 +1813,7 @@ const bm: Dictionary = {
           blocks: [
             {
               type: 'p',
-              text: 'Kami menerima telefon dan tablet, komputer riba dan komputer, monitor dan paparan, peralatan pejabat dan IT, serta peranti storan data. Jika anda tidak pasti sama ada sesuatu item diliputi, hubungi kami sebelum menempah dan kami akan mengesahkannya.',
+              text: 'Kami menerima pelbagai barangan elektronik dan elektrik dalam enam kategori: peranti mudah alih, komputer, peralatan perniagaan & pejabat, paparan (termasuk TV), peranti storan dan perkakas rumah seperti ketuhar gelombang mikro, cerek, kipas dan pembersih vakum. Jika anda tidak pasti sama ada sesuatu barang diliputi, hantar gambar melalui WhatsApp sebelum menempah dan kami akan sahkan sebelum kutipan.',
             },
             {
               type: 'p',
@@ -1719,7 +1876,7 @@ const bm: Dictionary = {
           blocks: [
             {
               type: 'p',
-              text: 'Pemilikan sesuatu peranti berpindah kepada Recycling Hub sebaik sahaja ia dikutip. Sebarang peranti membawa data yang kami kutip diproses melalui pemusnahan bertauliah, sama ada dipadam atau dimusnahkan secara fizikal bergantung kepada peranti dan keadaannya.',
+              text: 'Pemilikan sesuatu peranti berpindah kepada Recycling Hub sebaik sahaja ia dikutip. Sebarang peranti membawa data yang kami kutip melalui pemusnahan data diperakui.',
             },
             {
               type: 'p-link',
@@ -1804,7 +1961,7 @@ const bm: Dictionary = {
           'Cara kami mengumpul, menggunakan, dan melindungi maklumat anda.',
       },
       lastUpdatedLine:
-        'Kemas kini terakhir: 15 Ogos 2026 · Tarikh berkuat kuasa: 15 Ogos 2026',
+        'Kemas kini terakhir: 7 Disember 2026 · Tarikh berkuat kuasa: 7 Disember 2026',
       sections: [
         {
           title: '1. Siapa Kami',
@@ -1812,7 +1969,7 @@ const bm: Dictionary = {
             {
               type: 'p-link',
               prefix:
-                'Recycling Hub ("kami") adalah syarikat kutipan dan kitar semula e-sisa berdaftar DOE yang beroperasi di Malaysia, melayani individu dan perniagaan. E-mel hubungan berdaftar kami ialah ',
+                'Recycling Hub ("kami") dikendalikan oleh RECYCLING HUB SDN. BHD. (202601029453 / 1691548-U), syarikat kutipan dan kitar semula e-sisa berdaftar DOE yang beroperasi di Malaysia, melayani rumah di Lembah Klang dan perniagaan di seluruh Malaysia. E-mel hubungan berdaftar kami ialah ',
               linkText: BRAND.email,
               suffix: '.',
               href: `mailto:${BRAND.email}`,
