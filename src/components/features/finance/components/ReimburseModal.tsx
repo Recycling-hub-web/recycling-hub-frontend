@@ -11,6 +11,7 @@ import { FormActions } from '../../../ui/buttons/FormActions';
 import { Modal } from '../../../ui/modal/Modal';
 import { useUploadStorageFile } from '../../storageFiles/hooks';
 import { useVerifyReimburse } from '../hooks';
+import { PayoutReferenceField, usePayoutReference } from '../payoutReference';
 
 type ReimburseModalProps = {
   /** One or many — the same action either way (see
@@ -21,10 +22,9 @@ type ReimburseModalProps = {
   onReimbursed: () => void;
 };
 
-/** Verify & Reimburse, with a required proof upload — one file for
- * the whole batch, not per record (same "one proof for the batch"
- * shape as the driver's own RouteDropOffView). The API refuses a
- * reimbursement without it. */
+/** Verify & Reimburse — one required payment reference (and an optional
+ * proof file) for the whole batch, not per record. The API refuses a
+ * reimbursement without the reference. */
 const ReimburseModal = ({
   ids,
   open,
@@ -35,6 +35,7 @@ const ReimburseModal = ({
   const { execute: verifyReimburse, loading: submitting } =
     useVerifyReimburse();
   const { execute: upload, loading: uploading } = useUploadStorageFile();
+  const payout = usePayoutReference();
   const [proofKey, setProofKey] = useState('');
   const [proofFile, setProofFile] = useState<File | null>(null);
   const [apiError, setApiError] = useState('');
@@ -46,6 +47,7 @@ const ReimburseModal = ({
     if (submitting || uploading) return;
     setProofKey('');
     setProofFile(null);
+    payout.reset();
     setApiError('');
     setRecordErrors([]);
     onClose();
@@ -74,15 +76,20 @@ const ReimburseModal = ({
     setApiError('');
     setRecordErrors([]);
     if (submitting || uploading) return;
-    if (!proofKey) {
-      setApiError(t('Upload the proof of payment before reimbursing.'));
+    if (!payout.trimmedReference) {
+      setApiError(t('Enter the payment reference before reimbursing.'));
       return;
     }
     try {
-      await verifyReimburse(ids, proofKey);
+      await verifyReimburse(ids, {
+        reference: payout.trimmedReference,
+        proof: proofKey,
+        confirmDuplicateReference: payout.confirmDuplicate,
+      });
       onReimbursed();
       handleClose();
     } catch (err) {
+      if (payout.handleError(err)) return;
       setApiError(
         err instanceof ApiError
           ? err.message
@@ -120,7 +127,7 @@ const ReimburseModal = ({
         count === 1
           ? t('Confirm this driver has been paid back.')
           : t(
-              'Review and record payment for {count} orders. One proof covers this batch.',
+              'Review and record payment for {count} orders. One reference covers this batch.',
               { count },
             )
       }
@@ -140,7 +147,13 @@ const ReimburseModal = ({
             disabled={submitting || uploading}
             className="rounded-lg bg-brand-700 px-4 py-2 text-sm font-semibold text-white transition hover:bg-brand-800 disabled:cursor-not-allowed disabled:opacity-50"
           >
-            {submitting ? t('Saving…') : t('Verify & Reimburse')}
+            {submitting
+              ? t('Saving…')
+              : t(
+                  payout.confirmDuplicate
+                    ? 'Reimburse anyway'
+                    : 'Verify & Reimburse',
+                )}
           </button>
         </FormActions>
       }
@@ -165,15 +178,23 @@ const ReimburseModal = ({
           </ul>
         )}
 
+        <PayoutReferenceField
+          id="reimbursement_reference"
+          value={payout.reference}
+          onChange={payout.setReference}
+          duplicateWarning={payout.duplicateWarning}
+          disabled={submitting || uploading}
+          helperText={
+            count === 1
+              ? t('The transaction reference of the pay-back to the driver.')
+              : t('One reference for all {count} records.', { count })
+          }
+        />
         <div className="mb-4" data-field="reimbursement_proof">
           <StatusFileUpload
             id="reimburse-proof-input"
-            label={t('Reimbursement proof')}
-            description={
-              count === 1
-                ? t('A receipt showing the driver was paid back.')
-                : t('One receipt for all {count} records.', { count })
-            }
+            label={t('Reimbursement proof (optional)')}
+            description={t('Attach a receipt if you have one.')}
             file={proofFile}
             onFileChange={handleProofChange}
             onRemove={() => {
@@ -184,7 +205,6 @@ const ReimburseModal = ({
               setRecordErrors([]);
             }}
             onError={setApiError}
-            required
             disabled={submitting || uploading}
             uploading={uploading}
           />

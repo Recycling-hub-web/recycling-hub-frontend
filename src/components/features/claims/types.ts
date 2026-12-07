@@ -42,6 +42,8 @@ type ClaimListItem = {
   amount_approved: string | null;
   receipt: ReceiptFile;
   payment_proof: ReceiptFile;
+  /** Bank/DuitNow transaction reference of the company payment. */
+  payment_reference: string;
   status: ClaimStatus;
   rejection_reason: string;
   reviewed_at: string | null;

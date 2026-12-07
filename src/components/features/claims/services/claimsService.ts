@@ -54,16 +54,32 @@ const createClaim = (payload: CreateClaimPayload): Promise<ClaimListItem> =>
   apiFetch('/claims/', { method: 'POST', json: payload });
 
 // POST /claims/{id}/approve/ — `amount_approved` optional; omit to
-// approve and mark paid at the claimed amount. Payment proof is required.
+// approve and mark paid at the claimed amount. The payment reference is
+// required; the proof file is optional. A reference already recorded on
+// another payout is refused (`code: "duplicate_reference"`) unless
+// `confirmDuplicateReference` is set.
+type ApproveClaimPayload = {
+  paymentReference: string;
+  paymentProof?: string;
+  amountApproved?: number;
+  confirmDuplicateReference?: boolean;
+};
+
 const approveClaim = (
   id: string,
-  paymentProof: string,
-  amountApproved?: number,
+  {
+    paymentReference,
+    paymentProof = '',
+    amountApproved,
+    confirmDuplicateReference = false,
+  }: ApproveClaimPayload,
 ): Promise<ClaimListItem> =>
   apiFetch(`/claims/${id}/approve/`, {
     method: 'POST',
     json: {
+      payment_reference: paymentReference,
       payment_proof: paymentProof,
+      confirm_duplicate_reference: confirmDuplicateReference,
       ...(amountApproved !== undefined
         ? { amount_approved: amountApproved }
         : {}),
@@ -74,7 +90,9 @@ type BulkPayClaimsPayload = {
   claim_ids: string[];
   driver: string;
   total_amount: string;
-  payment_proof: string;
+  payment_reference: string;
+  payment_proof?: string;
+  confirm_duplicate_reference?: boolean;
 };
 
 const bulkPayClaims = (
@@ -111,4 +129,9 @@ export {
   listClaims,
   rejectClaim,
 };
-export type { CreateClaimPayload, ListClaimsParams, Paginated };
+export type {
+  ApproveClaimPayload,
+  CreateClaimPayload,
+  ListClaimsParams,
+  Paginated,
+};

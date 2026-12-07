@@ -348,6 +348,9 @@ type CollectItemInput =
       collected_quantity?: string;
       category?: string;
       estimated_quantity?: string;
+      /** Corrected price for this material — itemized orders only (see
+       * PickupRequestItem.agreed_price). */
+      price?: string;
     }
   | {
       category: string;
@@ -367,6 +370,10 @@ type CollectPickupPayload = {
    * for a multi-item request. */
   items?: CollectItemInput[];
   note?: string;
+  /** Corrected price for a lump-sum order's listed materials (new
+   * on-site materials are added on top). Itemized orders send a `price`
+   * on each existing item instead. */
+  agreed_price?: string;
   /** Driver-collected only — ignored by the backend otherwise. See
    * FinanceRecord on the backend, updated by this same collect() call. */
   actual_amount?: string;

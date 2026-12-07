@@ -182,6 +182,17 @@ const ClaimDetailsView = ({ claimId }: ClaimDetailsViewProps) => {
           </div>
         )}
 
+        {claim.payment_reference && (
+          <div className="mt-5 border-t border-slate-100 pt-5">
+            <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-slate-600">
+              {t('Payment reference')}
+            </p>
+            <p className="break-all font-mono text-sm font-semibold text-slate-900">
+              {claim.payment_reference}
+            </p>
+          </div>
+        )}
+
         {claim.payment_proof && (
           <div className="mt-5 border-t border-slate-100 pt-5">
             <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-slate-600">

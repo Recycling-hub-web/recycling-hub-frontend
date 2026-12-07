@@ -12,6 +12,10 @@ import { ValidatedForm } from '../../../form/ValidatedForm';
 import { AlertBanner } from '../../../ui/AlertBanner';
 import { FormActions } from '../../../ui/buttons/FormActions';
 import { Modal } from '../../../ui/modal/Modal';
+import {
+  PayoutReferenceField,
+  usePayoutReference,
+} from '../../finance/payoutReference';
 import { useUploadStorageFile } from '../../storageFiles/hooks';
 import { useApproveClaim, useRejectClaim } from '../hooks';
 import type { ClaimListItem } from '../types';
@@ -27,7 +31,8 @@ type ApproveRejectModalProps = {
   onDone: () => void;
 };
 
-/** Accounting/admin's combined approval/payment (proof required)
+/** Accounting/admin's combined approval/payment (payment reference
+ * required, proof optional)
  * and Reject (rejection reason
  * required) actions, both opened from ClaimDetailsView's
  * ActionsDropdown. */
@@ -47,6 +52,7 @@ const ApproveRejectModal = ({
   const [paymentProof, setPaymentProof] = useState('');
   const [proofFile, setProofFile] = useState<File | null>(null);
   const { execute: upload, loading: uploading } = useUploadStorageFile();
+  const payout = usePayoutReference();
 
   const handleProofChange = async (file: File | undefined) => {
     if (!file) return;
@@ -66,14 +72,19 @@ const ApproveRejectModal = ({
   };
 
   const submitting = approving || rejecting;
-  let submitButtonLabel =
-    mode === 'approve' ? 'Approve & mark as paid' : 'Reject';
+  let submitButtonLabel = 'Reject';
+  if (mode === 'approve') {
+    submitButtonLabel = payout.confirmDuplicate
+      ? 'Confirm & mark as paid'
+      : 'Approve & mark as paid';
+  }
   if (submitting) submitButtonLabel = 'Saving…';
 
   const handleClose = () => {
     if (submitting || uploading) return;
     setPaymentProof('');
     setProofFile(null);
+    payout.reset();
     setAmountApproved('');
     setRejectionReason('');
     setError('');
@@ -86,17 +97,20 @@ const ApproveRejectModal = ({
     if (submitting || uploading) return;
     try {
       if (mode === 'approve') {
-        if (!paymentProof) {
+        if (!payout.trimmedReference) {
           setError(
-            'Upload payment proof before approving and marking this claim as paid.',
+            'Enter the payment reference before marking this claim as paid.',
           );
           return;
         }
-        await approve(
-          claim.id,
+        await approve(claim.id, {
+          paymentReference: payout.trimmedReference,
           paymentProof,
-          amountApproved.trim() ? Number(amountApproved) : undefined,
-        );
+          amountApproved: amountApproved.trim()
+            ? Number(amountApproved)
+            : undefined,
+          confirmDuplicateReference: payout.confirmDuplicate,
+        });
       } else {
         if (!rejectionReason.trim()) {
           setError('A rejection reason is required.');
@@ -107,6 +121,7 @@ const ApproveRejectModal = ({
       onDone();
       handleClose();
     } catch (err) {
+      if (payout.handleError(err)) return;
       const fallback =
         mode === 'approve'
           ? 'Could not approve and pay this claim. Please try again.'
@@ -125,7 +140,7 @@ const ApproveRejectModal = ({
       subtitle={
         mode === 'approve'
           ? t(
-              'Confirm payment with proof. Approval and payment are saved together.',
+              'Record the payment reference. Approval and payment are saved together.',
             )
           : t('A reason is required so the driver knows why.')
       }
@@ -182,11 +197,20 @@ const ApproveRejectModal = ({
                 ),
               })}
             </p>
+            <PayoutReferenceField
+              id="payment_reference"
+              value={payout.reference}
+              onChange={payout.setReference}
+              duplicateWarning={payout.duplicateWarning}
+              disabled={submitting || uploading}
+            />
             <div className="mb-4" data-field="payment_proof">
               <StatusFileUpload
                 id="claim-payment-proof-input"
-                label={t('Payment proof')}
-                description={t('Upload a receipt showing the driver was paid.')}
+                label={t('Payment proof (optional)')}
+                description={t(
+                  'Attach a receipt if you have one. The reference is enough.',
+                )}
                 file={proofFile}
                 onFileChange={handleProofChange}
                 onRemove={() => {
@@ -196,7 +220,6 @@ const ApproveRejectModal = ({
                   setError('');
                 }}
                 onError={setError}
-                required
                 disabled={submitting || uploading}
                 uploading={uploading}
               />

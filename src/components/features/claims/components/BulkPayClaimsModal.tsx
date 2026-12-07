@@ -12,6 +12,10 @@ import { Button } from '../../../ui/buttons/Button';
 import { FormActions } from '../../../ui/buttons/FormActions';
 import { AppDate } from '../../../ui/date/AppDate';
 import { Modal } from '../../../ui/modal/Modal';
+import {
+  PayoutReferenceField,
+  usePayoutReference,
+} from '../../finance/payoutReference';
 import { useUploadStorageFile } from '../../storageFiles/hooks';
 import { claimPaymentTotal } from '../payment';
 import { bulkPayClaims } from '../services/claimsService';
@@ -30,6 +34,7 @@ const BulkPayClaimsModal = ({ claims, onClose, onPaid }: Props) => {
   const [error, setError] = useState('');
   const [saving, setSaving] = useState(false);
   const { execute: upload, loading: uploading } = useUploadStorageFile();
+  const payout = usePayoutReference();
   const busy = saving || uploading;
   const driver = claims[0]?.driver;
   const total = claimPaymentTotal(claims);
@@ -54,8 +59,8 @@ const BulkPayClaimsModal = ({ claims, onClose, onPaid }: Props) => {
     event.preventDefault();
     if (busy || !driver) return;
     setError('');
-    if (!proof) {
-      setError('Upload proof of the combined payment.');
+    if (!payout.trimmedReference) {
+      setError('Enter the reference of the combined payment.');
       return;
     }
     setSaving(true);
@@ -64,10 +69,13 @@ const BulkPayClaimsModal = ({ claims, onClose, onPaid }: Props) => {
         claim_ids: claims.map((claim) => claim.id),
         driver: driver.id,
         total_amount: total,
+        payment_reference: payout.trimmedReference,
         payment_proof: proof,
+        confirm_duplicate_reference: payout.confirmDuplicate,
       });
       onPaid();
     } catch (err) {
+      if (payout.handleError(err)) return;
       setError(
         err instanceof ApiError
           ? err.message
@@ -99,7 +107,9 @@ const BulkPayClaimsModal = ({ claims, onClose, onPaid }: Props) => {
               {t('Cancel')}
             </Button>
             <Button type="submit" form="bulk-pay-claims-form" disabled={busy}>
-              {saving ? t('Saving…') : t('Confirm payment')}
+              {saving
+                ? t('Saving…')
+                : t(payout.confirmDuplicate ? 'Pay anyway' : 'Confirm payment')}
             </Button>
           </FormActions>
         </div>
@@ -147,13 +157,23 @@ const BulkPayClaimsModal = ({ claims, onClose, onPaid }: Props) => {
             </li>
           ))}
         </ul>
+        <PayoutReferenceField
+          id="bulk_payment_reference"
+          value={payout.reference}
+          onChange={payout.setReference}
+          duplicateWarning={payout.duplicateWarning}
+          disabled={busy}
+          helperText={t(
+            'The reference of the combined DuitNow or bank transfer. It is saved against every selected claim.',
+          )}
+        />
         <div data-field="bulk_payment_proof">
           <StatusFileUpload
             compact
             id="bulk-claim-proof"
-            label={t('Payment proof')}
+            label={t('Payment proof (optional)')}
             description={t(
-              'Upload the receipt for the combined DuitNow or bank transfer. This proof will be saved against every selected claim.',
+              'Attach the transfer receipt if you have one. It is saved against every selected claim.',
             )}
             file={proofFile}
             onFileChange={handleProof}
@@ -166,7 +186,6 @@ const BulkPayClaimsModal = ({ claims, onClose, onPaid }: Props) => {
             onError={setError}
             disabled={busy}
             uploading={uploading}
-            required
           />
         </div>
       </ValidatedForm>

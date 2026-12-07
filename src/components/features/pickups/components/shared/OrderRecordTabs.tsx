@@ -2,7 +2,7 @@
 
 import type { ReactNode } from 'react';
 import { useEffect, useState } from 'react';
-import { LuCalendar, LuFileText, LuUser } from 'react-icons/lu';
+import { LuCalendar, LuFileText, LuHash, LuUser } from 'react-icons/lu';
 
 import { useAuth } from '../../../../../contexts/AuthContext';
 import { usePortalLocale } from '../../../../../contexts/PortalLocaleContext';
@@ -188,6 +188,15 @@ const OrderActivity = ({
                   </p>
                 ) : null,
               )}
+              {typeof entry.details.price_before === 'string' &&
+                typeof entry.details.price === 'string' && (
+                  <p className="mt-2 text-sm font-medium text-amber-700">
+                    {t('Price changed at collection: RM{before} → RM{after}', {
+                      before: entry.details.price_before,
+                      after: entry.details.price,
+                    })}
+                  </p>
+                )}
             </li>
           ))}
         </ol>
@@ -601,6 +610,17 @@ const OrderRecordTabs = ({
                     icon={<LuUser className="size-4" />}
                     label={t('Reimbursed by')}
                     value={payment.reimbursed_by}
+                  />
+                )}
+                {payment.reimbursement_reference && (
+                  <InfoRow
+                    icon={<LuHash className="size-4" />}
+                    label={t('Payment reference')}
+                    value={
+                      <span className="break-all font-mono">
+                        {payment.reimbursement_reference}
+                      </span>
+                    }
                   />
                 )}
                 {payment.driver && (

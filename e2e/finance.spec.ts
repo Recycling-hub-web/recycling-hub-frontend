@@ -1,4 +1,4 @@
-import type { APIRequestContext } from '@playwright/test';
+import type { APIRequestContext, Page } from '@playwright/test';
 import { expect, test } from '@playwright/test';
 
 import { loginAs } from './helpers/auth';
@@ -14,7 +14,7 @@ import { attachPhoto, mockStorageUploads } from './helpers/storage';
  * capturing payment details -> driver's one-click bulk claim ->
  * accounting/admin/staff's Verify & Reimburse (single or bulk), each
  * via ReimburseModal rather than a direct API call, since the modal
- * also collects a required reimbursement proof (one file for the
+ * also collects a required payment reference (one for the
  * whole batch, not per record — see FinanceRecordViewSet.verify_reimburse).
  * The per-row table action is icon-only with a tooltip (standing
  * convention — no text buttons inside tables), and each row links to
@@ -78,6 +78,15 @@ test.beforeEach(async ({ page }) => {
   await mockStorageUploads(page);
 });
 
+/** Verify & Reimburse needs the company transfer's reference (the proof
+ * file is optional) — unique per run so it never trips the
+ * "reference already used" confirmation. */
+const fillReimbursementReference = async (page: Page) => {
+  await page
+    .locator('[data-field="reimbursement_reference"] input')
+    .fill(`DN-E2E-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`);
+};
+
 test('driver payment is queued automatically and accounting reimburses', async ({
   page,
 }) => {
@@ -110,7 +119,7 @@ test('driver payment is queued automatically and accounting reimburses', async (
 
   // Admin verifies and reimburses — single-row action. Icon-only with
   // a tooltip, not a text button in the table; opens a modal (where
-  // the required reimbursement proof is attached) rather than
+  // the required payment reference is entered) rather than
   // calling the API directly.
   await loginAs(page, 'admin');
   await page.goto('/admin/finance');
@@ -119,7 +128,7 @@ test('driver payment is queued automatically and accounting reimburses', async (
   await row
     .getByRole('button', { name: `Verify and reimburse ${fullName}` })
     .click();
-  await attachPhoto(page.locator('[data-field="reimbursement_proof"]'));
+  await fillReimbursementReference(page);
   await page.locator('button[form="reimburse-form"]').click();
 
   await expect(page.locator('tr', { hasText: fullName })).toContainText(
@@ -145,7 +154,7 @@ test('bulk Verify & Reimburse pays back several claimed records at once', async 
   await page
     .getByRole('button', { name: /verify & reimburse selected \(2\)/i })
     .click();
-  await attachPhoto(page.locator('[data-field="reimbursement_proof"]'));
+  await fillReimbursementReference(page);
   await page.locator('button[form="reimburse-form"]').click();
 
   await expect(page.locator('tr', { hasText: nameA })).toContainText(
@@ -231,7 +240,7 @@ test('staff can reach Finance Records and verify & reimburse a claimed record', 
   await row
     .getByRole('button', { name: `Verify and reimburse ${fullName}` })
     .click();
-  await attachPhoto(page.locator('[data-field="reimbursement_proof"]'));
+  await fillReimbursementReference(page);
   await page.locator('button[form="reimburse-form"]').click();
   await expect(page.locator('tr', { hasText: fullName })).toContainText(
     'Reimbursed',
@@ -268,7 +277,7 @@ test('clicking a row opens its details page, which can also Verify & Reimburse',
   ).toBeVisible();
 
   await page.getByRole('button', { name: 'Verify & Reimburse' }).click();
-  await attachPhoto(page.locator('[data-field="reimbursement_proof"]'));
+  await fillReimbursementReference(page);
   await page.locator('button[form="reimburse-form"]').click();
   await expect(page.getByText('Reimbursed', { exact: true })).toBeVisible();
 

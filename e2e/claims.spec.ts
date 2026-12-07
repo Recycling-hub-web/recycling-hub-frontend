@@ -7,7 +7,7 @@ import { mockStorageUploads, PNG } from './helpers/storage';
 
 /**
  * Driver Expense Claims (apps/claims on the backend) — petrol/fuel and
- * tool reimbursement claims submitted by drivers, approved and paid together with proof, or rejected by accounting/admin. Staff shares the same list
+ * tool reimbursement claims submitted by drivers, approved and paid together with a payment reference, or rejected by accounting/admin. Staff shares the same list
  * read-only (no Approve & mark as paid/Reject anywhere, same split as
  * Finance Records' own accounting/admin-vs-staff-vs-driver shape,
  * except staff has no write access here at all).
@@ -185,9 +185,13 @@ test('driver submits petrol and tool claims; accounting reviews, rejects, and pa
   await page.locator('button[form="approve-reject-form"]').click();
   await expect(
     page.getByText(
-      'Upload payment proof before approving and marking this claim as paid.',
+      'Enter the payment reference before marking this claim as paid.',
     ),
   ).toBeVisible();
+  const paymentReference = `DN-E2E-CLAIM-${Date.now()}`;
+  await page
+    .locator('[data-field="payment_reference"] input')
+    .fill(paymentReference);
   await mockStorageUploads(page);
   await page
     .locator('#claim-payment-proof-input')
@@ -198,6 +202,7 @@ test('driver submits petrol and tool claims; accounting reviews, rejects, and pa
   await expect(
     page.getByRole('link', { name: 'View payment proof' }),
   ).toBeVisible();
+  await expect(page.getByText(paymentReference)).toBeVisible();
 
   await page.goto(`/accounting/claims/${toolClaimId}`);
   await page.getByRole('button', { name: 'Actions' }).click();
