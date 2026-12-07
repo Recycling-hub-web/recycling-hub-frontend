@@ -6,10 +6,10 @@ import { useEffect, useState } from 'react';
 import {
   LuArrowLeft,
   LuCalendar,
+  LuClock,
   LuExternalLink,
   LuEye,
-  LuMapPin,
-  LuNewspaper,
+  LuLanguages,
   LuPencil,
   LuStar,
   LuTag,
@@ -31,12 +31,11 @@ import { PageHeader } from '../../../ui/PageHeader';
 import { useToast } from '../../../ui/toast/ToastContext';
 import {
   CONTENT_TYPE_LABELS,
-  DIFFICULTY_LABELS,
+  LANGUAGE_LABELS,
   STATUS_BADGE_VARIANT,
   STATUS_LABELS,
-  VISIBILITY_LABELS,
 } from '../constants';
-import { useBlogMediaList, useBlogPost, useDeleteBlogPost } from '../hooks';
+import { useBlogPost, useDeleteBlogPost } from '../hooks';
 import { getCategoryName } from '../services/blogService';
 
 type BlogPostDetailsViewProps = {
@@ -52,7 +51,6 @@ const BlogPostDetailsView = ({
   const toast = useToast();
   const { post, loading, error, refetch } = useBlogPost(postId);
   const { execute: deletePost, loading: deleting } = useDeleteBlogPost();
-  const { media } = useBlogMediaList(post ? postId : null);
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [categoryName, setCategoryName] = useState<string | null>(null);
 
@@ -152,18 +150,12 @@ const BlogPostDetailsView = ({
         <StatusBadge variant={STATUS_BADGE_VARIANT[post.status]}>
           {STATUS_LABELS[post.status]}
         </StatusBadge>
-        <StatusBadge
-          variant={post.visibility === 'public' ? 'info' : 'neutral'}
-        >
-          {VISIBILITY_LABELS[post.visibility]}
-        </StatusBadge>
+        <StatusBadge variant="info">{post.language.toUpperCase()}</StatusBadge>
         <StatusBadge variant="neutral">
           {CONTENT_TYPE_LABELS[post.content_type]}
         </StatusBadge>
-        {post.difficulty_level && (
-          <StatusBadge variant="warning">
-            {DIFFICULTY_LABELS[post.difficulty_level]}
-          </StatusBadge>
+        {post.no_index && (
+          <StatusBadge variant="warning">Hidden from search</StatusBadge>
         )}
         {post.is_featured && (
           <StatusBadge variant="success">
@@ -176,7 +168,7 @@ const BlogPostDetailsView = ({
         // eslint-disable-next-line @next/next/no-img-element
         <img
           src={post.cover_image.public_url}
-          alt=""
+          alt={post.cover_image_alt}
           className="mb-4 h-48 w-full rounded-xl object-cover"
         />
       )}
@@ -205,9 +197,19 @@ const BlogPostDetailsView = ({
             value={post.views_count}
           />
           <InfoRow
-            icon={<LuMapPin className="size-4" />}
-            label="Location"
-            value={post.location || 'None'}
+            icon={<LuLanguages className="size-4" />}
+            label="Language"
+            value={LANGUAGE_LABELS[post.language]}
+          />
+          <InfoRow
+            icon={<LuClock className="size-4" />}
+            label="Last updated"
+            value={<AppDate value={post.updated_at} format="long" />}
+          />
+          <InfoRow
+            icon={<LuClock className="size-4" />}
+            label="Reading time"
+            value={`${post.reading_time} min`}
           />
         </div>
 
@@ -220,50 +222,23 @@ const BlogPostDetailsView = ({
           </p>
         </div>
 
-        {media.length > 0 && (
+        {post.faqs.length > 0 && (
           <div className="mt-5 border-t border-slate-100 pt-5">
             <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-slate-600">
-              Media
+              FAQ
             </p>
-            <div className="flex flex-wrap gap-2">
-              {media.map((item) =>
-                item.file_key?.public_url ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    key={item.id}
-                    src={item.file_key.public_url}
-                    alt={item.alt_text}
-                    className="size-16 rounded-lg object-cover"
-                  />
-                ) : (
-                  <span
-                    key={item.id}
-                    className="flex size-16 items-center justify-center rounded-lg bg-slate-100 text-slate-600"
-                  >
-                    <LuNewspaper className="size-5" />
-                  </span>
-                ),
-              )}
-            </div>
-          </div>
-        )}
-
-        {post.related_blogs.length > 0 && (
-          <div className="mt-5 border-t border-slate-100 pt-5">
-            <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-slate-600">
-              Related posts
-            </p>
-            <div className="flex flex-wrap gap-2">
-              {post.related_blogs.map((related) => (
-                <Link
-                  key={related.id}
-                  href={`${basePath}/${related.id}`}
-                  className="rounded-full border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-700 transition hover:border-brand-200 hover:bg-brand-50 hover:text-brand-700"
-                >
-                  {related.title}
-                </Link>
+            <dl className="space-y-3">
+              {post.faqs.map((faq) => (
+                <div key={faq.question}>
+                  <dt className="text-sm font-semibold text-slate-800">
+                    {faq.question}
+                  </dt>
+                  <dd className="mt-1 whitespace-pre-wrap text-sm text-slate-700">
+                    {faq.answer}
+                  </dd>
+                </div>
               ))}
-            </div>
+            </dl>
           </div>
         )}
 
@@ -289,25 +264,21 @@ const BlogPostDetailsView = ({
         )}
       </Card>
 
-      {(post.meta_title || post.meta_description || post.canonical_url) && (
-        <Card className="mt-4 p-5">
-          <p className="mb-3 text-sm font-semibold text-slate-900">SEO</p>
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            <InfoRow label="Meta title" value={post.meta_title || '—'} />
-            <InfoRow label="Canonical URL" value={post.canonical_url || '—'} />
-          </div>
-          {post.meta_description && (
-            <p className="mt-3 text-sm text-slate-600">
-              {post.meta_description}
-            </p>
-          )}
-          {post.no_index && (
-            <p className="mt-3 text-xs font-medium text-amber-600">
-              Hidden from search engines (noindex)
-            </p>
-          )}
-        </Card>
-      )}
+      <Card className="mt-4 p-5">
+        <p className="mb-3 text-sm font-semibold text-slate-900">SEO</p>
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <InfoRow label="Meta title" value={post.meta_title || post.title} />
+          <InfoRow label="Address" value={`/resources/blog/${post.slug}`} />
+        </div>
+        <p className="mt-3 text-sm text-slate-600">
+          {post.meta_description || post.excerpt}
+        </p>
+        {post.no_index && (
+          <p className="mt-3 text-xs font-medium text-amber-600">
+            Hidden from search engines (noindex, not in the sitemap)
+          </p>
+        )}
+      </Card>
 
       <ConfirmModal
         open={confirmOpen}

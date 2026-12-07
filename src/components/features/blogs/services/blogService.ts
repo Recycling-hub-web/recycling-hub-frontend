@@ -2,12 +2,10 @@ import { apiFetch } from '../../../../lib/api';
 import { CATEGORY_MODULE } from '../constants';
 import type {
   BlogContentType,
-  BlogDifficultyLevel,
-  BlogMedia,
-  BlogMediaType,
+  BlogFaq,
+  BlogLanguage,
   BlogPost,
   BlogStatus,
-  BlogVisibility,
 } from '../types';
 
 type Paginated<T> = {
@@ -59,7 +57,9 @@ type CategoryOption = { id: string; name: string };
 // first 12 — a real bug this surfaced live once enough categories
 // existed to spill past page 1.
 const listPostCategories = (): Promise<Paginated<CategoryOption>> =>
-  apiFetch(`/categories/?module=${CATEGORY_MODULE}&page_size=200`);
+  apiFetch(
+    `/categories/?module=${CATEGORY_MODULE}&is_active=true&page_size=200`,
+  );
 
 // The detail serializer only returns `category` as an id, same as
 // Categories' own `parent` — resolve its name with one extra fetch
@@ -70,28 +70,26 @@ const getCategoryName = (id: string): Promise<CategoryOption> =>
 
 type BlogPostPayload = Partial<{
   title: string;
+  /** '' = made from the title on the server. */
+  slug: string;
+  language: BlogLanguage;
   content: string;
   excerpt: string;
   // '' clears it — the serializer field (StorageFileField, a CharField
   // subclass) is `allow_blank=True` but not `allow_null=True`, so `null`
   // is rejected with "This field may not be null." Confirmed live.
   cover_image: string;
+  cover_image_alt: string;
   category: string | null;
   content_type: BlogContentType;
-  visibility: BlogVisibility;
-  difficulty_level: BlogDifficultyLevel | null;
+  faqs: BlogFaq[];
   status: BlogStatus;
+  /** ISO; null = now, when the post is published. */
+  published_at: string | null;
   is_featured: boolean;
-  allow_comments: boolean;
-  location: string;
   meta_title: string;
   meta_description: string;
-  canonical_url: string;
-  og_title: string;
-  og_description: string;
-  og_image: string;
   no_index: boolean;
-  related_blog_ids: string[];
 }>;
 
 const createBlogPost = (payload: BlogPostPayload): Promise<BlogPost> =>
@@ -109,44 +107,13 @@ const updateBlogPost = (
 const deleteBlogPost = (id: string): Promise<void> =>
   apiFetch(`/blogs/${id}/`, { method: 'DELETE' });
 
-// ─────────────────────────────────────────────────────────────────────
-// Media
-// ─────────────────────────────────────────────────────────────────────
-
-const listBlogMedia = (blogId: string): Promise<Paginated<BlogMedia>> =>
-  apiFetch(`/blogs/media/?blog=${blogId}`);
-
-type CreateBlogMediaPayload = {
-  blog: string;
-  type: BlogMediaType;
-  file_key: string;
-  alt_text?: string;
-  caption?: string;
-  sort_order?: number;
-};
-
-const createBlogMedia = (payload: CreateBlogMediaPayload): Promise<BlogMedia> =>
-  apiFetch('/blogs/media/', { method: 'POST', json: payload });
-
-const deleteBlogMedia = (id: string): Promise<void> =>
-  apiFetch(`/blogs/media/${id}/`, { method: 'DELETE' });
-
 export {
-  createBlogMedia,
   createBlogPost,
-  deleteBlogMedia,
   deleteBlogPost,
   getBlogPost,
   getCategoryName,
-  listBlogMedia,
   listBlogPosts,
   listPostCategories,
   updateBlogPost,
 };
-export type {
-  BlogPostPayload,
-  CategoryOption,
-  CreateBlogMediaPayload,
-  ListBlogPostsParams,
-  Paginated,
-};
+export type { BlogPostPayload, CategoryOption, ListBlogPostsParams, Paginated };

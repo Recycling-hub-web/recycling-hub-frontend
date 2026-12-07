@@ -10,6 +10,8 @@ type CoverImageUploaderProps = {
   value: CoverImage;
   onChange: (fileKey: string | null) => void;
   disabled?: boolean;
+  required?: boolean;
+  error?: string;
 };
 
 /** Applies the presigned-URL upload flow built for Storage Files
@@ -23,6 +25,8 @@ const CoverImageUploader = ({
   value,
   onChange,
   disabled = false,
+  required = false,
+  error: fieldError,
 }: CoverImageUploaderProps) => {
   const { execute: upload, loading: uploading, error } = useUploadStorageFile();
 
@@ -40,7 +44,7 @@ const CoverImageUploader = ({
   return (
     <div className="mb-4" data-field="cover_image">
       <label className="block text-sm font-medium text-slate-900">
-        Cover image
+        Cover image {required && <span className="text-red-600">*</span>}
       </label>
 
       <div className="mt-2">
@@ -92,9 +96,15 @@ const CoverImageUploader = ({
           accept="image/*"
           className="sr-only"
           disabled={disabled || uploading}
+          aria-invalid={fieldError ? true : undefined}
           onChange={(e) => handleFileChange(e.target.files?.[0])}
         />
       </div>
+      {fieldError && (
+        <p className="mt-1 text-xs text-red-600" role="alert">
+          {fieldError}
+        </p>
+      )}
     </div>
   );
 };

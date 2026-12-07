@@ -10,3 +10,5 @@ Disallow: /profile
 Disallow: /dashboard
 Disallow: /login
 Disallow: /api/
+
+Sitemap: https://recyclinghub.eco/sitemap.xml

@@ -19,6 +19,11 @@ const TEXT_LIMITS: Record<string, number> = {
   cover_message: 10000,
   cancellation_reason: 5000,
   rejection_reason: 5000,
+  slug: 220,
+  excerpt: 300,
+  cover_image_alt: 255,
+  meta_title: 70,
+  meta_description: 160,
 };
 
 const fieldLimit = (field: string, multiline = false): number =>

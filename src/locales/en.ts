@@ -1323,6 +1323,44 @@ const en = {
     },
   },
 
+  blog: {
+    meta: {
+      title: 'Blog | E-waste recycling guides & news | Recycling Hub',
+      description:
+        'Guides, how-tos and news on recycling electronic and electrical items in Malaysia, from Recycling Hub.',
+    },
+    hero: {
+      eyebrow: 'Resources',
+      headline: 'From the blog',
+      description:
+        'Recycling guides, compliance updates and news from the Recycling Hub team.',
+    },
+    breadcrumbHome: 'Home',
+    breadcrumbBlog: 'Blog',
+    featured: 'Featured',
+    readMore: 'Read more',
+    previous: 'Previous',
+    next: 'Next',
+    pageOf: 'Page {page} of {total}',
+    emptyTitle: 'No posts published yet',
+    emptyDescription: 'Check back soon for guides and news.',
+    back: 'Back to the blog',
+    lastUpdated: 'Last updated',
+    minRead: '{count} min read',
+    faqHeading: 'Frequently asked questions',
+    cta: {
+      heading: 'Ready to recycle?',
+      body: 'Free home pickup in the Klang Valley for at least 3 items, paid instantly via DuitNow. Businesses across Malaysia can request a quote.',
+      pickup: 'Request a pickup',
+      quote: 'Get a business quote',
+    },
+    contentTypes: {
+      guide: 'Guide',
+      how_to: 'How-to',
+      news: 'News',
+      case_study: 'Case study',
+    },
+  },
   contact: {
     hero: {
       eyebrow: 'Get In Touch',

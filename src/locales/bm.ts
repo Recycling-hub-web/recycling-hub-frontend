@@ -1328,6 +1328,44 @@ const bm: Dictionary = {
     },
   },
 
+  blog: {
+    meta: {
+      title: 'Blog | Panduan & berita kitar semula e-waste | Recycling Hub',
+      description:
+        'Panduan, cara-cara dan berita tentang kitar semula barangan elektronik dan elektrik di Malaysia, daripada Recycling Hub.',
+    },
+    hero: {
+      eyebrow: 'Sumber',
+      headline: 'Dari blog',
+      description:
+        'Panduan kitar semula, kemas kini pematuhan dan berita daripada pasukan Recycling Hub.',
+    },
+    breadcrumbHome: 'Laman Utama',
+    breadcrumbBlog: 'Blog',
+    featured: 'Pilihan',
+    readMore: 'Baca lagi',
+    previous: 'Sebelumnya',
+    next: 'Seterusnya',
+    pageOf: 'Halaman {page} daripada {total}',
+    emptyTitle: 'Belum ada artikel diterbitkan',
+    emptyDescription: 'Kembali tidak lama lagi untuk panduan dan berita.',
+    back: 'Kembali ke blog',
+    lastUpdated: 'Kemas kini terakhir',
+    minRead: '{count} minit bacaan',
+    faqHeading: 'Soalan lazim',
+    cta: {
+      heading: 'Sedia untuk kitar semula?',
+      body: 'Kutipan rumah percuma di Lembah Klang untuk sekurang-kurangnya 3 barang, dibayar serta-merta melalui DuitNow. Perniagaan di seluruh Malaysia boleh meminta sebut harga.',
+      pickup: 'Minta kutipan',
+      quote: 'Dapatkan sebut harga perniagaan',
+    },
+    contentTypes: {
+      guide: 'Panduan',
+      how_to: 'Cara-cara',
+      news: 'Berita',
+      case_study: 'Kajian kes',
+    },
+  },
   contact: {
     hero: {
       eyebrow: 'Hubungi Kami',

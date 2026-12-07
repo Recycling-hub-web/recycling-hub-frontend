@@ -1,18 +1,11 @@
 import type { BadgeVariant } from '../../ui/badges/variants';
-import type {
-  BlogContentType,
-  BlogDifficultyLevel,
-  BlogMediaType,
-  BlogStatus,
-  BlogVisibility,
-} from './types';
+import type { BlogContentType, BlogLanguage, BlogStatus } from './types';
 
 // Blog posts are categorized against the same generic Category model as
 // Material Categories, just a different module — see
-// apps.blogs.models.BlogPost.category's `limit_choices_to`. There's no
-// admin UI to create `posts`-module categories yet (features/categories/
-// only ever manages `materials`) — the picker below will just show
-// "None" until that exists. Documented limitation, not a silent bug.
+// apps.blogs.models.BlogPost.category's `limit_choices_to`. Migration
+// blogs/0003 creates the four the editor offers: Home recycling,
+// Business & compliance, Data security, Company news.
 const CATEGORY_MODULE = 'posts' as const;
 
 // SelectField always renders its own disabled `<option value="">Select
@@ -21,7 +14,6 @@ const CATEGORY_MODULE = 'posts' as const;
 // wins the display (see recycling-hub-categories-module memory). Same
 // sentinel pattern reused for every optional single-select below.
 const NONE_CATEGORY = 'none' as const;
-const NONE_DIFFICULTY = 'none' as const;
 
 const STATUS_LABELS: Record<BlogStatus, string> = {
   draft: 'Draft',
@@ -43,73 +35,46 @@ const STATUS_BADGE_VARIANT: Record<BlogStatus, BadgeVariant> = {
   archived: 'danger',
 };
 
-const STATUS_OPTIONS = (Object.keys(STATUS_LABELS) as BlogStatus[]).map(
-  (status) => ({ value: status, label: STATUS_LABELS[status] }),
-);
+/** The editor offers Draft / Published. An archived post being edited
+ * also gets Archived, so saving doesn't silently change it. */
+const statusOptions = (current?: BlogStatus) =>
+  (
+    [
+      'draft',
+      'published',
+      ...(current === 'archived' ? ['archived'] : []),
+    ] as BlogStatus[]
+  ).map((status) => ({ value: status, label: STATUS_LABELS[status] }));
 
 const CONTENT_TYPE_LABELS: Record<BlogContentType, string> = {
-  article: 'Article',
   guide: 'Guide',
   how_to: 'How-to',
   news: 'News',
   case_study: 'Case study',
-  educational: 'Educational',
-  announcement: 'Announcement',
 };
 
 const CONTENT_TYPE_OPTIONS = (
   Object.keys(CONTENT_TYPE_LABELS) as BlogContentType[]
 ).map((value) => ({ value, label: CONTENT_TYPE_LABELS[value] }));
 
-const VISIBILITY_LABELS: Record<BlogVisibility, string> = {
-  public: 'Public',
-  private: 'Private',
+const LANGUAGE_LABELS: Record<BlogLanguage, string> = {
+  en: 'English',
+  bm: 'Bahasa Malaysia',
 };
 
-const VISIBILITY_OPTIONS = (
-  Object.keys(VISIBILITY_LABELS) as BlogVisibility[]
-).map((value) => ({ value, label: VISIBILITY_LABELS[value] }));
-
-const DIFFICULTY_LABELS: Record<BlogDifficultyLevel, string> = {
-  beginner: 'Beginner',
-  intermediate: 'Intermediate',
-  advanced: 'Advanced',
-};
-
-const DIFFICULTY_OPTIONS = [
-  { value: NONE_DIFFICULTY, label: 'None' },
-  ...(Object.keys(DIFFICULTY_LABELS) as BlogDifficultyLevel[]).map((value) => ({
-    value,
-    label: DIFFICULTY_LABELS[value],
-  })),
-];
-
-const MEDIA_TYPE_LABELS: Record<BlogMediaType, string> = {
-  featured: 'Featured',
-  content: 'Content',
-  gallery: 'Gallery',
-  infographic: 'Infographic',
-  video_thumbnail: 'Video thumbnail',
-};
-
-const MEDIA_TYPE_OPTIONS = (
-  Object.keys(MEDIA_TYPE_LABELS) as BlogMediaType[]
-).map((value) => ({ value, label: MEDIA_TYPE_LABELS[value] }));
+const LANGUAGE_OPTIONS = (Object.keys(LANGUAGE_LABELS) as BlogLanguage[]).map(
+  (value) => ({ value, label: LANGUAGE_LABELS[value] }),
+);
 
 export {
   CATEGORY_MODULE,
   CONTENT_TYPE_LABELS,
   CONTENT_TYPE_OPTIONS,
-  DIFFICULTY_LABELS,
-  DIFFICULTY_OPTIONS,
-  MEDIA_TYPE_LABELS,
-  MEDIA_TYPE_OPTIONS,
+  LANGUAGE_LABELS,
+  LANGUAGE_OPTIONS,
   NONE_CATEGORY,
-  NONE_DIFFICULTY,
   STATUS_BADGE_VARIANT,
   STATUS_FILTER_OPTIONS,
   STATUS_LABELS,
-  STATUS_OPTIONS,
-  VISIBILITY_LABELS,
-  VISIBILITY_OPTIONS,
+  statusOptions,
 };

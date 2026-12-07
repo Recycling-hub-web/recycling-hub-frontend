@@ -1,18 +1,11 @@
 // Mirrors apps.blogs.serializers.BlogPostSerializer.
 type BlogStatus = 'draft' | 'published' | 'archived';
 
-type BlogContentType =
-  | 'article'
-  | 'guide'
-  | 'how_to'
-  | 'news'
-  | 'case_study'
-  | 'educational'
-  | 'announcement';
+type BlogContentType = 'guide' | 'how_to' | 'news' | 'case_study';
 
-type BlogVisibility = 'public' | 'private';
+type BlogLanguage = 'en' | 'bm';
 
-type BlogDifficultyLevel = 'beginner' | 'intermediate' | 'advanced';
+type BlogFaq = { question: string; answer: string };
 
 type BlogMediaType =
   | 'featured'
@@ -49,7 +42,8 @@ type BlogPostSummary = {
 
 // `title_ar`/`content_ar` are auto-translated and read-only on the
 // backend (model fields are `editable=False`) — kept here only for
-// display. `slug` is read-only, auto-generated from `title`.
+// display. `slug` is editable; left blank, the server makes it from
+// `title`.
 // `reading_time`/`views_count` are also read-only, computed server-side.
 // `category` and `author` are both plain ids (not nested) —
 // BlogPostSerializer uses a bare FK for `category` and an explicit
@@ -63,30 +57,25 @@ type BlogPost = {
   title: string;
   title_ar: string;
   slug: string;
+  language: BlogLanguage;
   excerpt: string;
   content: string;
   content_ar: string;
   content_type: BlogContentType;
   cover_image: CoverImage;
+  cover_image_alt: string;
   category: string | null;
   media: BlogMedia[];
   related_blogs: BlogPostSummary[];
   author: string | null;
   status: BlogStatus;
-  visibility: BlogVisibility;
   published_at: string | null;
   reading_time: number;
   views_count: number;
   is_featured: boolean;
-  allow_comments: boolean;
-  location: string;
-  difficulty_level: BlogDifficultyLevel | null;
+  faqs: BlogFaq[];
   meta_title: string;
   meta_description: string;
-  canonical_url: string;
-  og_title: string;
-  og_description: string;
-  og_image: string;
   no_index: boolean;
   created_at: string;
   updated_at: string;
@@ -94,12 +83,12 @@ type BlogPost = {
 
 export type {
   BlogContentType,
-  BlogDifficultyLevel,
+  BlogFaq,
+  BlogLanguage,
   BlogMedia,
   BlogMediaType,
   BlogPost,
   BlogPostSummary,
   BlogStatus,
-  BlogVisibility,
   CoverImage,
 };
