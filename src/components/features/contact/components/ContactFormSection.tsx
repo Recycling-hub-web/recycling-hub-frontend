@@ -1,7 +1,7 @@
 'use client';
 
 import { type FormEvent, type ReactNode, useState } from 'react';
-import { FaTiktok } from 'react-icons/fa6';
+import { FaLinkedinIn, FaTiktok } from 'react-icons/fa6';
 import {
   LuFacebook,
   LuInstagram,
@@ -172,6 +172,11 @@ const ContactFormSection = () => {
       icon: <FaTiktok className="size-5" />,
       label: 'TikTok',
       href: BRAND.social.tiktok,
+    },
+    {
+      icon: <FaLinkedinIn className="size-5" />,
+      label: 'LinkedIn',
+      href: BRAND.social.linkedin,
     },
   ];
 

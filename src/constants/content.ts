@@ -48,7 +48,7 @@ export const BRAND = {
   )}`,
   businessHours: 'Mon–Fri 9am–6pm · Sat 9am–1pm (MYT)',
   social: {
-    linkedin: 'https://linkedin.com/company/recyclinghub',
+    linkedin: 'https://www.linkedin.com/company/recycling-hub-sdn-bhd/',
     instagram: 'https://www.instagram.com/recyclinghub.eco',
     facebook:
       'https://www.facebook.com/people/Recycling-Hub-E-Waste-Pickup-Malaysia/61596223853381/',
