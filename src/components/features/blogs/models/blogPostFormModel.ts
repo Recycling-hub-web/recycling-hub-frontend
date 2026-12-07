@@ -1,5 +1,4 @@
 import { validateText } from '../../../form/validation';
-import { NONE_CATEGORY } from '../constants';
 import type { BlogPostPayload } from '../services/blogService';
 import type {
   BlogContentType,
@@ -43,14 +42,11 @@ type FormState = {
   title: string;
   slug: string;
   language: BlogLanguage;
-  category: string;
   content_type: BlogContentType;
   cover_image_alt: string;
   excerpt: string;
   content: string;
   status: BlogStatus;
-  /** `datetime-local` value (local time), '' = set when published. */
-  published_at: string;
   is_featured: boolean;
   meta_title: string;
   meta_description: string;
@@ -68,7 +64,6 @@ type FieldName =
   | 'content'
   | 'faqs'
   | 'status'
-  | 'published_at'
   | 'meta_title'
   | 'meta_description';
 
@@ -90,7 +85,7 @@ const META_DESCRIPTION_TARGET = 160;
 const STEP_FIELDS: Record<StepId, FieldName[]> = {
   basics: ['title', 'slug', 'language', 'content_type'],
   content: ['cover_image', 'cover_image_alt', 'excerpt', 'content', 'faqs'],
-  publishing: ['status', 'published_at', 'meta_title', 'meta_description'],
+  publishing: ['status', 'meta_title', 'meta_description'],
   review: [],
 };
 
@@ -98,13 +93,11 @@ const INITIAL_STATE: FormState = {
   title: '',
   slug: '',
   language: 'en',
-  category: NONE_CATEGORY,
   content_type: 'guide',
   cover_image_alt: '',
   excerpt: '',
   content: '',
   status: 'draft',
-  published_at: '',
   is_featured: false,
   meta_title: '',
   meta_description: '',
@@ -123,30 +116,16 @@ const slugify = (text: string) =>
     .replace(/^-+|-+$/g, '')
     .slice(0, LIMITS.slug);
 
-const pad = (n: number) => String(n).padStart(2, '0');
-
-/** ISO string from the API → `datetime-local` value in local time. */
-const toLocalInput = (iso: string | null) => {
-  if (!iso) return '';
-  const date = new Date(iso);
-  if (Number.isNaN(date.getTime())) return '';
-  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(
-    date.getDate(),
-  )}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
-};
-
 /** Form state for an existing post. */
 const fromPost = (post: BlogPost): FormState => ({
   title: post.title,
   slug: post.slug,
   language: post.language,
-  category: post.category ?? NONE_CATEGORY,
   content_type: post.content_type,
   cover_image_alt: post.cover_image_alt,
   excerpt: post.excerpt,
   content: post.content,
   status: post.status,
-  published_at: toLocalInput(post.published_at),
   is_featured: post.is_featured,
   meta_title: post.meta_title,
   meta_description: post.meta_description,
@@ -221,11 +200,6 @@ const validateField = (field: FieldName, draft: Draft): string => {
     }
     case 'status':
       return data.status ? '' : 'Choose a status.';
-    case 'published_at':
-      return data.published_at &&
-        Number.isNaN(new Date(data.published_at).getTime())
-        ? 'Enter a valid date and time.'
-        : '';
     case 'meta_title':
       return textError(data.meta_title, false, LIMITS.meta_title);
     case 'meta_description':
@@ -247,12 +221,12 @@ const validateStep = (step: StepId, draft: Draft) => {
 
 /** The POST/PATCH body. Same endpoint and serializer as before; only
  * the fields the editor still has. A blank slug is made from the title
- * on the server; a blank publish date is set when the post goes live. */
+ * on the server, and the server stamps the publish date the first time
+ * the post goes live. */
 const buildPayload = ({ data, cover, faqs }: Draft): BlogPostPayload => ({
   title: data.title.trim(),
   slug: data.slug.trim(),
   language: data.language,
-  category: data.category === NONE_CATEGORY ? null : data.category,
   content_type: data.content_type,
   cover_image: cover?.file_key ?? '',
   cover_image_alt: data.cover_image_alt.trim(),
@@ -260,9 +234,6 @@ const buildPayload = ({ data, cover, faqs }: Draft): BlogPostPayload => ({
   content: data.content,
   faqs: filledFaqs(faqs),
   status: data.status,
-  published_at: data.published_at
-    ? new Date(data.published_at).toISOString()
-    : null,
   is_featured: data.is_featured,
   meta_title: data.meta_title.trim(),
   meta_description: data.meta_description.trim(),

@@ -20,7 +20,6 @@ import {
 } from '../models/blogPostFormModel';
 import type { BlogFaq, BlogPost, CoverImage } from '../types';
 import { useCreateBlogPost } from './useCreateBlogPost';
-import { usePostCategories } from './usePostCategories';
 import { useUpdateBlogPost } from './useUpdateBlogPost';
 
 type BlogBasePath = '/admin/blogs' | '/staff/blogs' | '/super-admin/blogs';
@@ -34,7 +33,6 @@ const useBlogPostStepForm = (basePath: BlogBasePath, post?: BlogPost) => {
   const toast = useToast();
   const create = useCreateBlogPost();
   const update = useUpdateBlogPost();
-  const categoryOptions = usePostCategories();
 
   const [formData, setFormData] = useState<FormState>(
     post ? fromPost(post) : INITIAL_STATE,
@@ -164,7 +162,6 @@ const useBlogPostStepForm = (basePath: BlogBasePath, post?: BlogPost) => {
     errors,
     apiError,
     validationAttempt,
-    categoryOptions,
     submitting,
     hasChanges,
     updateField,

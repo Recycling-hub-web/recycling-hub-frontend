@@ -57,7 +57,7 @@ test.describe('Blog editor', () => {
       expectedSlug,
     );
     await select(page, 'language', 'Bahasa Malaysia');
-    await select(page, 'category', 'Data security');
+    await expect(page.locator('[data-field="category"]')).toHaveCount(0);
     await select(page, 'content_type', 'How-to');
     await cont(page);
 
@@ -94,6 +94,11 @@ test.describe('Blog editor', () => {
     await cont(page);
 
     await stepHeading(page, 'Publishing & SEO');
+    // No date to pick — it's the moment the post goes live.
+    await expect(page.locator('[data-field="published_at"]')).toHaveCount(0);
+    await expect(
+      page.getByText('Set automatically when published').first(),
+    ).toBeVisible();
     await select(page, 'status', 'Published');
     await page.locator('[data-field="meta_title"] input').fill('Tajuk carian');
     await expect(page.getByText('12 / 60')).toBeVisible();
@@ -130,8 +135,12 @@ test.describe('Blog editor', () => {
         content:
           '<h2>Tajuk bahagian</h2><p>Isi artikel tentang <strong>pemusnahan data diperakui</strong></p>',
         faqs: [{ question: 'Adakah ia selamat?', answer: 'Ya, diperakui.' }],
+        category: null,
       });
-      expect(post.published_at).toBeTruthy();
+      // Stamped by the server when it went live.
+      expect(
+        Math.abs(Date.now() - new Date(post.published_at).getTime()),
+      ).toBeLessThan(5 * 60_000);
 
       // Public page: canonical at its own-language URL, JSON-LD built
       // from the post, FAQ and the pickup / quote buttons.

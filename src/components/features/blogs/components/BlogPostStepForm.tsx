@@ -63,7 +63,7 @@ const Counter = ({ length, target }: { length: number; target: number }) => (
   </p>
 );
 
-const formatDate = (value: string) => {
+const formatDate = (value: string | null | undefined) => {
   if (!value) return '';
   const date = new Date(value);
   return Number.isNaN(date.getTime())
@@ -148,9 +148,6 @@ const BlogPostStepForm = ({ basePath, post }: BlogPostStepFormProps) => {
     </Button>
   );
 
-  const categoryLabel =
-    form.categoryOptions.find((opt) => opt.value === formData.category)
-      ?.label ?? '';
   const backHref = post ? `${basePath}/${post.id}` : basePath;
   const yesNo = (value: boolean) => (value ? t('Yes') : t('No'));
 
@@ -254,13 +251,6 @@ const BlogPostStepForm = ({ basePath, post }: BlogPostStepFormProps) => {
                   {...field}
                 />
                 <SelectField
-                  label={t('Category')}
-                  field="category"
-                  required={false}
-                  options={form.categoryOptions}
-                  {...field}
-                />
-                <SelectField
                   label={t('Content type')}
                   field="content_type"
                   options={CONTENT_TYPE_OPTIONS.map((o) => ({
@@ -332,19 +322,13 @@ const BlogPostStepForm = ({ basePath, post }: BlogPostStepFormProps) => {
                   }))}
                   {...field}
                 />
-                <div>
-                  <InputField
-                    label={t('Publish date')}
-                    field="published_at"
-                    type="datetime-local"
-                    required={false}
-                    onBlur={() => blurField('published_at')}
-                    {...field}
-                  />
-                  <p className="-mt-3 mb-4 text-xs text-slate-500">
-                    {t(
-                      'Leave empty to use the moment it is published. A future date keeps it hidden until then.',
-                    )}
+                <div className="mb-4">
+                  <p className="block text-sm font-medium text-slate-900">
+                    {t('Publish date')}
+                  </p>
+                  <p className="mt-2 text-sm text-slate-700">
+                    {formatDate(post?.published_at) ||
+                      t('Set automatically when published')}
                   </p>
                 </div>
                 <div className="sm:col-span-2">
@@ -419,7 +403,6 @@ const BlogPostStepForm = ({ basePath, post }: BlogPostStepFormProps) => {
                         label: t('Language'),
                         value: t(LANGUAGE_LABELS[formData.language]),
                       },
-                      { label: t('Category'), value: categoryLabel },
                       {
                         label: t('Content type'),
                         value: t(CONTENT_TYPE_LABELS[formData.content_type]),
@@ -472,8 +455,8 @@ const BlogPostStepForm = ({ basePath, post }: BlogPostStepFormProps) => {
                       {
                         label: t('Publish date'),
                         value:
-                          formatDate(formData.published_at) ||
-                          t('When published'),
+                          formatDate(post?.published_at) ||
+                          t('Set automatically when published'),
                       },
                       {
                         label: t('Featured'),
