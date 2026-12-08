@@ -3,6 +3,7 @@
 import { type FormEvent, useMemo, useState } from 'react';
 
 import { usePortalLocale } from '../../../../../contexts/PortalLocaleContext';
+import { ApiError } from '../../../../../lib/api';
 import { localizeErrors } from '../../../../../lib/localizeErrors';
 import { SelectField } from '../../../../form/fields/SelectField';
 import { ValidatedForm } from '../../../../form/ValidatedForm';
@@ -90,8 +91,13 @@ const AssignDriverModal = ({
       });
       onAssigned();
       handleClose();
-    } catch {
-      setApiError('Could not schedule this pickup. Please try again.');
+    } catch (err) {
+      // e.g. the driver's open route is already full — say so.
+      setApiError(
+        err instanceof ApiError
+          ? err.message
+          : 'Could not schedule this pickup. Please try again.',
+      );
     }
   };
 

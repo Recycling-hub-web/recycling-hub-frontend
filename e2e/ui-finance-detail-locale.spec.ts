@@ -5,9 +5,10 @@ import { SignJWT } from 'jose';
 
 import { presentActivity } from '../src/components/features/activity/presentation';
 import type { ActivityLogEntry } from '../src/components/features/activity/types';
+import { APP_ORIGIN } from './helpers/origin';
 
 loadEnvConfig(process.cwd());
-const origin = 'http://127.0.0.1:3101';
+const origin = APP_ORIGIN;
 const empty = {
   count: 0,
   results: [],

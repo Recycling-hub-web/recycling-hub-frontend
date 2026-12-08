@@ -136,9 +136,11 @@ const PickupRequestCreateView = ({
       const field = document.querySelector<HTMLElement>(
         `[data-field="${firstInvalid}"]`,
       );
-      const control = field?.querySelector<HTMLElement>(
-        'input, select, textarea',
-      );
+      // The invalid control itself — e.g. the phone number, not the
+      // country-code picker in front of it.
+      const control =
+        field?.querySelector<HTMLElement>('[aria-invalid="true"]') ??
+        field?.querySelector<HTMLElement>('input, select, textarea');
       control?.focus({ preventScroll: true });
       field?.scrollIntoView({ block: 'center', behavior: 'auto' });
     });

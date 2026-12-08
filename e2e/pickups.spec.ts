@@ -1,4 +1,4 @@
-import type { APIRequestContext } from '@playwright/test';
+import type { APIRequestContext, Page } from '@playwright/test';
 import { expect, test } from '@playwright/test';
 
 import { loginAs } from './helpers/auth';
@@ -8,7 +8,7 @@ import {
   orderAction,
   orderActionItem,
 } from './helpers/orderActions';
-import { E2E_PHOTO } from './helpers/storage';
+import { attachPhoto, E2E_PHOTO, mockStorageUploads } from './helpers/storage';
 
 /**
  * Orders — covers the admin/staff lifecycle built for this module
@@ -84,6 +84,22 @@ const approveOrder = async (request: APIRequestContext, orderId: string) => {
   expect(res.ok()).toBe(true);
 };
 
+/** Picks drivers in turn until one has room on their open route (at
+ * most 7 stops; seed data can fill a route) and the order schedules. */
+const scheduleWithRoom = async (page: Page, index = 1): Promise<void> => {
+  const driverSelect = page.locator('[data-field="driver"] select');
+  expect(index).toBeLessThan(await driverSelect.locator('option').count());
+  await driverSelect.selectOption({ index });
+  const [response] = await Promise.all([
+    page.waitForResponse((res) => res.url().includes('/assign-driver')),
+    page.getByRole('button', { name: 'Schedule', exact: true }).click(),
+  ]);
+  if (response.ok()) return;
+  // The modal says why — here, that this driver's route is full.
+  await expect(page.getByText(/at most \d+ stops/i)).toBeVisible();
+  await scheduleWithRoom(page, index + 1);
+};
+
 test.describe('Admin orders', () => {
   test('schedules a pending order, then marks it collected', async ({
     page,
@@ -102,31 +118,29 @@ test.describe('Admin orders', () => {
 
     // Schedule modal (AssignDriverModal, driver-only): submit is only
     // ever disabled while in flight, not pre-emptively on validity —
-    // clicking with nothing filled in stays on the modal and shows
-    // inline errors instead.
+    // clicking with nothing filled in stays on the modal and lists the
+    // missing field in the error summary (the message itself is the
+    // browser's, so only the field name is checked).
     const scheduleSubmit = page.getByRole('button', {
       name: 'Schedule',
       exact: true,
     });
     await expect(scheduleSubmit).toBeEnabled();
     await scheduleSubmit.click();
-    await expect(
-      page.locator('[data-field="driver"]').getByText(/choose a driver/i),
-    ).toBeVisible();
+    await expect(page.getByText(/^Driver: /)).toBeVisible();
+    await expect(page.locator('[data-field="driver"] select')).toHaveAttribute(
+      'aria-invalid',
+      'true',
+    );
 
-    await page.locator('select').selectOption({ index: 1 });
-    // Pickup date is optional — filled in here anyway to exercise it,
-    // but the earlier "choose a driver" error above already confirms
-    // the driver, not the date, is what's actually required.
-    const future = new Date(Date.now() + 24 * 60 * 60 * 1000);
-    await page
-      .locator('input[type="date"]')
-      .fill(future.toISOString().slice(0, 10));
-
-    await scheduleSubmit.click();
+    // The driver confirms the pickup date later, so only a driver is
+    // picked here. A driver's open route holds at most 7 stops and seed
+    // data can fill one, so take the first driver with room.
+    await scheduleWithRoom(page);
     await expect(page.getByText('Scheduled', { exact: true })).toBeVisible();
     await expect(page.getByText(/pickup scheduled/i)).toBeVisible();
 
+    await mockStorageUploads(page);
     await orderAction(page, 'Mark as collected');
     // Scheduling now always assigns a driver (see AssignDriverModal), so
     // the collect modal always shows payment fields — a staff collector
@@ -134,6 +148,9 @@ test.describe('Admin orders', () => {
     await page
       .locator('[data-field="payment_method"] select')
       .selectOption('bank_transfer');
+    // A receipt is required; local dev has no storage, so the upload is
+    // faked (see helpers/storage).
+    await attachPhoto(page.locator('[data-field="proof_of_payment"]'));
     await page
       .getByRole('button', { name: 'Mark collected', exact: true })
       .click();
@@ -167,11 +184,7 @@ test.describe('Admin orders', () => {
     // being blocked pre-emptively.
     await expect(confirmCancel).toBeEnabled();
     await confirmCancel.click();
-    await expect(
-      page
-        .locator('[data-field="note"]')
-        .getByText(/cancellation reason is required/i),
-    ).toBeVisible();
+    await expect(page.getByText(/^Cancellation reason: /)).toBeVisible();
 
     await page
       .getByPlaceholder(/why is this pickup being cancelled/i)
@@ -179,7 +192,7 @@ test.describe('Admin orders', () => {
     await confirmCancel.click();
 
     await expect(page.getByText('Cancelled', { exact: true })).toBeVisible();
-    await expect(page.getByText(/pickup cancelled/i)).toBeVisible();
+    await expect(page.getByText(/order cancelled/i)).toBeVisible();
     await expect(
       page.getByRole('button', { name: 'Order actions', exact: true }),
     ).toHaveCount(0);

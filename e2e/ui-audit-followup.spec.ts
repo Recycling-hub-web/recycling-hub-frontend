@@ -9,6 +9,7 @@ import {
   returnPathForRole,
   safeReturnPath,
 } from '../src/lib/returnPath';
+import { APP_ORIGIN } from './helpers/origin';
 
 loadEnvConfig(process.cwd());
 
@@ -45,7 +46,7 @@ const cookie = async (context: BrowserContext, role = 'accounting') => {
       new TextEncoder().encode(process.env.JWT_VERIFY_SECRET || 'test-only'),
     );
   await context.addCookies([
-    { name: 'rh_access', value: token, url: 'http://127.0.0.1:3101' },
+    { name: 'rh_access', value: token, url: APP_ORIGIN },
   ]);
 };
 const anonymous = async (page: Page) =>

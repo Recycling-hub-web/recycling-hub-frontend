@@ -4,6 +4,7 @@ import { SignJWT } from 'jose';
 
 import { notificationLink } from '../src/components/features/notifications/utils/notificationLinks';
 import { ROLE_HOME } from '../src/types/auth';
+import { APP_ORIGIN } from './helpers/origin';
 
 loadEnvConfig(process.cwd());
 
@@ -53,7 +54,7 @@ for (const role of [
         new TextEncoder().encode(process.env.JWT_VERIFY_SECRET || 'test-only'),
       );
     await context.addCookies([
-      { name: 'rh_access', value: token, url: 'http://127.0.0.1:3101' },
+      { name: 'rh_access', value: token, url: APP_ORIGIN },
     ]);
     const queries: URLSearchParams[] = [];
     const records = [

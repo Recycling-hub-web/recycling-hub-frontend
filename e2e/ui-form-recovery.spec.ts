@@ -3,6 +3,8 @@ import type { BrowserContext, Page } from '@playwright/test';
 import { expect, test } from '@playwright/test';
 import { SignJWT } from 'jose';
 
+import { APP_ORIGIN } from './helpers/origin';
+
 loadEnvConfig(process.cwd());
 const png = {
   name: 'proof.png',
@@ -20,7 +22,7 @@ async function setup(page: Page, context: BrowserContext) {
       new TextEncoder().encode(process.env.JWT_VERIFY_SECRET || 'test-only'),
     );
   await context.addCookies([
-    { name: 'rh_access', value: token, url: 'http://127.0.0.1:3101' },
+    { name: 'rh_access', value: token, url: APP_ORIGIN },
   ]);
   await page.route('**/api/v1/**', (route) => {
     const url = new URL(route.request().url());
