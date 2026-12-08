@@ -99,6 +99,7 @@ const bm: Dictionary = {
         href: '/services/bulk-industrial-collection',
       },
       { label: 'Cara Ia Berfungsi', href: '/#how-it-works' },
+      { label: 'Harga', href: '/pricing' },
     ],
     company: [
       { label: 'Tentang Kami', href: '/about' },
@@ -1457,6 +1458,64 @@ const bm: Dictionary = {
     },
   },
 
+  pricingPage: {
+    meta: {
+      title: 'Harga e-sisa | Nilai peranti lama anda | Recycling Hub',
+      description:
+        'Harga panduan untuk elektronik lama, rosak dan sekerap di Malaysia. Peranti yang berfungsi boleh mendapat lebih. Kutipan rumah percuma di Lembah Klang untuk 3+ barang.',
+    },
+    hero: {
+      eyebrow: 'Harga',
+      headline: 'Elektronik rosak pun',
+      headlineAccent: 'masih bernilai',
+      description:
+        'Harga panduan untuk peranti lama, tidak berfungsi dan sekerap. Peranti yang berfungsi boleh mendapat lebih. Kami sahkan harga anda semasa memeriksa barang anda.',
+    },
+    list: {
+      eyebrow: 'Apa yang kami bayar',
+      legend:
+        'Harga besar: lama atau tidak berfungsi. Peranti berfungsi: julat di bawah barang.',
+      heading: 'Harga panduan',
+      subtext:
+        'Setiap barang, kecuali dinyatakan per kg. Harga akhir bergantung pada keadaan dan model.',
+      scrap: 'Lama / tidak berfungsi',
+      working: 'Berfungsi',
+      from: 'Dari {price}',
+      upTo: 'Sehingga {price}',
+      updated: 'Harga dikemas kini pada {date}',
+      emptyTitle: 'Harga akan datang',
+      emptyDescription:
+        'Kami sedang memuktamadkan senarai harga. Hantar gambar melalui WhatsApp untuk anggaran pantas.',
+    },
+    notes: {
+      heading: 'Cara harga ditentukan',
+      items: [
+        {
+          title: 'Disahkan selepas pemeriksaan',
+          body: 'Ini harga panduan. Harga akhir bergantung pada keadaan, kesempurnaan dan model, dan kami mengesahkannya sebelum anda dibayar.',
+        },
+        {
+          title: 'Peranti berfungsi boleh dapat lebih',
+          body: 'Peranti yang boleh dihidupkan dan berfungsi sepenuhnya mungkin layak untuk harga berfungsi.',
+        },
+        {
+          title: 'Kutipan rumah percuma untuk 3+ barang',
+          body: 'Rumah di Lembah Klang mendapat kutipan percuma untuk 3 barang atau lebih, dengan bayaran serta-merta DuitNow.',
+        },
+        {
+          title: 'Perniagaan atau pukal?',
+          body: 'Kuantiti besar disebut harga secara berasingan — beritahu kami apa yang anda ada.',
+        },
+      ],
+      quoteLink: 'Minta sebut harga perniagaan',
+    },
+    cta: {
+      heading: 'Sedia untuk kitar semula?',
+      subtext: 'Tempah kutipan dan kami akan sahkan harga anda.',
+      primary: 'Minta kutipan',
+      whatsapp: 'Hantar gambar melalui WhatsApp',
+    },
+  },
   faqPage: {
     eyebrow: 'Soalan Lazim',
     headline: 'Soalan lazim kitar semula e-waste',

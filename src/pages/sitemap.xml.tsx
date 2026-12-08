@@ -22,6 +22,7 @@ const STATIC_PATHS = [
   '/resources',
   ...RESOURCES.map(({ slug }) => `/resources/${slug}`),
   '/resources/blog',
+  '/pricing',
   '/faq',
   '/contact',
   '/request-pickup',

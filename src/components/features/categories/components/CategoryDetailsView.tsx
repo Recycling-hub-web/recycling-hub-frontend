@@ -24,6 +24,7 @@ import { PageHeader } from '../../../ui/PageHeader';
 import { useToast } from '../../../ui/toast/ToastContext';
 import { STATUS_BADGE_VARIANT } from '../constants';
 import { useCategory, useDeleteCategory } from '../hooks';
+import { formatGuidePrice, formatWorkingRange } from '../pricing';
 import { getCategory } from '../services/categoryService';
 import { QUANTITY_UNIT_LABELS } from '../types';
 
@@ -172,6 +173,26 @@ const CategoryDetailsView = ({
             value={(category.allowed_quantity_units ?? ['kg'])
               .map((unit) => QUANTITY_UNIT_LABELS[unit])
               .join(' or ')}
+          />
+          <InfoRow
+            icon={<LuTag className="size-4" />}
+            label="Scrap price (website)"
+            value={
+              category.scrap_price
+                ? formatGuidePrice(category.scrap_price, category.price_unit)
+                : 'Not listed on the Prices page'
+            }
+          />
+          <InfoRow
+            icon={<LuTag className="size-4" />}
+            label="Working price (website)"
+            value={
+              formatWorkingRange(
+                category.working_price_min,
+                category.working_price_max,
+                category.price_unit,
+              ) || '—'
+            }
           />
         </div>
 

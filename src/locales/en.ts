@@ -61,7 +61,7 @@ const en = {
     serviceGroupMain: 'Collection & recycling',
     serviceGroupSupport: 'Business support',
     home: 'Home',
-    pricing: 'Pricing',
+    pricing: 'Prices',
     about: 'About',
     contact: 'Contact',
     whatsapp: 'WhatsApp Us',
@@ -106,6 +106,7 @@ const en = {
         href: '/services/bulk-industrial-collection',
       },
       { label: 'How It Works', href: '/#how-it-works' },
+      { label: 'Prices', href: '/pricing' },
     ],
     company: [
       { label: 'About Us', href: '/about' },
@@ -1451,6 +1452,64 @@ const en = {
     },
   },
 
+  pricingPage: {
+    meta: {
+      title: 'E-waste prices | What your old devices are worth | Recycling Hub',
+      description:
+        'Guide prices for old, broken and scrap electronics in Malaysia. Working devices can earn more. Free Klang Valley home pickup for 3+ items.',
+    },
+    hero: {
+      eyebrow: 'Prices',
+      headline: 'Even broken electronics',
+      headlineAccent: 'are worth something',
+      description:
+        'Guide prices for old, non-working and scrap devices. Working devices can earn more. We confirm your price when we inspect your items.',
+    },
+    list: {
+      eyebrow: 'What we pay',
+      legend:
+        'Large price: old or not working. Working devices: the range under the item.',
+      heading: 'Guide prices',
+      subtext:
+        'Per item, unless shown per kg. Final prices depend on condition and model.',
+      scrap: 'Old / not working',
+      working: 'Working',
+      from: 'From {price}',
+      upTo: 'Up to {price}',
+      updated: 'Prices last updated {date}',
+      emptyTitle: 'Prices coming soon',
+      emptyDescription:
+        "We're finishing our price list. Send us a photo on WhatsApp for a quick estimate.",
+    },
+    notes: {
+      heading: 'How pricing works',
+      items: [
+        {
+          title: 'Confirmed on inspection',
+          body: 'These are guide prices. The final price depends on condition, completeness and model, and we confirm it before you are paid.',
+        },
+        {
+          title: 'Working devices can earn more',
+          body: 'Devices that power on and work fully may qualify for the working price.',
+        },
+        {
+          title: 'Free home pickup for 3+ items',
+          body: 'Homes in the Klang Valley get free pickup for 3 or more items, with instant DuitNow payment.',
+        },
+        {
+          title: 'Business or bulk?',
+          body: 'Larger volumes are quoted separately — tell us what you have.',
+        },
+      ],
+      quoteLink: 'Request a business quote',
+    },
+    cta: {
+      heading: 'Ready to recycle?',
+      subtext: 'Book a pickup and we will confirm your price.',
+      primary: 'Request a pickup',
+      whatsapp: 'Send a photo on WhatsApp',
+    },
+  },
   faqPage: {
     eyebrow: 'FAQ',
     headline: 'E-waste recycling FAQ',

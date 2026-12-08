@@ -1,4 +1,4 @@
-import type { APIRequestContext } from '@playwright/test';
+import type { APIRequestContext, Page } from '@playwright/test';
 import { expect, test } from '@playwright/test';
 
 import { loginAs } from './helpers/auth';
@@ -21,6 +21,12 @@ const seedCategory = async (request: APIRequestContext, name: string) => {
   return (await res.json()).id as string;
 };
 
+// Toasts are also copied into the notifications panel, so look outside it.
+const toast = (page: Page, text: RegExp) =>
+  page
+    .getByText(text)
+    .and(page.locator(':not([data-testid="notifications-panel"] *)'));
+
 test.describe('Admin material categories', () => {
   test('creates, edits content/parent, deactivates, then reactivates a category', async ({
     page,
@@ -36,7 +42,8 @@ test.describe('Admin material categories', () => {
     // error — never navigates away.
     await page.getByRole('link', { name: /new category/i }).click();
     await page.getByRole('button', { name: 'Create category' }).click();
-    await expect(page.getByText('Name is required.')).toBeVisible();
+    // The browser's own required message, listed in the error summary.
+    await expect(page.getByText(/^Name: /)).toBeVisible();
 
     await page.locator('[data-field="name"] input').fill(name);
     await page.getByRole('button', { name: 'Create category' }).click();
@@ -44,7 +51,7 @@ test.describe('Admin material categories', () => {
     // Create action navigates to the new record's details page, with the
     // confirmation shown on arrival there.
     await expect(page).toHaveURL(/\/admin\/categories\/(?!create)[^/]+$/);
-    await expect(page.getByText(/category created/i)).toBeVisible();
+    await expect(toast(page, /category created/i)).toBeVisible();
     await expect(page.getByRole('heading', { name })).toBeVisible();
     await expect(page.getByText('Active', { exact: true })).toBeVisible();
 
@@ -66,7 +73,7 @@ test.describe('Admin material categories', () => {
     // Update/edit action: navigates to the record's details page, with
     // the confirmation shown on arrival there.
     await expect(page).toHaveURL(/\/admin\/categories\/(?!create)[^/]+$/);
-    await expect(page.getByText(/category updated/i)).toBeVisible();
+    await expect(toast(page, /category updated/i)).toBeVisible();
     await expect(
       page.getByRole('heading', { name: updatedName }),
     ).toBeVisible();
@@ -81,7 +88,7 @@ test.describe('Admin material categories', () => {
     await page.getByRole('button', { name: 'Actions' }).click();
     await page.getByRole('menuitem', { name: 'Delete' }).click();
     await page.getByRole('button', { name: 'Deactivate', exact: true }).click();
-    await expect(page.getByText(/category deactivated/i)).toBeVisible();
+    await expect(toast(page, /category deactivated/i)).toBeVisible();
     await expect(page.getByText('Inactive', { exact: true })).toBeVisible();
 
     // The list's Active/Inactive filter is a real backend query
@@ -128,7 +135,7 @@ test.describe('Staff material categories', () => {
     await page.getByRole('button', { name: 'Create category' }).click();
 
     await expect(page).toHaveURL(/\/staff\/categories\/(?!create)[^/]+$/);
-    await expect(page.getByText(/category created/i)).toBeVisible();
+    await expect(toast(page, /category created/i)).toBeVisible();
 
     const categoryId = page.url().split('/').pop() as string;
 

@@ -1,5 +1,6 @@
 import { apiFetch } from '../../../../lib/api';
 import { MODULE } from '../constants';
+import type { PricePayload } from '../pricing';
 import type { Category, CategoryListItem, QuantityUnit } from '../types';
 
 type Paginated<T> = {
@@ -41,7 +42,7 @@ type CreateCategoryPayload = {
   description?: string;
   parent?: string | null;
   allowed_quantity_units?: QuantityUnit[];
-};
+} & Partial<PricePayload>;
 
 const createCategory = (
   payload: CreateCategoryPayload,
@@ -51,13 +52,15 @@ const createCategory = (
     json: { ...payload, module: MODULE },
   });
 
-type UpdateCategoryPayload = Partial<{
-  name: string;
-  description: string;
-  parent: string | null;
-  is_active: boolean;
-  allowed_quantity_units: QuantityUnit[];
-}>;
+type UpdateCategoryPayload = Partial<
+  {
+    name: string;
+    description: string;
+    parent: string | null;
+    is_active: boolean;
+    allowed_quantity_units: QuantityUnit[];
+  } & PricePayload
+>;
 
 const updateCategory = (
   id: string,

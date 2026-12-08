@@ -19,9 +19,17 @@ import { PageHeader } from '../../../ui/PageHeader';
 import { useToast } from '../../../ui/toast/ToastContext';
 import { NONE_PARENT } from '../constants';
 import { useCreateCategory } from '../hooks';
+import type { PriceFormState } from '../pricing';
+import {
+  EMPTY_PRICES,
+  fitPriceUnit,
+  pricesPayload,
+  validatePrices,
+} from '../pricing';
 import { listCategories } from '../services/categoryService';
 import type { QuantityUnit } from '../types';
 import { MeasuredByField } from './MeasuredByField';
+import { PricingFields } from './PricingFields';
 
 type FormState = {
   name: string;
@@ -56,6 +64,10 @@ const CreateCategoryView = ({ basePath }: CreateCategoryViewProps) => {
     error,
   } = useCreateCategory();
   const [formData, setFormData] = useState<FormState>(INITIAL_STATE);
+  const [prices, setPrices] = useState<PriceFormState>({
+    ...EMPTY_PRICES,
+    price_unit: fitPriceUnit('unit', INITIAL_STATE.allowed_quantity_units),
+  });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [parentOptions, setParentOptions] = useState<
     { value: string; label: string }[]
@@ -77,8 +89,13 @@ const CreateCategoryView = ({ basePath }: CreateCategoryViewProps) => {
     setErrors((prev) => ({ ...prev, [field]: '' }));
   };
 
+  const updatePrice = (field: keyof PriceFormState, value: string) => {
+    setPrices((prev) => ({ ...prev, [field]: value }));
+    setErrors((prev) => ({ ...prev, [field]: '' }));
+  };
+
   const validate = (data: FormState): boolean => {
-    const nextErrors: Record<string, string> = {};
+    const nextErrors: Record<string, string> = validatePrices(prices);
     if (!data.name.trim()) nextErrors.name = 'Name is required.';
     if (!data.allowed_quantity_units.length) {
       nextErrors.allowed_quantity_units = 'Choose at least one unit.';
@@ -99,6 +116,7 @@ const CreateCategoryView = ({ basePath }: CreateCategoryViewProps) => {
         description: formData.description || undefined,
         parent: formData.parent === NONE_PARENT ? null : formData.parent,
         allowed_quantity_units: formData.allowed_quantity_units,
+        ...pricesPayload(prices),
       });
       toast.success('Category created', `${formData.name} has been added.`);
       router.push(`${basePath}/${category.id}`);
@@ -154,6 +172,10 @@ const CreateCategoryView = ({ basePath }: CreateCategoryViewProps) => {
                     ...prev,
                     allowed_quantity_units: units,
                   }));
+                  setPrices((prev) => ({
+                    ...prev,
+                    price_unit: fitPriceUnit(prev.price_unit, units),
+                  }));
                   setErrors((prev) => ({
                     ...prev,
                     allowed_quantity_units: '',
@@ -174,6 +196,13 @@ const CreateCategoryView = ({ basePath }: CreateCategoryViewProps) => {
                 updateFormData={updateFormData}
               />
             </div>
+            <PricingFields
+              value={prices}
+              allowedUnits={formData.allowed_quantity_units}
+              errors={errors}
+              onChange={updatePrice}
+              disabled={submitting}
+            />
           </div>
 
           <FormActions className="pt-2">
