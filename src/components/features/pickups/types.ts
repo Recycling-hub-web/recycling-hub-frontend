@@ -99,7 +99,8 @@ type OptimizeRouteResult = {
  * moved off the Order itself. */
 type PickupRequestSummary = {
   id: string;
-  /** Human-readable reference, same format as an order's (e.g. "C4821"). */
+  /** Consecutive reference: C-0001 (individual) or B-0001 (business);
+   * its orders are C-0001-1, C-0001-2 … */
   code: string;
   request_type: PickupRequestType;
   full_name: string;

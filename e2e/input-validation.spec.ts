@@ -7,6 +7,7 @@ import {
   validatePhoneText,
   validateText,
 } from '../src/components/form/validation';
+import { APP_ORIGIN } from './helpers/origin';
 
 loadEnvConfig(process.cwd());
 
@@ -59,7 +60,7 @@ test('whitespace bank names are blocked and valid Unicode names submit', async (
       new TextEncoder().encode(process.env.JWT_VERIFY_SECRET || 'test-only'),
     );
   await context.addCookies([
-    { name: 'rh_access', value: token, url: 'http://127.0.0.1:3101' },
+    { name: 'rh_access', value: token, url: APP_ORIGIN },
   ]);
   let submissions = 0;
   await page.route('**/api/v1/**', (route) => {
@@ -140,7 +141,7 @@ test('decimal amounts remain valid and negative amounts are blocked', async ({
       new TextEncoder().encode(process.env.JWT_VERIFY_SECRET || 'test-only'),
     );
   await context.addCookies([
-    { name: 'rh_access', value: token, url: 'http://127.0.0.1:3101' },
+    { name: 'rh_access', value: token, url: APP_ORIGIN },
   ]);
   let submissions = 0;
   await page.route('**/api/v1/**', (route) => {
@@ -183,7 +184,7 @@ test('modal footer submissions enforce required fields and preserve account lead
       new TextEncoder().encode(process.env.JWT_VERIFY_SECRET || 'test-only'),
     );
   await context.addCookies([
-    { name: 'rh_access', value: token, url: 'http://127.0.0.1:3101' },
+    { name: 'rh_access', value: token, url: APP_ORIGIN },
   ]);
   const details = {
     id: 'driver-profile',

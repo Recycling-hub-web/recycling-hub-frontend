@@ -14,6 +14,8 @@ import {
   LuWalletCards,
 } from 'react-icons/lu';
 
+import { requesterName } from '@/components/features/pickups/utils/requesterName';
+
 import { useAuth } from '../../../../contexts/AuthContext';
 import { usePortalLocale } from '../../../../contexts/PortalLocaleContext';
 import { formatMYR } from '../../../../lib/money';
@@ -100,7 +102,7 @@ const FinanceRecordDetailsView = ({
       </Link>
 
       <PageHeader
-        title={record.collection_request.full_name}
+        title={requesterName(record.collection_request.full_name)}
         subtitle={t('{items} — finance record', {
           items: record.collection_request.items_summary,
         })}
@@ -140,7 +142,7 @@ const FinanceRecordDetailsView = ({
           <InfoRow
             icon={<LuUser className="size-4" />}
             label={t('Requester')}
-            value={record.collection_request.full_name}
+            value={requesterName(record.collection_request.full_name)}
           />
           <InfoRow
             icon={<LuMapPin className="size-4" />}

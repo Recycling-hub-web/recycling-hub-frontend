@@ -9,6 +9,8 @@ import {
   LuUpload,
 } from 'react-icons/lu';
 
+import { requesterName } from '@/components/features/pickups/utils/requesterName';
+
 import { usePortalLocale } from '../../../../../contexts/PortalLocaleContext';
 import { SelectField } from '../../../../form/fields/SelectField';
 import { PageContainer } from '../../../../layout/PageContainer';
@@ -206,13 +208,13 @@ const RouteDropOffView = () => {
             onChange={() => toggleSelect(r.id)}
             className="size-4 rounded border-slate-300"
             aria-label={t('Select {value0}', {
-              value0: r.pickup_request.full_name,
+              value0: requesterName(r.pickup_request.full_name, r.code),
             })}
           />
         </td>
         <td className="px-6 py-4 font-medium text-slate-900">{r.code}</td>
         <td className="px-6 py-4 text-slate-700">
-          {r.pickup_request.full_name}
+          {requesterName(r.pickup_request.full_name)}
         </td>
         <td className="px-6 py-4 text-slate-700">
           {itemsSummary(r.items, t)} — {r.items[0]?.collected_quantity ?? '—'}{' '}

@@ -104,7 +104,9 @@ const validateField = (field: FieldName, data: FormState): string => {
   }
   switch (field) {
     case 'full_name':
-      return data.full_name.trim() ? '' : 'Full name is required.';
+      return data.request_type === 'business' && !data.full_name.trim()
+        ? 'Full name is required for business requests.'
+        : '';
     case 'email':
       if (data.request_type === 'business' && !data.email.trim())
         return 'Email is required for business requests.';

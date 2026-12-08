@@ -3,6 +3,8 @@ import type { BrowserContext, Page } from '@playwright/test';
 import { expect, test } from '@playwright/test';
 import { SignJWT } from 'jose';
 
+import { APP_ORIGIN } from './helpers/origin';
+
 loadEnvConfig(process.cwd());
 const png = {
   name: 'proof.png',
@@ -20,7 +22,7 @@ async function setup(page: Page, context: BrowserContext) {
       new TextEncoder().encode(process.env.JWT_VERIFY_SECRET || 'test-only'),
     );
   await context.addCookies([
-    { name: 'rh_access', value: token, url: 'http://127.0.0.1:3101' },
+    { name: 'rh_access', value: token, url: APP_ORIGIN },
   ]);
   await page.route('**/api/v1/**', (route) => {
     const url = new URL(route.request().url());
@@ -100,17 +102,15 @@ test('step validation reports all missing fields and material retry preserves th
   await page.goto('/admin/pickup-requests/create');
   await page.getByRole('button', { name: 'Continue', exact: true }).click();
   await expect(
-    page.getByText('Full name is required.', { exact: true }).first(),
+    page.getByText('Phone number is required.', { exact: true }).first(),
   ).toBeVisible();
-  await expect(page.locator('input[name="phone_local"]')).toHaveAttribute(
-    'aria-invalid',
-    'true',
-  );
-  const name = page.locator('input[name="full_name"]');
-  await expect(name).toBeFocused();
+  const phone = page.locator('input[name="phone_local"]');
+  await expect(phone).toHaveAttribute('aria-invalid', 'true');
+  await expect(phone).toBeFocused();
   expect(
-    await name.evaluate((el) => (el as HTMLInputElement).validity.customError),
+    await phone.evaluate((el) => (el as HTMLInputElement).validity.customError),
   ).toBe(false);
+  const name = page.locator('input[name="full_name"]');
   await page.screenshot({
     path: 'audit-evidence/re-audit-2026-11-23/batch2-step-validation.png',
   });

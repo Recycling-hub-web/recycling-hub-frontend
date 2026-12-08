@@ -6,6 +6,8 @@ import type { FormEvent } from 'react';
 import { useState } from 'react';
 import { LuArrowLeft } from 'react-icons/lu';
 
+import { requesterName } from '@/components/features/pickups/utils/requesterName';
+
 import { usePortalLocale } from '../../../../../contexts/PortalLocaleContext';
 import { localizeErrors } from '../../../../../lib/localizeErrors';
 import { ValidatedForm } from '../../../../form/ValidatedForm';
@@ -132,7 +134,9 @@ const CreateOrderView = ({
         title={t('Create order')}
         subtitle={t(
           "For {value0}'s pickup request — materials/items are optional here and can be added later.",
-          { value0: pickupRequest.full_name },
+          {
+            value0: requesterName(pickupRequest.full_name, pickupRequest.code),
+          },
         )}
       />
 

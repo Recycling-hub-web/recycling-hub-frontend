@@ -17,6 +17,8 @@ import {
   LuX,
 } from 'react-icons/lu';
 
+import { requesterName } from '@/components/features/pickups/utils/requesterName';
+
 import { usePortalLocale } from '../../../../../contexts/PortalLocaleContext';
 import { PageContainer } from '../../../../layout/PageContainer';
 import { StatusBadge } from '../../../../ui/badges/StatusBadge';
@@ -232,7 +234,7 @@ const PickupRequestDetailsView = ({
       <PageHeader
         title={request.code}
         subtitle={t('{value0} · {value1} order{value2}', {
-          value0: request.full_name,
+          value0: requesterName(request.full_name),
           value1: request.orders.length,
           value2: request.orders.length === 1 ? '' : 's',
         })}
@@ -286,7 +288,7 @@ const PickupRequestDetailsView = ({
             <InfoRow
               icon={<LuUser className="size-4" />}
               label={t('Requester')}
-              value={request.full_name}
+              value={requesterName(request.full_name)}
             />
             <InfoRow
               icon={<LuMail className="size-4" />}

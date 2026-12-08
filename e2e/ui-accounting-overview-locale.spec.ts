@@ -3,6 +3,8 @@ import type { BrowserContext, Page } from '@playwright/test';
 import { expect, test } from '@playwright/test';
 import { SignJWT } from 'jose';
 
+import { APP_ORIGIN } from './helpers/origin';
+
 loadEnvConfig(process.cwd());
 const empty = {
   count: 0,
@@ -34,8 +36,8 @@ async function setup(
       new TextEncoder().encode(process.env.JWT_VERIFY_SECRET || 'test-only'),
     );
   await context.addCookies([
-    { name: 'rh_access', value: token, url: 'http://127.0.0.1:3101' },
-    { name: 'NEXT_LOCALE', value: 'bm', url: 'http://127.0.0.1:3101' },
+    { name: 'rh_access', value: token, url: APP_ORIGIN },
+    { name: 'NEXT_LOCALE', value: 'bm', url: APP_ORIGIN },
   ]);
   const requests: URL[] = [];
   let statsAttempts = 0;
