@@ -30,13 +30,6 @@ type CategoryListItem = {
   is_active: boolean;
   /** ["kg"], ["unit"] or ["kg", "unit"]. */
   allowed_quantity_units: QuantityUnit[];
-  /** Guide prices for the website's Prices page (decimal strings, or
-   * null when not set). Listed there once `scrap_price` is set. */
-  scrap_price: string | null;
-  /** What the prices are per — one of `allowed_quantity_units`. */
-  price_unit: QuantityUnit;
-  working_price_min: string | null;
-  working_price_max: string | null;
 };
 
 // Detail adds nested children — only present on the retrieve endpoint.

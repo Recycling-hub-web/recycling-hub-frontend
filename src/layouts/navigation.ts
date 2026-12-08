@@ -12,6 +12,7 @@ import {
   LuMail,
   LuMapPin,
   LuNewspaper,
+  LuPackage,
   LuPackageCheck,
   LuReceipt,
   LuSettings,
@@ -73,6 +74,7 @@ const NAV_MODULES = {
   },
   contact: { segment: 'contact', label: 'Contact', icon: LuMail },
   categories: { segment: 'categories', label: 'Categories', icon: LuTag },
+  catalog: { segment: 'catalog', label: 'What we collect', icon: LuPackage },
   collectionPoints: {
     segment: 'collection-points',
     label: 'Collection Points',
@@ -198,7 +200,7 @@ const adminNavItemsFor = (role: UserRole | undefined): NavItem[] => [
     { title: 'Finance', entries: ['financeMenu', 'banks'] },
     {
       title: 'Content',
-      entries: ['blogs', 'categories', 'partnerships', 'contact'],
+      entries: ['blogs', 'catalog', 'categories', 'partnerships', 'contact'],
     },
     { title: 'People', entries: ['users', 'staff'] },
   ]),
@@ -228,7 +230,7 @@ const SUPER_ADMIN_NAV_ITEMS: NavItem[] = buildNavSections('/super-admin', [
   { title: 'Finance', entries: ['financeMenu', 'banks'] },
   {
     title: 'Content',
-    entries: ['blogs', 'categories', 'partnerships', 'contact'],
+    entries: ['blogs', 'catalog', 'categories', 'partnerships', 'contact'],
   },
   { title: 'People', entries: ['administrators'] },
   { title: 'System', entries: ['activity'] },

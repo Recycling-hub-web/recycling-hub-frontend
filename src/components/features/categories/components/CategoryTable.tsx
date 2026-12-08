@@ -13,7 +13,6 @@ import {
   TableWrapper,
 } from '../../../ui/table';
 import { STATUS_BADGE_VARIANT } from '../constants';
-import { formatGuidePrice } from '../pricing';
 import type { CategoryListItem } from '../types';
 
 const PAGE_SIZE = 12;
@@ -59,7 +58,7 @@ const CategoryTable = ({
   onDeleteRequest,
 }: CategoryTableProps) => {
   const router = useRouter();
-  const columnCount = 6;
+  const columnCount = 5;
 
   const renderRows = () => {
     if (loading) return <TableLoadingRow colSpan={columnCount} />;
@@ -108,9 +107,6 @@ const CategoryTable = ({
         </td>
         <td className="max-w-[160px] truncate px-6 py-4 text-slate-500">
           {c.parent ? parentNameById[c.parent] ?? '—' : '—'}
-        </td>
-        <td className="whitespace-nowrap px-6 py-4 text-slate-500">
-          {c.scrap_price ? formatGuidePrice(c.scrap_price, c.price_unit) : '—'}
         </td>
         <td className="px-6 py-4">
           <StatusBadge
@@ -179,9 +175,6 @@ const CategoryTable = ({
             </th>
             <th className="px-6 py-3 text-left font-semibold text-slate-500">
               Parent
-            </th>
-            <th className="px-6 py-3 text-left font-semibold text-slate-500">
-              Scrap price
             </th>
             <th className="px-6 py-3 text-left font-semibold text-slate-500">
               Status

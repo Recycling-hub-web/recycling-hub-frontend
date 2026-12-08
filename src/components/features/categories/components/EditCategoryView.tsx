@@ -21,19 +21,9 @@ import { PageHeader } from '../../../ui/PageHeader';
 import { useToast } from '../../../ui/toast/ToastContext';
 import { NONE_PARENT, STATUS_OPTIONS } from '../constants';
 import { useCategory, useUpdateCategory } from '../hooks';
-import type { PriceFormState } from '../pricing';
-import {
-  EMPTY_PRICES,
-  fitPriceUnit,
-  pricesChanged,
-  pricesFromCategory,
-  pricesPayload,
-  validatePrices,
-} from '../pricing';
 import { listCategories } from '../services/categoryService';
 import type { QuantityUnit } from '../types';
 import { MeasuredByField } from './MeasuredByField';
-import { PricingFields } from './PricingFields';
 
 type FormState = {
   name: string;
@@ -61,7 +51,6 @@ const EditCategoryView = ({ categoryId, basePath }: EditCategoryViewProps) => {
   } = useCategory(categoryId);
   const { execute: updateCategory, loading: submitting } = useUpdateCategory();
   const [formData, setFormData] = useState<FormState | null>(null);
-  const [prices, setPrices] = useState<PriceFormState>(EMPTY_PRICES);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [apiError, setApiError] = useState('');
   const [parentOptions, setParentOptions] = useState<
@@ -77,7 +66,6 @@ const EditCategoryView = ({ categoryId, basePath }: EditCategoryViewProps) => {
       is_active: category.is_active ? 'true' : 'false',
       allowed_quantity_units: category.allowed_quantity_units ?? ['kg'],
     });
-    setPrices(pricesFromCategory(category));
   }, [category]);
 
   useEffect(() => {
@@ -99,13 +87,8 @@ const EditCategoryView = ({ categoryId, basePath }: EditCategoryViewProps) => {
     setErrors((prev) => ({ ...prev, [field]: '' }));
   };
 
-  const updatePrice = (field: keyof PriceFormState, value: string) => {
-    setPrices((prev) => ({ ...prev, [field]: value }));
-    setErrors((prev) => ({ ...prev, [field]: '' }));
-  };
-
   const validate = (data: FormState): boolean => {
-    const nextErrors: Record<string, string> = validatePrices(prices);
+    const nextErrors: Record<string, string> = {};
     if (!data.name.trim()) nextErrors.name = 'Name is required.';
     if (!data.allowed_quantity_units.length) {
       nextErrors.allowed_quantity_units = 'Choose at least one unit.';
@@ -129,7 +112,6 @@ const EditCategoryView = ({ categoryId, basePath }: EditCategoryViewProps) => {
         parent: formData.parent === NONE_PARENT ? null : formData.parent,
         is_active: formData.is_active === 'true',
         allowed_quantity_units: formData.allowed_quantity_units,
-        ...pricesPayload(prices),
       });
       toast.success('Category updated');
       router.push(`${basePath}/${category.id}`);
@@ -159,8 +141,7 @@ const EditCategoryView = ({ categoryId, basePath }: EditCategoryViewProps) => {
     formData.parent !== (category.parent ?? NONE_PARENT) ||
     formData.is_active !== (category.is_active ? 'true' : 'false') ||
     formData.allowed_quantity_units.join() !==
-      (category.allowed_quantity_units ?? ['kg']).join() ||
-    pricesChanged(prices, category);
+      (category.allowed_quantity_units ?? ['kg']).join();
 
   return (
     <PageContainer variant="form">
@@ -214,10 +195,6 @@ const EditCategoryView = ({ categoryId, basePath }: EditCategoryViewProps) => {
                   setFormData((prev) =>
                     prev ? { ...prev, allowed_quantity_units: units } : prev,
                   );
-                  setPrices((prev) => ({
-                    ...prev,
-                    price_unit: fitPriceUnit(prev.price_unit, units),
-                  }));
                   setErrors((prev) => ({
                     ...prev,
                     allowed_quantity_units: '',
@@ -238,13 +215,6 @@ const EditCategoryView = ({ categoryId, basePath }: EditCategoryViewProps) => {
                 updateFormData={updateFormData}
               />
             </div>
-            <PricingFields
-              value={prices}
-              allowedUnits={formData.allowed_quantity_units}
-              errors={errors}
-              onChange={updatePrice}
-              disabled={submitting}
-            />
           </div>
 
           <FormActions className="pt-2">
