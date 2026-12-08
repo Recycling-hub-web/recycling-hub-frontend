@@ -66,7 +66,7 @@ async function finance(page: Page, context: BrowserContext) {
   });
 }
 
-test('public BM preference carries into auth; language changes preserve entered credentials', async ({
+test('public BM preference leaves sign-in in English and keeps the return path', async ({
   page,
   context,
 }) => {
@@ -80,32 +80,24 @@ test('public BM preference carries into auth; language changes preserve entered 
         (await context.cookies()).find((c) => c.name === 'NEXT_LOCALE')?.value,
     )
     .toBe('bm');
+  // Sign-in and the portal are English-only.
   await page.goto('/login?next=%2Faccounting%2Ffinance');
-  await expect(page.locator('html')).toHaveAttribute('lang', 'ms');
-  await expect(
-    page.getByRole('heading', { name: 'Log Masuk', exact: true }),
-  ).toBeVisible();
-  await page.locator('input[name="email"]').fill('draft@example.com');
-  await page.locator('input[name="password"]').fill('synthetic-password');
-  await page.getByRole('button', { name: 'EN', exact: true }).click();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   await expect(
     page.getByRole('heading', { name: 'Sign in', exact: true }),
   ).toBeVisible();
+  await page.locator('input[name="email"]').fill('draft@example.com');
   await expect(page.locator('input[name="email"]')).toHaveValue(
     'draft@example.com',
   );
-  await expect(page.locator('input[name="password"]')).toHaveValue(
-    'synthetic-password',
-  );
-  await page.getByRole('button', { name: 'BM', exact: true }).click();
   await page.reload();
   await expect(
-    page.getByRole('heading', { name: 'Log Masuk', exact: true }),
+    page.getByRole('heading', { name: 'Sign in', exact: true }),
   ).toBeVisible();
   expect(page.url()).toContain('next=%2Faccounting%2Ffinance');
 });
 
-test('finance language switch preserves filters and translates the reimbursement dialog', async ({
+test('finance filters and the reimbursement dialog', async ({
   page,
   context,
 }) => {
@@ -115,84 +107,56 @@ test('finance language switch preserves filters and translates the reimbursement
     .getByRole('searchbox', { name: 'Search finance records' })
     .fill('Test');
   await page.getByLabel('Created from (MYT)').fill('2026-11-01');
-  await page.getByRole('button', { name: 'BM', exact: true }).click();
   await expect(
-    page.getByRole('heading', { name: 'Rekod Kewangan', exact: true }),
+    page.getByRole('heading', { name: 'Finance Records', exact: true }),
   ).toBeVisible();
   await expect(
-    page.getByRole('searchbox', { name: 'Cari rekod kewangan' }),
+    page.getByRole('searchbox', { name: 'Search finance records' }),
   ).toHaveValue('Test');
-  await expect(page.getByLabel('Dicipta dari (MYT)')).toHaveValue('2026-11-01');
-  await expect(
-    page.getByText('Halaman 1 daripada 4', { exact: true }),
-  ).toBeVisible();
+  await expect(page.getByLabel('Created from (MYT)')).toHaveValue('2026-11-01');
+  await expect(page.getByText('Page 1 of 4', { exact: true })).toBeVisible();
   await expect(
     page.getByRole('link', {
-      name: 'Lihat rekod kewangan untuk Test Customer',
+      name: 'View finance record for Test Customer',
     }),
   ).toHaveAttribute('href', '/accounting/finance/locale-fixture');
   await expect(
-    page.getByRole('table').getByText('Menunggu semakan', { exact: true }),
+    page.getByRole('table').getByText('Awaiting review', { exact: true }),
   ).toBeVisible();
   await page
     .getByRole('button', {
-      name: 'Semak dan bayar balik Test Customer',
+      name: 'Verify and reimburse Test Customer',
       exact: true,
     })
     .click();
   const dialog = page.getByRole('dialog');
   await expect(
-    dialog.getByRole('button', { name: 'Batal', exact: true }),
+    dialog.getByRole('button', { name: 'Cancel', exact: true }),
   ).toBeVisible();
   await expect(
-    dialog.getByLabel('Bukti bayaran balik', { exact: true }),
+    dialog.getByLabel('Reimbursement proof (optional)', { exact: true }),
   ).toBeAttached();
   await expect(dialog).toHaveAttribute('data-shown', 'true');
-  await page.screenshot({
-    animations: 'disabled',
-    path: 'audit-evidence/batch3-reimbursement-bm.png',
-    fullPage: true,
-  });
-  await dialog.getByRole('button', { name: 'Tutup dialog' }).click();
+  await dialog.getByRole('button', { name: 'Close dialog' }).click();
   await expect(dialog).toBeHidden();
-  await page.screenshot({
-    path: 'audit-evidence/batch3-finance-bm-desktop.png',
-    fullPage: true,
-  });
 });
 
-test('mobile language control fits the workspace menu and reports partial translation', async ({
-  page,
-  context,
-}) => {
+test('mobile workspace menu fits the screen', async ({ page, context }) => {
   await finance(page, context);
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/accounting/finance');
   await page.getByRole('button', { name: 'Menu', exact: true }).click();
   const dialog = page.getByRole('dialog');
-  await dialog.getByRole('button', { name: 'BM', exact: true }).click();
+  await expect(dialog).toBeVisible();
+  await dialog.getByRole('button', { name: 'Close menu' }).click();
   await expect(
-    dialog.getByRole('heading', { name: 'Ruang kerja anda' }),
-  ).toBeVisible();
-  await dialog.getByRole('button', { name: 'Tutup menu' }).click();
-  await expect(
-    page.getByRole('heading', { name: 'Rekod Kewangan', exact: true }),
+    page.getByRole('heading', { name: 'Finance Records', exact: true }),
   ).toBeVisible();
   expect(
     await page.evaluate(
       () => document.documentElement.scrollWidth <= window.innerWidth,
     ),
   ).toBe(true);
-  await page.screenshot({
-    path: 'audit-evidence/batch3-finance-bm-mobile.png',
-    fullPage: true,
-  });
-  await page.goto('/accounting/notifications');
-  await expect(
-    page.getByText(
-      'Modul operasi lain tersedia dalam Bahasa Inggeris buat masa ini.',
-    ),
-  ).toBeVisible();
 });
 
 test('sign-in primary button and helper text meet normal-text contrast', async ({
