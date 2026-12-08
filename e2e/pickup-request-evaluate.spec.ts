@@ -110,7 +110,8 @@ test('the list icon rejects the whole request with a reason', async ({
 test('the list shows the pickup request code, searchable', async ({ page }) => {
   await loginAs(page, 'admin');
   const created = await seedRequest(page.request, `E2E Code ${Date.now()}`);
-  expect(created.code).toMatch(/^C\d{4}$/);
+  // C-0001 (individual) / B-0001 (business), consecutive per type.
+  expect(created.code).toMatch(/^[BC]-\d{4,}$/);
 
   await page.goto('/admin/pickup-requests');
   await page
