@@ -39,6 +39,11 @@ const captureCreate = async (page: Page) => {
   return () => body;
 };
 
+// The form lists every error in a summary at the top as well as under
+// its field — check the one under the field.
+const fieldError = (page: Page, field: string, message: string) =>
+  page.locator(`[data-field="${field}"]`).getByText(message);
+
 test.describe('New pickup request step form', () => {
   test('Continue checks only the current step, then moves on', async ({
     page,
@@ -46,8 +51,13 @@ test.describe('New pickup request step form', () => {
     await open(page);
 
     await clickContinue(page);
-    await expect(page.getByText('Full name is required.')).toBeVisible();
-    await expect(page.getByText('Phone number is required.')).toBeVisible();
+    await expect(
+      fieldError(page, 'phone_local', 'Phone number is required.'),
+    ).toBeVisible();
+    // An individual request needs no name.
+    await expect(
+      page.locator('[data-field="full_name"]').getByText(/required/),
+    ).toHaveCount(0);
     await expect(stepHeading(page, 'Customer')).toBeVisible();
     // Later steps' fields aren't checked yet.
     await expect(page.getByText('Pickup address is required.')).toHaveCount(0);
@@ -60,27 +70,36 @@ test.describe('New pickup request step form', () => {
     ).toBeVisible();
   });
 
-  test('a business request needs an email before Continue', async ({
+  test('a business request needs a name and an email before Continue', async ({
     page,
   }) => {
     await open(page);
     await fillCustomer(
       page,
-      { fullName: 'Step Form Business', requestType: 'business' },
+      { fullName: '', requestType: 'business' },
       { submit: false },
     );
     await clickContinue(page);
     await expect(
-      page.getByText('Email is required for business requests.'),
+      fieldError(
+        page,
+        'full_name',
+        'Full name is required for business requests.',
+      ),
+    ).toBeVisible();
+    await expect(
+      fieldError(page, 'email', 'Email is required for business requests.'),
     ).toBeVisible();
     await expect(stepHeading(page, 'Customer')).toBeVisible();
   });
 
   test('errors also show when a field loses focus', async ({ page }) => {
     await open(page);
-    await page.locator('[data-field="full_name"] input').focus();
     await page.locator('[data-field="phone_local"] input').focus();
-    await expect(page.getByText('Full name is required.')).toBeVisible();
+    await page.locator('[data-field="full_name"] input').focus();
+    await expect(
+      fieldError(page, 'phone_local', 'Phone number is required.'),
+    ).toBeVisible();
   });
 
   test('Back and the step indicator move between reached steps', async ({
@@ -156,14 +175,16 @@ test.describe('New pickup request step form', () => {
     await page
       .getByRole('button', { name: 'Edit customer', exact: true })
       .click();
-    await page.locator('[data-field="full_name"] input').fill('');
+    await page.locator('[data-field="phone_local"] input').fill('');
     await steps(page)
       .getByRole('button', { name: /Review and submit/ })
       .click();
     await createRequest(page);
 
     await expect(stepHeading(page, 'Customer')).toBeVisible();
-    await expect(page.getByText('Full name is required.')).toBeVisible();
+    await expect(
+      fieldError(page, 'phone_local', 'Phone number is required.'),
+    ).toBeVisible();
     expect(sent()).toBeNull();
   });
 });
@@ -208,7 +229,8 @@ test.describe('New pickup request payload', () => {
   test('empty optional fields are left out, as before', async ({ page }) => {
     const sent = await captureCreate(page);
     await open(page);
-    await fillCustomer(page, { fullName: 'Payload Minimal' });
+    // No name — optional for an individual request.
+    await fillCustomer(page, { fullName: '' });
     await fillPickup(page, {
       when,
       address: '4 Jalan Payload, 50000 Kuala Lumpur',
@@ -219,7 +241,7 @@ test.describe('New pickup request payload', () => {
     await expect(page).toHaveURL(/\/admin\/pickup-requests\/e2e-step-form$/);
     expect(sent()).toBe(
       JSON.stringify({
-        full_name: 'Payload Minimal',
+        full_name: '',
         phone_number: '+60123456789',
         request_type: 'individual',
         pickup_address: '4 Jalan Payload, 50000 Kuala Lumpur',

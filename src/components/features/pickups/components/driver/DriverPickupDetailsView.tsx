@@ -15,6 +15,8 @@ import {
   LuUser,
 } from 'react-icons/lu';
 
+import { requesterName } from '@/components/features/pickups/utils/requesterName';
+
 import { usePortalLocale } from '../../../../../contexts/PortalLocaleContext';
 import { PageContainer } from '../../../../layout/PageContainer';
 import { StatusBadge } from '../../../../ui/badges/StatusBadge';
@@ -106,7 +108,7 @@ const DriverPickupDetailsView = ({
 
       <PageHeader
         title={request.code}
-        subtitle={`${request.pickup_request.full_name} — ${itemsSummary(request.items, t)}`}
+        subtitle={`${requesterName(request.pickup_request.full_name)} — ${itemsSummary(request.items, t)}`}
         actions={
           // Desktop: in the header. Phones: the sticky bar at the bottom.
           canConfirmSchedule ? (
@@ -140,7 +142,7 @@ const DriverPickupDetailsView = ({
               <InfoRow
                 icon={<LuUser className="size-4" />}
                 label={t('Requester')}
-                value={request.pickup_request.full_name}
+                value={requesterName(request.pickup_request.full_name)}
               />
               <InfoRow
                 icon={<LuMail className="size-4" />}

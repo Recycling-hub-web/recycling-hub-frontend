@@ -3,6 +3,8 @@
 import { useState } from 'react';
 import { LuCheckCheck, LuPackageCheck } from 'react-icons/lu';
 
+import { requesterName } from '@/components/features/pickups/utils/requesterName';
+
 import { usePortalLocale } from '../../../../../contexts/PortalLocaleContext';
 import { PageContainer } from '../../../../layout/PageContainer';
 import { StatusBadge } from '../../../../ui/badges/StatusBadge';
@@ -100,7 +102,7 @@ const ReceivingDeliveriesView = () => {
       <tr key={r.id} className="transition-colors hover:bg-slate-50">
         <td className="px-6 py-4 font-medium text-slate-900">{r.code}</td>
         <td className="px-6 py-4 text-slate-700">
-          {r.pickup_request.full_name}
+          {requesterName(r.pickup_request.full_name)}
         </td>
         <td className="px-6 py-4 text-slate-700">
           <ul className="space-y-1">
@@ -139,7 +141,7 @@ const ReceivingDeliveriesView = () => {
               disabled={closing}
               aria-busy={closing && closingId === r.id}
               onClick={() => handleClose(r.id)}
-              aria-label={`Verify and close ${r.code} from ${r.pickup_request.full_name}`}
+              aria-label={`Verify and close ${r.code} from ${requesterName(r.pickup_request.full_name, r.code)}`}
               title={`Verify and close ${r.code}`}
               className="inline-flex size-11 items-center justify-center rounded-full text-slate-600 transition hover:bg-slate-100 hover:text-slate-700 disabled:cursor-not-allowed disabled:opacity-50"
             >

@@ -3,6 +3,8 @@
 import Link from 'next/link';
 import { LuPackage, LuPackageCheck, LuRoute, LuTruck } from 'react-icons/lu';
 
+import { requesterName } from '@/components/features/pickups/utils/requesterName';
+
 import { OPERATIONAL_ROLES } from '../../../../layouts/operationalRoles';
 import { StatusBadge } from '../../../ui/badges/StatusBadge';
 import { SectionContainer } from '../../../ui/card/SectionContainer';
@@ -90,7 +92,7 @@ const DriverOverviewView = () => {
     return stats.assigned.slice(0, PREVIEW_SIZE).map((r) => (
       <tr key={r.id} className="transition-colors hover:bg-slate-50">
         <td className="px-6 py-4 font-medium text-slate-900">
-          {r.pickup_request.full_name}
+          {requesterName(r.pickup_request.full_name)}
         </td>
         <td className="px-6 py-4 text-slate-500">{itemsSummary(r.items)}</td>
         <td className="px-6 py-4">

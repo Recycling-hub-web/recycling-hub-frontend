@@ -100,17 +100,15 @@ test('step validation reports all missing fields and material retry preserves th
   await page.goto('/admin/pickup-requests/create');
   await page.getByRole('button', { name: 'Continue', exact: true }).click();
   await expect(
-    page.getByText('Full name is required.', { exact: true }).first(),
+    page.getByText('Phone number is required.', { exact: true }).first(),
   ).toBeVisible();
-  await expect(page.locator('input[name="phone_local"]')).toHaveAttribute(
-    'aria-invalid',
-    'true',
-  );
-  const name = page.locator('input[name="full_name"]');
-  await expect(name).toBeFocused();
+  const phone = page.locator('input[name="phone_local"]');
+  await expect(phone).toHaveAttribute('aria-invalid', 'true');
+  await expect(phone).toBeFocused();
   expect(
-    await name.evaluate((el) => (el as HTMLInputElement).validity.customError),
+    await phone.evaluate((el) => (el as HTMLInputElement).validity.customError),
   ).toBe(false);
+  const name = page.locator('input[name="full_name"]');
   await page.screenshot({
     path: 'audit-evidence/re-audit-2026-11-23/batch2-step-validation.png',
   });

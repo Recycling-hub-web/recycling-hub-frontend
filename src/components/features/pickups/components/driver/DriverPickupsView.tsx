@@ -13,6 +13,8 @@ import {
   LuWallet,
 } from 'react-icons/lu';
 
+import { requesterName } from '@/components/features/pickups/utils/requesterName';
+
 import { usePortalLocale } from '../../../../../contexts/PortalLocaleContext';
 import { PageContainer } from '../../../../layout/PageContainer';
 import { StatusBadge } from '../../../../ui/badges/StatusBadge';
@@ -410,7 +412,7 @@ const DriverPickupsView = () => {
                 title={t(checkboxTitle ?? '')}
                 className="size-4 rounded border-slate-300 disabled:cursor-not-allowed disabled:opacity-40"
                 aria-label={t('Select pickup for {value0}', {
-                  value0: r.pickup_request.full_name,
+                  value0: requesterName(r.pickup_request.full_name, r.code),
                 })}
               />
             </td>
@@ -435,9 +437,9 @@ const DriverPickupsView = () => {
               )}
               <span
                 className="block max-w-44 truncate"
-                title={r.pickup_request.full_name}
+                title={requesterName(r.pickup_request.full_name)}
               >
-                {r.pickup_request.full_name}
+                {requesterName(r.pickup_request.full_name)}
               </span>
             </span>
           </td>
@@ -480,7 +482,7 @@ const DriverPickupsView = () => {
                       )
                     }
                     aria-label={t('Navigate to {value0} with Google Maps', {
-                      value0: r.pickup_request.full_name,
+                      value0: requesterName(r.pickup_request.full_name, r.code),
                     })}
                     icon={<LuMapPin className="size-4" />}
                   />
@@ -494,7 +496,7 @@ const DriverPickupsView = () => {
                       )
                     }
                     aria-label={t('Navigate to {value0} with Waze', {
-                      value0: r.pickup_request.full_name,
+                      value0: requesterName(r.pickup_request.full_name, r.code),
                     })}
                     icon={<LuNavigation className="size-4" />}
                   />
@@ -506,7 +508,7 @@ const DriverPickupsView = () => {
                   onClick={() => handleClaim(r)}
                   disabled={claimingId === r.id}
                   aria-label={t('Claim pickup for {value0}', {
-                    value0: r.pickup_request.full_name,
+                    value0: requesterName(r.pickup_request.full_name, r.code),
                   })}
                   icon={<LuPackage className="size-4" />}
                 />
@@ -526,7 +528,12 @@ const DriverPickupsView = () => {
                       onClick={() => setConfirmTarget(r)}
                       aria-label={t(
                         'Confirm pickup date and time for {value0}',
-                        { value0: r.pickup_request.full_name },
+                        {
+                          value0: requesterName(
+                            r.pickup_request.full_name,
+                            r.code,
+                          ),
+                        },
                       )}
                       title={t('Confirm pickup date and time')}
                       icon={<LuCalendarCheck className="size-4" />}
@@ -537,7 +544,10 @@ const DriverPickupsView = () => {
                       variant="ghost"
                       onClick={() => setCollectTarget(r)}
                       aria-label={t('Mark pickup for {value0} as collected', {
-                        value0: r.pickup_request.full_name,
+                        value0: requesterName(
+                          r.pickup_request.full_name,
+                          r.code,
+                        ),
                       })}
                       icon={<LuPackage className="size-4" />}
                     />

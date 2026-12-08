@@ -10,6 +10,8 @@ import {
   LuTruck,
 } from 'react-icons/lu';
 
+import { requesterName } from '@/components/features/pickups/utils/requesterName';
+
 import { usePortalLocale } from '../../../../../contexts/PortalLocaleContext';
 import { SearchInput } from '../../../../form/filter/SearchInput';
 import { PageContainer } from '../../../../layout/PageContainer';
@@ -252,7 +254,9 @@ const PickupRequestsListContent = ({
               checked={selectedRequestIds.has(r.id)}
               onChange={() => toggleRequestSelected(r.id)}
               className="size-4 rounded border-slate-300"
-              aria-label={t('Select {value0}', { value0: r.full_name })}
+              aria-label={t('Select {value0}', {
+                value0: requesterName(r.full_name, r.code),
+              })}
             />
           )}
         </td>
@@ -267,7 +271,7 @@ const PickupRequestsListContent = ({
           </Link>
         </td>
         <td className="max-w-[180px] truncate px-6 py-4 font-medium text-slate-900">
-          {r.full_name}
+          {requesterName(r.full_name)}
         </td>
         <td className="px-6 py-4">
           <WhatsAppLink phoneNumber={r.phone_number} />
@@ -308,7 +312,7 @@ const PickupRequestsListContent = ({
                 isReevaluation(r.orders)
                   ? 'Re-evaluate {name}'
                   : 'Evaluate {name}',
-                { name: r.full_name },
+                { name: requesterName(r.full_name, r.code) },
               )}
               onClick={() => setEvaluatingId(r.id)}
             />
@@ -480,7 +484,10 @@ const PickupRequestsListContent = ({
           toast.success(
             t('Pickup request evaluated'),
             t("{value0}'s orders were updated.", {
-              value0: evaluatingRequest?.full_name ?? '',
+              value0: requesterName(
+                evaluatingRequest?.full_name,
+                evaluatingRequest?.code,
+              ),
             }),
           );
           refetch();

@@ -110,7 +110,9 @@ test.describe('Admin orders', () => {
     });
     await expect(scheduleSubmit).toBeEnabled();
     await scheduleSubmit.click();
-    await expect(page.getByText(/choose a driver/i)).toBeVisible();
+    await expect(
+      page.locator('[data-field="driver"]').getByText(/choose a driver/i),
+    ).toBeVisible();
 
     await page.locator('select').selectOption({ index: 1 });
     // Pickup date is optional — filled in here anyway to exercise it,
@@ -166,7 +168,9 @@ test.describe('Admin orders', () => {
     await expect(confirmCancel).toBeEnabled();
     await confirmCancel.click();
     await expect(
-      page.getByText(/cancellation reason is required/i),
+      page
+        .locator('[data-field="note"]')
+        .getByText(/cancellation reason is required/i),
     ).toBeVisible();
 
     await page

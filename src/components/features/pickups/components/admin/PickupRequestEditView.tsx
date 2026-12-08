@@ -6,6 +6,8 @@ import type { FormEvent } from 'react';
 import { useCallback, useEffect, useState } from 'react';
 import { LuArrowLeft } from 'react-icons/lu';
 
+import { requesterName } from '@/components/features/pickups/utils/requesterName';
+
 import {
   joinPhoneNumber,
   splitPhoneNumber,
@@ -148,7 +150,9 @@ const PickupRequestEditView = ({
 
   const validate = (data: FormState): boolean => {
     const nextErrors: Record<string, string> = {};
-    if (!data.full_name.trim()) nextErrors.full_name = 'Full name is required.';
+    if (request?.request_type === 'business' && !data.full_name.trim()) {
+      nextErrors.full_name = 'Full name is required for business requests.';
+    }
     if (request?.request_type === 'business' && !data.email.trim()) {
       nextErrors.email = 'Email is required for business requests.';
     }
@@ -259,7 +263,7 @@ const PickupRequestEditView = ({
 
       <PageHeader
         title={t('Edit pickup request')}
-        subtitle={request.full_name}
+        subtitle={requesterName(request.full_name)}
       />
 
       <Card className="p-5">
@@ -270,6 +274,7 @@ const PickupRequestEditView = ({
             <InputField
               label={t('Full name')}
               field="full_name"
+              required={request.request_type === 'business'}
               placeholder={t('e.g. Fatima Ali')}
               formData={formData}
               errors={localizeErrors(errors, t)}

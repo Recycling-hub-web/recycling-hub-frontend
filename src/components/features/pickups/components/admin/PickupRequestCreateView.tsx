@@ -4,6 +4,8 @@ import Link from 'next/link';
 import { type FormEvent, useEffect, useRef } from 'react';
 import { LuArrowLeft, LuClipboardList, LuPencil } from 'react-icons/lu';
 
+import { requesterName } from '@/components/features/pickups/utils/requesterName';
+
 import { usePortalLocale } from '../../../../../contexts/PortalLocaleContext';
 import { localizeErrors } from '../../../../../lib/localizeErrors';
 import { AddressInput } from '../../../../form/fields/AddressInput';
@@ -229,6 +231,7 @@ const PickupRequestCreateView = ({
                 <InputField
                   label={t('Full name')}
                   field="full_name"
+                  required={formData.request_type === 'business'}
                   placeholder={t('e.g. Fatima Ali')}
                   onBlur={() => blurField('full_name')}
                   {...field}
@@ -345,7 +348,10 @@ const PickupRequestCreateView = ({
                 <SectionCard title={t('Customer')} action={editButton(0)}>
                   <DescriptionList
                     items={[
-                      { label: t('Full name'), value: formData.full_name },
+                      {
+                        label: t('Full name'),
+                        value: requesterName(formData.full_name),
+                      },
                       {
                         label: t('Request type'),
                         value: t(requestTypeLabel(formData.request_type)),

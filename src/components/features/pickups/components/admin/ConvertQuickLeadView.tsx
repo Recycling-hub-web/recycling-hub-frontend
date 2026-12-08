@@ -6,6 +6,8 @@ import type { FormEvent } from 'react';
 import { useEffect, useState } from 'react';
 import { LuArrowLeft } from 'react-icons/lu';
 
+import { requesterName } from '@/components/features/pickups/utils/requesterName';
+
 import {
   joinPhoneNumber,
   splitPhoneNumber,
@@ -202,7 +204,9 @@ const ConvertQuickLeadView = ({ basePath }: ConvertQuickLeadViewProps) => {
 
   const validate = (data: FormState): boolean => {
     const nextErrors: Record<string, string> = {};
-    if (!data.full_name.trim()) nextErrors.full_name = 'Full name is required.';
+    if (data.request_type === 'business' && !data.full_name.trim()) {
+      nextErrors.full_name = 'Full name is required for business requests.';
+    }
     if (data.request_type === 'business' && !data.email.trim()) {
       nextErrors.email = 'Email is required for business requests.';
     }
@@ -288,7 +292,7 @@ const ConvertQuickLeadView = ({ basePath }: ConvertQuickLeadViewProps) => {
           toast.success(
             t('Pickup request created'),
             t('A request for {value0} has been added and {value1}.', {
-              value0: formData.full_name,
+              value0: requesterName(formData.full_name, t('the customer')),
               value1: formData.evaluation_decision,
             }),
           );
@@ -306,7 +310,7 @@ const ConvertQuickLeadView = ({ basePath }: ConvertQuickLeadViewProps) => {
         toast.success(
           t('Pickup request created'),
           t('A request for {value0} has been added.', {
-            value0: formData.full_name,
+            value0: requesterName(formData.full_name, t('the customer')),
           }),
         );
       }
@@ -383,6 +387,7 @@ const ConvertQuickLeadView = ({ basePath }: ConvertQuickLeadViewProps) => {
             <InputField
               label={t('Full name')}
               field="full_name"
+              required={formData.request_type === 'business'}
               placeholder={t('e.g. Fatima Ali')}
               formData={formData}
               errors={localizeErrors(errors, t)}

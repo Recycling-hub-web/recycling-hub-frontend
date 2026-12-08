@@ -4,6 +4,8 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { LuWallet, LuWalletCards } from 'react-icons/lu';
 
+import { requesterName } from '@/components/features/pickups/utils/requesterName';
+
 import { useAuth } from '../../../../contexts/AuthContext';
 import { usePortalLocale } from '../../../../contexts/PortalLocaleContext';
 import { formatMYR } from '../../../../lib/money';
@@ -152,7 +154,7 @@ const FinanceRecordTable = ({
                 onChange={() => onToggleSelect(r.id)}
                 className="size-4 rounded border-slate-300"
                 aria-label={t('Select {name}', {
-                  name: r.collection_request.full_name,
+                  name: requesterName(r.collection_request.full_name),
                 })}
               />
             )}
@@ -166,11 +168,11 @@ const FinanceRecordTable = ({
             href={`${basePath}/${r.id}`}
             onClick={(event) => event.stopPropagation()}
             aria-label={t('View finance record for {name}', {
-              name: r.collection_request.full_name,
+              name: requesterName(r.collection_request.full_name),
             })}
             className="rounded underline decoration-slate-300 underline-offset-4 hover:text-brand-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-700"
           >
-            {r.collection_request.full_name}
+            {requesterName(r.collection_request.full_name)}
           </Link>
         </td>
         <td className="max-w-[160px] truncate px-6 py-4 text-slate-700">
@@ -226,7 +228,7 @@ const FinanceRecordTable = ({
                 type="button"
                 title={t('Verify & Reimburse')}
                 aria-label={t('Verify and reimburse {name}', {
-                  name: r.collection_request.full_name,
+                  name: requesterName(r.collection_request.full_name),
                 })}
                 onClick={() => onRequestReimburse([r.id])}
                 className="inline-flex size-8 items-center justify-center rounded-full text-slate-600 transition hover:bg-brand-50 hover:text-brand-700"
