@@ -308,7 +308,7 @@ export const FOOTER = {
       href: '/services/bulk-industrial-collection',
     },
     { label: 'How It Works', href: '/#how-it-works' },
-    { label: 'Pricing', href: '/pricing' },
+    { label: 'What we collect', href: '/devices' },
   ],
   company: [
     { label: 'About Us', href: '/about' },

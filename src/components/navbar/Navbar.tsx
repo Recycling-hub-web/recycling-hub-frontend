@@ -71,11 +71,12 @@ const Navbar = ({ variant = 'dark' }: NavbarProps) => {
   const router = useRouter();
   const dict = useDictionary();
 
-  // Home · Services ▾ · Prices · About · Resources ▾ (guides, blog, FAQ) ·
-  // Contact. The two menus are rendered after the link they follow.
+  // Home · Services ▾ · What we collect · About · Resources ▾ (guides,
+  // blog, FAQ) · Contact. The two menus are rendered after the link they
+  // follow.
   const navLinks = [
     { label: dict.nav.home, href: '/' },
-    { label: dict.nav.pricing, href: '/pricing' },
+    { label: dict.nav.whatWeCollect, href: '/devices' },
     { label: dict.nav.about, href: '/about' },
     { label: dict.nav.contact, href: '/contact' },
   ];

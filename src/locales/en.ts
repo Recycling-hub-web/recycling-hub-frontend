@@ -61,7 +61,7 @@ const en = {
     serviceGroupMain: 'Collection & recycling',
     serviceGroupSupport: 'Business support',
     home: 'Home',
-    pricing: 'Prices',
+    whatWeCollect: 'What we collect',
     about: 'About',
     contact: 'Contact',
     whatsapp: 'WhatsApp Us',
@@ -106,7 +106,7 @@ const en = {
         href: '/services/bulk-industrial-collection',
       },
       { label: 'How It Works', href: '/#how-it-works' },
-      { label: 'Prices', href: '/pricing' },
+      { label: 'What we collect', href: '/devices' },
     ],
     company: [
       { label: 'About Us', href: '/about' },
@@ -1452,62 +1452,125 @@ const en = {
     },
   },
 
-  pricingPage: {
+  devicesPage: {
     meta: {
-      title: 'E-waste prices | What your old devices are worth | Recycling Hub',
+      title:
+        'What we collect | Recycle electronics & electrical appliances | Recycling Hub',
       description:
-        'Guide prices for old, broken and scrap electronics in Malaysia. Working devices can earn more. Free Klang Valley home pickup for 3+ items.',
+        'The electronics and electrical appliances we collect, with guide prices. Free home pickup in the Klang Valley for 3+ items, business collection across Malaysia, instant DuitNow payment.',
     },
+    breadcrumbHome: 'Home',
+    breadcrumb: 'What we collect',
     hero: {
-      eyebrow: 'Prices',
-      headline: 'Even broken electronics',
-      headlineAccent: 'are worth something',
+      eyebrow: 'What we collect',
+      headline: 'Recycle your old electronics and electrical appliances',
       description:
-        'Guide prices for old, non-working and scrap devices. Working devices can earn more. We confirm your price when we inspect your items.',
+        'Phones, computers, office equipment, displays, storage and small home appliances — working or not.',
+      points: [
+        'Homes in the Klang Valley',
+        'Businesses across Malaysia',
+        'Paid instantly by DuitNow',
+      ],
+      primary: 'Book a free pickup',
+      secondary: 'Get a business quote',
     },
-    list: {
-      eyebrow: 'What we pay',
-      legend:
-        'Large price: old or not working. Working devices: the range under the item.',
-      heading: 'Guide prices',
-      subtext:
-        'Per item, unless shown per kg. Final prices depend on condition and model.',
-      scrap: 'Old / not working',
-      working: 'Working',
-      from: 'From {price}',
+    catalog: {
+      eyebrow: 'Guide prices',
+      heading: 'Electronics and electrical appliances we collect',
+      subtext: 'Choose a category to see the items and what we pay.',
+      tabsLabel: 'Categories',
       upTo: 'Up to {price}',
-      updated: 'Prices last updated {date}',
-      emptyTitle: 'Prices coming soon',
+      working: '(working)',
+      notWorking: '(not working)',
+      getQuote: 'Get a quote',
+      finalPrice: 'Final price confirmed after we check the item.',
+      notSure: 'Not sure?',
+      whatsapp: 'Send us a photo on WhatsApp',
+      emptyTitle: 'Our list is on its way',
       emptyDescription:
-        "We're finishing our price list. Send us a photo on WhatsApp for a quick estimate.",
+        'Send us a photo on WhatsApp and we will tell you if we collect it.',
     },
-    notes: {
-      heading: 'How pricing works',
-      items: [
+    audiences: {
+      heading: 'For homes and businesses',
+      homes: {
+        title: 'Homes',
+        points: [
+          'Free pickup in the Klang Valley',
+          'Minimum 3 items — you can mix',
+          'Paid instantly by DuitNow',
+        ],
+      },
+      businesses: {
+        title: 'Businesses',
+        points: [
+          'Collection anywhere in Malaysia',
+          'Quote-based pricing',
+          'Data destruction and records',
+        ],
+      },
+    },
+    dataSafe: {
+      heading: 'Your data is safe',
+      cards: [
         {
-          title: 'Confirmed on inspection',
-          body: 'These are guide prices. The final price depends on condition, completeness and model, and we confirm it before you are paid.',
+          title: 'Wiped or destroyed',
+          body: 'Storage in your electronics is wiped or physically destroyed before anything is recycled.',
         },
         {
-          title: 'Working devices can earn more',
-          body: 'Devices that power on and work fully may qualify for the working price.',
+          title: 'DOE-registered',
+          body: 'Your items are recycled through DOE-registered channels, not resold as they are.',
         },
         {
-          title: 'Free home pickup for 3+ items',
-          body: 'Homes in the Klang Valley get free pickup for 3 or more items, with instant DuitNow payment.',
-        },
-        {
-          title: 'Business or bulk?',
-          body: 'Larger volumes are quoted separately — tell us what you have.',
+          title: 'Records for businesses',
+          body: 'Businesses get collection records and a data destruction certificate.',
         },
       ],
-      quoteLink: 'Request a business quote',
+    },
+    howItWorks: {
+      heading: 'How it works',
+      steps: [
+        {
+          title: 'Book a pickup',
+          body: 'Online or on WhatsApp. Tell us what you have.',
+        },
+        {
+          title: 'We collect and check',
+          body: 'We come to you, check each item and confirm the price.',
+        },
+        {
+          title: 'Get paid',
+          body: 'Paid instantly by DuitNow when we collect.',
+        },
+      ],
+    },
+    faq: {
+      heading: 'Questions',
+      items: [
+        {
+          question: "Do you take electronics that don't work?",
+          answer:
+            'Yes. Old, broken and non-working electronics and electrical appliances still have recycling value, and working ones can earn more.',
+        },
+        {
+          question: 'How is the price decided?',
+          answer:
+            'The prices shown are the most we pay. We confirm the final price after we check each item, based on its condition and model.',
+        },
+        {
+          question: 'Is home pickup free?',
+          answer:
+            'Yes, for homes in the Klang Valley with 3 or more items. You can mix items from different categories.',
+        },
+        {
+          question: 'What happens to the data on my devices?',
+          answer:
+            'Storage is wiped or physically destroyed before recycling. Businesses can get a data destruction certificate.',
+        },
+      ],
     },
     cta: {
       heading: 'Ready to recycle?',
-      subtext: 'Book a pickup and we will confirm your price.',
-      primary: 'Request a pickup',
-      whatsapp: 'Send a photo on WhatsApp',
+      subtext: 'Book a free pickup, or get a quote for your business.',
     },
   },
   faqPage: {

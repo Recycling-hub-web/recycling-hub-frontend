@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import type { ReactNode } from 'react';
 
 import { useReducedMotionPreference } from '../../../hooks/useReducedMotionPreference';
 
@@ -7,6 +8,8 @@ type ReusableHeroProps = {
   headline: string;
   headlineAccent?: string;
   description?: string;
+  /** Extra content under the description, e.g. key points and buttons. */
+  children?: ReactNode;
 };
 
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -16,6 +19,7 @@ const ReusableHero = ({
   headline,
   headlineAccent,
   description,
+  children,
 }: ReusableHeroProps) => {
   const reducedMotion = useReducedMotionPreference();
   return (
@@ -79,6 +83,7 @@ const ReusableHero = ({
             {description}
           </motion.p>
         )}
+        {children}
       </div>
     </section>
   );
