@@ -291,7 +291,9 @@ test('finance details are a keyboard link and proof picker is keyboard accessibl
     .getByRole('button', { name: 'Verify and reimburse Audit Customer' })
     .click();
   const dialog = page.getByRole('dialog');
-  const picker = dialog.getByLabel('Reimbursement proof', { exact: true });
+  const picker = dialog.getByLabel('Reimbursement proof (optional)', {
+    exact: true,
+  });
   await picker.focus();
   await expect(picker).toBeFocused();
   const chooser = page.waitForEvent('filechooser');
