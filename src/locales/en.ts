@@ -115,6 +115,14 @@ const en = {
     viewAllSolutions: 'View All Solutions',
   },
 
+  notFound: {
+    title: 'Page not found',
+    description: 'The page you are looking for does not exist or has moved.',
+    heading: 'Oops! Page not found',
+    body: 'The page you are looking for may have moved or no longer exists. Head back home, book a pickup or get in touch — we are happy to help.',
+    home: 'Back to home',
+  },
+
   footer: {
     generalEnquiries: 'General enquiries',
     partnerships: 'Partnerships',

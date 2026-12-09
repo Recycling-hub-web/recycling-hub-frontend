@@ -108,6 +108,14 @@ const bm: Dictionary = {
     viewAllSolutions: 'Lihat Semua Penyelesaian',
   },
 
+  notFound: {
+    title: 'Halaman tidak dijumpai',
+    description: 'Halaman yang anda cari tidak wujud atau telah dipindahkan.',
+    heading: 'Alamak! Halaman tidak dijumpai',
+    body: 'Halaman yang anda cari mungkin telah dipindahkan atau tidak lagi wujud. Kembali ke laman utama, tempah kutipan atau hubungi kami — kami sedia membantu.',
+    home: 'Kembali ke laman utama',
+  },
+
   footer: {
     generalEnquiries: 'Pertanyaan umum',
     partnerships: 'Kerjasama',
