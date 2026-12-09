@@ -1,19 +1,18 @@
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import type { IconType } from 'react-icons';
-import { LuBookOpen, LuCircleHelp, LuNewspaper } from 'react-icons/lu';
+import { LuBookOpen, LuNewspaper } from 'react-icons/lu';
 
 import { useDictionary } from '../../hooks/useDictionary';
 import { NavDropdown, NavMobileAccordion } from './NavDropdown';
 
 const RESOURCE_ITEMS: {
-  key: 'guides' | 'blog' | 'faq';
+  key: 'guides' | 'blog';
   href: string;
   icon: IconType;
 }[] = [
   { key: 'guides', href: '/resources', icon: LuBookOpen },
   { key: 'blog', href: '/resources/blog', icon: LuNewspaper },
-  { key: 'faq', href: '/faq', icon: LuCircleHelp },
 ];
 
 /** Guides live at /resources itself, so only an exact match marks them —

@@ -95,7 +95,7 @@ test('tabs, SEO and links', async ({ page }) => {
   await expect(
     page
       .getByRole('navigation')
-      .getByRole('link', { name: 'What we collect', exact: true })
+      .getByRole('link', { name: 'Accepted Devices', exact: true })
       .first(),
   ).toHaveAttribute('href', '/devices');
   await page.goto('/pricing');
