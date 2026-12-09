@@ -3,7 +3,7 @@ import type { GetServerSideProps } from 'next';
 import { blogPostUrl } from '../components/features/blogs/models/blogStructuredData';
 import type { Paginated } from '../components/features/blogs/services/blogService';
 import type { BlogPost } from '../components/features/blogs/types';
-import { BRAND, RESOURCES, SERVICES, SOLUTIONS } from '../constants/content';
+import { BRAND, RESOURCES, SOLUTIONS } from '../constants/content';
 import { serverGet } from '../lib/serverApi';
 
 /** /sitemap.xml — every public page in English and Bahasa Malaysia,
@@ -16,12 +16,12 @@ const STATIC_PATHS = [
   '/',
   '/about',
   '/services',
-  ...SERVICES.map(({ slug }) => `/services/${slug}`),
   '/solutions',
   ...SOLUTIONS.map(({ slug }) => `/solutions/${slug}`),
   '/resources',
   ...RESOURCES.map(({ slug }) => `/resources/${slug}`),
   '/resources/blog',
+  '/devices',
   '/faq',
   '/contact',
   '/request-pickup',

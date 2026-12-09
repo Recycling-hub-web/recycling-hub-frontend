@@ -17,6 +17,7 @@ import type {
 } from '../services/pickupService';
 import type { PickupRequestType } from '../types';
 import { hasItemErrors, type UnitsByCategory, validateItems } from '../units';
+import { itemToPayload } from '../utils/catalogItems';
 
 /** The staff "New pickup request" step form — steps, form state, the
  * per-field rules and the payload builder. Pure: no React. The rules,
@@ -210,11 +211,7 @@ const evaluationToPayload = (
 /** One draft order as the API takes it — shared by the create form's
  * `orders` and the edit page's add-order calls. */
 const orderToPayload = (order: DraftOrder): CreateOrderPayload => ({
-  items: order.items.map((item) => ({
-    category: item.category,
-    estimated_quantity: item.estimated_quantity?.trim() || undefined,
-    quantity_unit: item.quantity_unit?.trim() || undefined,
-  })),
+  items: order.items.map(itemToPayload),
   photos: order.photos.map((p) => p.file_key),
 });
 

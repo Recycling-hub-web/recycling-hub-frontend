@@ -20,7 +20,6 @@ const PrivacyPage: NextPageWithLayout = () => {
       />
 
       <ReusableHero
-        eyebrow={content.hero.eyebrow}
         headline={content.hero.headline}
         description={content.hero.description}
       />

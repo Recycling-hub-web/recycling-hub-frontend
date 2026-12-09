@@ -8,7 +8,7 @@ import { APP_ORIGIN } from './helpers/origin';
 loadEnvConfig(process.cwd());
 
 for (const mobile of [true, false]) {
-  test(`BM seven-stop selection and ${mobile ? 'mobile inline' : 'desktop modal'} route preview`, async ({
+  test(`seven-stop selection and ${mobile ? 'mobile inline' : 'desktop modal'} route preview`, async ({
     page,
     context,
   }) => {
@@ -101,14 +101,14 @@ for (const mobile of [true, false]) {
     });
     await page.goto('/driver/pickups');
     await expect(page.locator('tbody tr')).toHaveCount(7);
-    await page.getByRole('button', { name: 'Seterusnya', exact: true }).click();
+    await page.getByRole('button', { name: 'Next', exact: true }).click();
     await expect(page.getByText('C1008', { exact: true })).toBeVisible();
     await expect(
-      page.getByRole('button', { name: 'Seterusnya', exact: true }),
+      page.getByRole('button', { name: 'Next', exact: true }),
     ).toBeDisabled();
     await page
       .getByRole('button', {
-        name: 'Tandakan kutipan untuk Customer sebagai dikutip',
+        name: 'Mark pickup for Customer as collected',
       })
       .first()
       .click();
@@ -134,24 +134,20 @@ for (const mobile of [true, false]) {
     await expect(note.locator('textarea')).toBeDisabled();
     await note.getByRole('switch').click();
     await expect(note.locator('textarea')).toHaveValue('Keep this note');
-    await collectDialog.getByRole('button', { name: 'Tutup dialog' }).click();
-    await page
-      .getByRole('button', { name: 'Pilih semua (sehingga 7)' })
-      .click();
-    await expect(page.getByText('7/7 dipilih', { exact: true })).toBeVisible();
+    await collectDialog.getByRole('button', { name: 'Close dialog' }).click();
+    await page.getByRole('button', { name: 'Select all (up to 7)' }).click();
+    await expect(page.getByText('7/7 selected', { exact: true })).toBeVisible();
     await expect(
       page.getByRole('button', { name: 'Google Maps', exact: true }),
     ).toHaveCount(0);
     await page
-      .getByRole('button', { name: 'Optimumkan Laluan', exact: true })
+      .getByRole('button', { name: 'Optimize Route', exact: true })
       .click();
-    const dialog = page.getByRole('dialog', { name: 'Optimumkan laluan' });
-    await dialog
-      .getByRole('button', { name: 'Dapatkan laluan optimum' })
-      .click();
+    const dialog = page.getByRole('dialog', { name: 'Optimize route' });
+    await dialog.getByRole('button', { name: 'Get optimized route' }).click();
     if (mobile) await expect(dialog).toHaveCount(0);
     else await expect(dialog).toBeVisible();
-    const preview = page.getByRole('region', { name: 'Laluan optimum' });
+    const preview = page.getByRole('region', { name: 'Optimized route' });
     await expect(preview).toBeVisible();
     await preview.scrollIntoViewIfNeeded();
     await page.screenshot({
@@ -176,12 +172,12 @@ for (const mobile of [true, false]) {
     ).toHaveAttribute('href', /https:\/\/waze\.com\/ul/);
     if (!mobile) {
       await expect(
-        dialog.getByRole('region', { name: 'Laluan optimum' }),
+        dialog.getByRole('region', { name: 'Optimized route' }),
       ).toBeVisible();
       await expect(dialog.locator('iframe')).toHaveCount(0);
-      await dialog.getByRole('button', { name: 'Tutup dialog' }).click();
+      await dialog.getByRole('button', { name: 'Close dialog' }).click();
     }
-    await page.getByRole('button', { name: 'Kosongkan pilihan' }).click();
+    await page.getByRole('button', { name: 'Clear selection' }).click();
     await expect(preview).toHaveCount(0);
   });
 }
@@ -333,7 +329,7 @@ async function mockDriver(
   return writes;
 }
 
-test('BM schedule confirmation preserves the Malaysia local time represented by the API timestamp', async ({
+test('schedule confirmation preserves the Malaysia local time represented by the API timestamp', async ({
   page,
   context,
 }) => {
@@ -341,25 +337,29 @@ test('BM schedule confirmation preserves the Malaysia local time represented by 
   await page.goto('/driver/pickups');
   await page
     .getByRole('button', {
-      name: 'Sahkan tarikh dan masa kutipan untuk Scheduled',
+      name: 'Confirm pickup date and time for Scheduled',
       exact: true,
     })
     .click();
   await expect(
-    page.getByRole('dialog').getByLabel('Tarikh & masa kutipan'),
+    page.getByRole('dialog').getByLabel('Pickup date & time'),
   ).toHaveValue('2026-11-23T10:00');
   await page
     .getByRole('dialog')
-    .getByRole('button', { name: 'Tutup dialog' })
+    .getByRole('button', { name: 'Close dialog' })
     .click();
   await expect(page.getByRole('dialog')).toBeHidden();
   await page.goto('/driver/pickups/pickup-1');
-  await expect(page.getByText('Scheduled', { exact: true })).toBeVisible();
+  // The requester (named "Scheduled" here) and the status badge share
+  // the text in English.
+  await expect(
+    page.getByText('Scheduled', { exact: true }).first(),
+  ).toBeVisible();
   await page
-    .getByRole('button', { name: 'Sahkan masa kutipan', exact: true })
+    .getByRole('button', { name: 'Confirm pickup time', exact: true })
     .click();
   const dialog = page.getByRole('dialog');
-  await expect(dialog.getByLabel('Tarikh & masa kutipan')).toHaveValue(
+  await expect(dialog.getByLabel('Pickup date & time')).toHaveValue(
     '2026-11-23T10:00',
   );
   await expect(dialog).toHaveAttribute('data-shown', 'true');
@@ -368,16 +368,18 @@ test('BM schedule confirmation preserves the Malaysia local time represented by 
     fullPage: true,
     animations: 'disabled',
   });
-  await dialog.getByRole('button', { name: 'Sahkan', exact: true }).click();
+  await dialog.getByRole('button', { name: 'Confirm', exact: true }).click();
   await expect(dialog).toBeHidden();
   expect(writes[0]?.body).toEqual({ scheduled_at: '2026-11-23T02:00:00.000Z' });
-  await page.getByRole('button', { name: 'Dokumen (1)', exact: true }).click();
+  await page
+    .getByRole('button', { name: 'Documents (1)', exact: true })
+    .click();
   await expect(
-    page.getByRole('link', { name: 'Buka Lampiran pelanggan 1', exact: true }),
+    page.getByRole('link', { name: 'Open Customer attachment 1', exact: true }),
   ).toHaveAttribute('href', 'https://example.test/customer.pdf');
 });
 
-test('BM collection validates payment proof and sends notes and payment codes unchanged', async ({
+test('collection validates payment proof and sends notes and payment codes unchanged', async ({
   page,
   context,
 }) => {
@@ -385,39 +387,38 @@ test('BM collection validates payment proof and sends notes and payment codes un
   await page.goto('/driver/pickups');
   await page
     .getByRole('button', {
-      name: 'Tandakan kutipan untuk Scheduled sebagai dikutip',
+      name: 'Mark pickup for Scheduled as collected',
       exact: true,
     })
     .click();
   const dialog = page.getByRole('dialog');
   await dialog
-    .getByRole('button', { name: 'Tandakan dikutip', exact: true })
+    .getByRole('button', { name: 'Mark collected', exact: true })
     .click();
-  await expect(dialog.getByRole('alert')).toContainText(
-    'Medan ini diperlukan.',
-  );
-  await dialog.getByLabel('Kaedah bayaran').selectOption('bank_transfer');
+  // The message is the browser's own, so check the field it names.
+  await expect(dialog.getByRole('alert')).toContainText('Payment method:');
+  await dialog.getByLabel('Payment method').selectOption('bank_transfer');
   await dialog
-    .getByRole('button', { name: 'Tandakan dikutip', exact: true })
+    .getByRole('button', { name: 'Mark collected', exact: true })
     .click();
   await expect(
-    dialog.getByText('Muat naik bukti bayaran.', { exact: true }),
+    dialog.getByText('Upload proof of payment.', { exact: true }),
   ).toBeVisible();
   expect(writes).toEqual([]);
   const note = dialog.locator('[data-field="note"]');
   await note.getByRole('switch').click();
   await note.locator('textarea').fill('Paid');
-  await dialog.getByLabel('Kaedah bayaran').selectOption('bank_transfer');
-  await dialog.getByLabel('Bukti bayaran', { exact: true }).setInputFiles({
+  await dialog.getByLabel('Payment method').selectOption('bank_transfer');
+  await dialog.getByLabel('Proof of payment', { exact: true }).setInputFiles({
     name: 'proof.png',
     mimeType: 'image/png',
     buffer: Buffer.from('synthetic'),
   });
   await expect(
-    dialog.getByRole('button', { name: 'Buang', exact: true }),
+    dialog.getByRole('button', { name: 'Remove', exact: true }),
   ).toBeVisible();
   await dialog
-    .getByRole('button', { name: 'Tandakan dikutip', exact: true })
+    .getByRole('button', { name: 'Mark collected', exact: true })
     .click();
   await expect(dialog).toBeHidden();
   expect(writes[0]?.body).toEqual({
@@ -427,7 +428,7 @@ test('BM collection validates payment proof and sends notes and payment codes un
   });
 });
 
-test('BM route planning shows collection point retry and a location-denied explanation', async ({
+test('route planning shows collection point retry and a location-denied explanation', async ({
   page,
   context,
 }) => {
@@ -446,29 +447,29 @@ test('BM route planning shows collection point retry and a location-denied expla
   await page.goto('/driver/pickups');
   await page
     .getByRole('checkbox', {
-      name: 'Pilih kutipan untuk Scheduled',
+      name: 'Select pickup for Scheduled',
       exact: true,
     })
     .check();
   await page
-    .getByRole('button', { name: 'Optimumkan Laluan', exact: true })
+    .getByRole('button', { name: 'Optimize Route', exact: true })
     .click();
   const dialog = page.getByRole('dialog');
   await expect(
-    dialog.getByText('Tidak dapat memuatkan pusat kutipan.', { exact: true }),
+    dialog.getByText('Could not load collection points.', { exact: true }),
   ).toBeVisible();
-  await dialog.getByRole('button', { name: 'Cuba lagi', exact: true }).click();
+  await dialog.getByRole('button', { name: 'Retry', exact: true }).click();
   await expect(
-    dialog.getByRole('button', { name: 'Cuba lagi', exact: true }),
+    dialog.getByRole('button', { name: 'Retry', exact: true }),
   ).toHaveCount(0);
   await dialog
-    .getByRole('button', { name: 'Dapatkan laluan optimum', exact: true })
+    .getByRole('button', { name: 'Get optimized route', exact: true })
     .click();
-  await expect(dialog.getByText(/^Lokasi disekat\./)).toBeVisible();
+  await expect(dialog.getByText(/^Location is blocked\./)).toBeVisible();
   expect(writes).toEqual([]);
 });
 
-test('BM drop-off rejects invalid quantities and waits for proof upload before sending original IDs', async ({
+test('drop-off rejects invalid quantities and waits for proof upload before sending original IDs', async ({
   page,
   context,
 }) => {
@@ -479,39 +480,39 @@ test('BM drop-off rejects invalid quantities and waits for proof upload before s
   const writes = await mockDriver(page, context, { collected: true, gate });
   await page.goto('/driver/drop-off');
   await page
-    .getByRole('checkbox', { name: 'Pilih Scheduled', exact: true })
+    .getByRole('checkbox', { name: 'Select Scheduled', exact: true })
     .check();
   const quantity = page.getByRole('spinbutton', {
-    name: 'Kuantiti diserahkan untuk C1001',
+    name: 'Delivered quantity for C1001',
     exact: true,
   });
   await quantity.fill('-1');
   await page
-    .getByRole('button', { name: 'Serahkan ke pusat (1)', exact: true })
+    .getByRole('button', { name: 'Drop off to store (1)', exact: true })
     .click();
   await expect(
-    page.getByText('Kuantiti mesti melebihi 0.', { exact: true }),
+    page.getByText('Quantity must be more than 0.', { exact: true }),
   ).toBeVisible();
   expect(writes).toEqual([]);
   await quantity.fill('2.5');
   try {
-    await page.getByLabel('Foto serahan', { exact: true }).setInputFiles({
+    await page.getByLabel('Drop-off photo', { exact: true }).setInputFiles({
       name: 'proof.png',
       mimeType: 'image/png',
       buffer: Buffer.from('synthetic'),
     });
     await expect(
-      page.getByRole('button', { name: 'Serahkan ke pusat (1)', exact: true }),
+      page.getByRole('button', { name: 'Drop off to store (1)', exact: true }),
     ).toBeDisabled();
     expect(writes).toEqual([]);
   } finally {
     release();
   }
   await expect(
-    page.getByRole('button', { name: 'Serahkan ke pusat (1)', exact: true }),
+    page.getByRole('button', { name: 'Drop off to store (1)', exact: true }),
   ).toBeEnabled();
   await page
-    .getByRole('button', { name: 'Serahkan ke pusat (1)', exact: true })
+    .getByRole('button', { name: 'Drop off to store (1)', exact: true })
     .click();
   await expect.poll(() => writes.length).toBe(1);
   expect(writes[0]?.body).toEqual({

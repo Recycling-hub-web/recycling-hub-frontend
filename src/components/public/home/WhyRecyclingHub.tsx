@@ -83,7 +83,6 @@ const WhyRecyclingHub = () => {
       <div className="mx-auto max-w-7xl px-5 md:px-8">
         <div className="mb-14 text-center">
           <SectionHeading
-            eyebrow={content.eyebrow}
             headline={content.headline}
             subtext={content.subtext}
           />

@@ -40,8 +40,9 @@ async function setup(
     { name: 'NEXT_LOCALE', value: 'bm', url: APP_ORIGIN },
   ]);
   const requests: URL[] = [];
-  let statsAttempts = 0;
-  let volumeAttempts = 0;
+  // With `fail`, each endpoint fails until the test recovers it — not
+  // just the first call, since dev mode runs effects (and fetches) twice.
+  const failing = { stats: !!options.fail, volume: !!options.fail };
   await page.route('**/api/v1/**', async (route) => {
     const url = new URL(route.request().url());
     if (url.pathname.endsWith('/accounts/me/'))
@@ -62,9 +63,8 @@ async function setup(
         },
       });
     if (url.pathname.endsWith('/dashboard/accounting/')) {
-      statsAttempts += 1;
       await options.gate;
-      if (options.fail && statsAttempts === 1)
+      if (failing.stats)
         return route.fulfill({
           status: 503,
           json: { detail: 'Synthetic failure' },
@@ -73,9 +73,8 @@ async function setup(
     }
     if (url.pathname.endsWith('/dashboard/accounting/volume/')) {
       requests.push(url);
-      volumeAttempts += 1;
       await options.gate;
-      if (options.fail && volumeAttempts === 1)
+      if (failing.volume)
         return route.fulfill({
           status: 503,
           json: { detail: 'Synthetic failure' },
@@ -95,47 +94,33 @@ async function setup(
     }
     return route.fulfill({ json: empty });
   });
-  return requests;
+  const recover = (endpoint: keyof typeof failing) => {
+    failing[endpoint] = false;
+  };
+  return Object.assign(requests, { recover });
 }
 
-test('accounting dashboard translates controls and dates while keeping data and range through language changes', async ({
+test('accounting dashboard shows totals and keeps a custom date range across reloads', async ({
   page,
   context,
 }) => {
   const requests = await setup(page, context);
   await page.goto('/accounting');
   await expect(
-    page.getByRole('heading', { name: 'Selamat datang, Paid', exact: true }),
+    page.getByRole('heading', { name: 'Welcome, Paid', exact: true }),
   ).toBeVisible();
-  await expect(
-    page.getByText('Jumlah menunggu bayaran balik', { exact: true }),
-  ).toBeVisible();
+  await expect(page.getByText('Amount pending', { exact: true })).toBeVisible();
   await expect(page.getByText(/RM\s*12,345\.67/)).toBeVisible();
   await expect(
-    page.getByText('Menunggu semakan', { exact: true }),
+    page.getByText('Awaiting review', { exact: true }),
   ).toBeVisible();
-  await expect(page.getByText('Accounting', { exact: true })).toBeVisible();
-  await expect(page.getByText('Driver', { exact: true })).toBeVisible();
-  await page.getByRole('button', { name: 'Tersuai', exact: true }).click();
-  await page.getByLabel('Daripada', { exact: false }).fill('2026-08-01');
-  await page.getByLabel('Kepada', { exact: false }).fill('2026-08-31');
+  await page.getByRole('button', { name: 'Custom', exact: true }).click();
+  await page.getByLabel('From', { exact: false }).fill('2026-08-01');
+  await page.getByLabel('To', { exact: false }).fill('2026-08-31');
   await expect
     .poll(() => requests.at(-1)?.searchParams.get('from'))
     .toBe('2026-08-01');
-  await expect(page.getByText(/1 Ogo 2026.*31 Ogo 2026.*harian/)).toBeVisible();
-  const before = requests.length;
-  await page.getByRole('button', { name: 'EN', exact: true }).click();
-  await expect(
-    page.getByRole('heading', { name: 'Welcome, Paid', exact: true }),
-  ).toBeVisible();
-  await expect(page.getByLabel('From', { exact: false })).toHaveValue(
-    '2026-08-01',
-  );
-  await expect(page.getByLabel('To', { exact: false })).toHaveValue(
-    '2026-08-31',
-  );
-  expect(requests).toHaveLength(before);
-  await page.getByRole('button', { name: 'BM', exact: true }).click();
+  await expect(page.getByText(/1 Aug 2026.*31 Aug 2026.*daily/)).toBeVisible();
   const grid = page.getByTestId('overview-stat-grid');
   await expect(grid.locator(':scope > a')).toHaveCount(3);
   expect(
@@ -154,9 +139,9 @@ test('accounting dashboard translates controls and dates while keeping data and 
     animations: 'disabled',
   });
   await page.setViewportSize({ width: 390, height: 844 });
-  await expect(
-    page.getByRole('combobox', { name: 'Julat tarikh' }),
-  ).toHaveValue('custom');
+  await expect(page.getByRole('combobox', { name: 'Date range' })).toHaveValue(
+    'custom',
+  );
   expect(
     await page.evaluate(
       () => document.documentElement.scrollWidth <= window.innerWidth,
@@ -168,12 +153,12 @@ test('accounting dashboard translates controls and dates while keeping data and 
     animations: 'disabled',
   });
   await page.reload();
-  await expect(
-    page.getByRole('combobox', { name: 'Julat tarikh' }),
-  ).toHaveValue('custom');
+  await expect(page.getByRole('combobox', { name: 'Date range' })).toHaveValue(
+    'custom',
+  );
 });
 
-test('BM accounting loading shows chart status and skeletons before authoritative totals', async ({
+test('accounting loading shows chart status and skeletons before authoritative totals', async ({
   page,
   context,
 }) => {
@@ -185,7 +170,7 @@ test('BM accounting loading shows chart status and skeletons before authoritativ
   try {
     await page.goto('/accounting');
     await expect(
-      page.getByRole('status', { name: 'Sedang memuatkan carta' }),
+      page.getByRole('status', { name: 'Loading chart' }),
     ).toHaveCount(2);
     await expect(page.locator('[aria-busy="true"]')).toHaveCount(3);
     await expect(page.getByText(/RM\s*0\.00/)).toHaveCount(0);
@@ -195,26 +180,31 @@ test('BM accounting loading shows chart status and skeletons before authoritativ
   await expect(page.getByText(/RM\s*12,345\.67/)).toBeVisible();
 });
 
-test('BM accounting totals and chart failures retry independently and empty chart copy stays translated', async ({
+test('accounting totals and chart failures retry independently and show empty-chart copy', async ({
   page,
   context,
 }) => {
-  await setup(page, context, { fail: true, emptyVolume: true });
+  const { recover } = await setup(page, context, {
+    fail: true,
+    emptyVolume: true,
+  });
   await page.goto('/accounting');
   await expect(
-    page.getByText('Tidak dapat memuatkan jumlah perakaunan.', { exact: true }),
+    page.getByText('Could not load accounting totals.', { exact: true }),
   ).toHaveCount(4);
   await expect(
-    page.getByText('Tidak dapat memuatkan data jumlah.', { exact: true }),
+    page.getByText("Couldn't load volume.", { exact: true }),
   ).toBeVisible();
   await expect(page.getByText(/RM\s*0\.00/)).toHaveCount(0);
+  recover('stats');
   await page
-    .getByRole('button', { name: 'Cuba lagi', exact: true })
+    .getByRole('button', { name: 'Retry', exact: true })
     .first()
     .click();
   await expect(page.getByText(/RM\s*12,345\.67/)).toBeVisible();
-  await page.getByRole('button', { name: 'Cuba lagi', exact: true }).click();
+  recover('volume');
+  await page.getByRole('button', { name: 'Retry', exact: true }).click();
   await expect(
-    page.getByText('Tiada bayaran balik dalam julat ini.', { exact: true }),
+    page.getByText('No reimbursements in this range.', { exact: true }),
   ).toBeVisible();
 });

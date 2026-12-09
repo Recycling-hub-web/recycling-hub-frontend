@@ -26,10 +26,10 @@ const ServiceAreaSection = () => {
           .
         </p>
         <div className="mt-6 flex flex-col gap-4 text-brand-700 underline underline-offset-4">
-          <Link href="/services/collection-pickup">
+          <Link href="/services#collection-pickup">
             {serviceArea.householdLink}
           </Link>
-          <Link href="/services/bulk-industrial-collection">
+          <Link href="/services#bulk-industrial-collection">
             {serviceArea.businessLink}
           </Link>
           <Link href="/request-quote">{serviceArea.quoteLink}</Link>

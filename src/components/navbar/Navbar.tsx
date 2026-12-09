@@ -12,7 +12,6 @@ import {
   ResourcesDropdown,
   ResourcesMobileAccordion,
 } from './ResourcesDropdown';
-import { ServicesDropdown, ServicesMobileAccordion } from './ServicesDropdown';
 
 type NavbarProps = {
   variant?: 'dark' | 'light';
@@ -71,11 +70,14 @@ const Navbar = ({ variant = 'dark' }: NavbarProps) => {
   const router = useRouter();
   const dict = useDictionary();
 
-  // Home · Services ▾ · About · Resources ▾ (guides, blog, FAQ) · Contact.
-  // The two menus are rendered after the link they follow.
+  // About · Services · Accepted Devices · Resources ▾ (guides, blog) ·
+  // FAQ · Contact. No Home link — the logo goes home. The Resources menu
+  // is rendered after the link it follows.
   const navLinks = [
-    { label: dict.nav.home, href: '/' },
     { label: dict.nav.about, href: '/about' },
+    { label: dict.nav.services, href: '/services' },
+    { label: dict.nav.acceptedDevices, href: '/devices' },
+    { label: dict.nav.faq, href: '/faq' },
     { label: dict.nav.contact, href: '/contact' },
   ];
 
@@ -199,8 +201,9 @@ const Navbar = ({ variant = 'dark' }: NavbarProps) => {
                   </motion.span>
                   {link.label}
                 </Link>
-                {link.href === '/' && <ServicesDropdown light={light} />}
-                {link.href === '/about' && <ResourcesDropdown light={light} />}
+                {link.href === '/devices' && (
+                  <ResourcesDropdown light={light} />
+                )}
               </Fragment>
             );
           })}
@@ -269,8 +272,7 @@ const Navbar = ({ variant = 'dark' }: NavbarProps) => {
                       )}
                       {link.label}
                     </Link>
-                    {link.href === '/' && <ServicesMobileAccordion />}
-                    {link.href === '/about' && <ResourcesMobileAccordion />}
+                    {link.href === '/devices' && <ResourcesMobileAccordion />}
                   </Fragment>
                 );
               })}

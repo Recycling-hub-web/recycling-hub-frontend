@@ -26,6 +26,7 @@ import {
 } from '../../hooks';
 import type { PickupRequestItemInput } from '../../services/pickupService';
 import { hasItemErrors, validateItems } from '../../units';
+import { itemToPayload } from '../../utils/catalogItems';
 import { PickupCategoryStatus } from '../shared/PickupCategoryStatus';
 import { PickupItemsFieldArray } from '../shared/PickupItemsFieldArray';
 import {
@@ -89,13 +90,7 @@ const CreateOrderView = ({
 
     try {
       const order = await createOrder(pickupRequestId, {
-        items: items.length
-          ? items.map((item) => ({
-              category: item.category,
-              estimated_quantity: item.estimated_quantity?.trim() || undefined,
-              quantity_unit: item.quantity_unit?.trim() || undefined,
-            }))
-          : undefined,
+        items: items.length ? items.map(itemToPayload) : undefined,
         photos: photos.map((p) => p.file_key),
       });
       toast.success(

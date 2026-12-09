@@ -10,17 +10,21 @@ import {
   type SelectOption,
 } from '../../../../form/fields/SelectField';
 import { Button } from '../../../../ui/buttons/Button';
+import { usePickupCatalog } from '../../hooks/usePickupCatalog';
 import type { PickupRequestItemInput } from '../../services/pickupService';
 import {
   QUANTITY_UNIT_LABELS,
   QUANTITY_UNITS,
   type UnitsByCategory,
 } from '../../units';
+import { OTHER_CATALOG_ITEM } from '../../utils/catalogItems';
 
 const EMPTY_ITEM: PickupRequestItemInput = {
   category: '',
   estimated_quantity: '',
   quantity_unit: '',
+  catalog_item: '',
+  other_description: '',
 };
 
 type PickupItemsFieldArrayLabels = {
@@ -53,8 +57,9 @@ type PickupItemsFieldArrayProps = {
 
 /** Shared repeatable "materials" editor — a request (individual or
  * business alike) can hold several items in one visit, e.g. "10
- * computers, 3 phones, 3 AirPods." Used by both the public pickup
- * request form and the admin/staff "New request" view. */
+ * computers, 3 phones, 3 AirPods." Used by the admin/staff order forms.
+ * Each row names what the item is from the "What we collect" catalog
+ * (or "Other (describe it)") as well as its material category. */
 const PickupItemsFieldArray = ({
   items,
   onChange,
@@ -66,18 +71,39 @@ const PickupItemsFieldArray = ({
   labels,
 }: PickupItemsFieldArrayProps) => {
   const { t } = usePortalLocale();
+  const catalog = usePickupCatalog();
   const unitsFor = (category: string) =>
     category ? unitsByCategory[category] ?? QUANTITY_UNITS : [];
+  // Every catalog item is e-waste, so picking one fills in that material
+  // when none is chosen yet.
+  const eWaste = categoryOptions.find(
+    (option) =>
+      typeof option !== 'string' &&
+      option.label.trim().toLowerCase() === 'e-waste',
+  );
+  const eWasteId =
+    eWaste && typeof eWaste !== 'string' ? String(eWaste.value) : '';
 
   const updateItem = (index: number, field: string, value: string) => {
     onChange(
       items.map((item, i) => {
         if (i !== index) return item;
         const next = { ...item, [field]: value };
+        let categoryChanged = field === 'category';
+        if (
+          field === 'catalog_item' &&
+          value &&
+          value !== OTHER_CATALOG_ITEM &&
+          !next.category &&
+          eWasteId
+        ) {
+          next.category = eWasteId;
+          categoryChanged = true;
+        }
         // A new category keeps the unit only if it allows it; a
         // category with a single unit always uses it.
-        if (field === 'category') {
-          const allowed = unitsFor(value);
+        if (categoryChanged) {
+          const allowed = unitsFor(next.category);
           if (
             allowed.length === 1 ||
             !(allowed as string[]).includes(next.quantity_unit ?? '')
@@ -136,6 +162,35 @@ const PickupItemsFieldArray = ({
               </div>
             )}
             <div className="grid grid-cols-1 gap-x-4 sm:grid-cols-3">
+              <div className="sm:col-span-3">
+                <SelectField
+                  label={t('Item')}
+                  field="catalog_item"
+                  required={false}
+                  options={catalog.options}
+                  formData={item}
+                  errors={localizeErrors(errors[index], t)}
+                  updateFormData={(field, value) =>
+                    updateItem(index, field, value)
+                  }
+                  disabled={disabled || catalog.loading}
+                />
+              </div>
+              {item.catalog_item === OTHER_CATALOG_ITEM && (
+                <div className="sm:col-span-3">
+                  <InputField
+                    label={t('Describe the item')}
+                    field="other_description"
+                    placeholder={t('e.g. Arcade machine')}
+                    formData={item}
+                    errors={localizeErrors(errors[index], t)}
+                    updateFormData={(field, value) =>
+                      updateItem(index, field, value)
+                    }
+                    disabled={disabled}
+                  />
+                </div>
+              )}
               <SelectField
                 label={t(labels.category)}
                 field="category"

@@ -40,7 +40,6 @@ const RequestPickupPage: NextPageWithLayout = () => {
         description="Request a free, scheduled doorstep collection for your e-waste. No account needed."
       />
       <ReusableHero
-        eyebrow={hero.eyebrow}
         headline={hero.headline}
         headlineAccent={hero.headlineAccent}
         description={hero.description}

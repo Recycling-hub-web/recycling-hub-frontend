@@ -6,7 +6,7 @@ import { APP_ORIGIN } from './helpers/origin';
 
 loadEnvConfig(process.cwd());
 
-test('receiving pagination, filter reset and pending close guard in BM', async ({
+test('receiving pagination, filter reset and pending close guard', async ({
   page,
   context,
 }) => {
@@ -83,7 +83,7 @@ test('receiving pagination, filter reset and pending close guard in BM', async (
   });
   await page.goto('/receiving/deliveries');
   await expect(page.getByText('C1-0', { exact: true })).toBeVisible();
-  await page.getByRole('button', { name: 'Seterusnya', exact: true }).click();
+  await page.getByRole('button', { name: 'Next', exact: true }).click();
   await expect(page.getByText('C2-0', { exact: true })).toBeVisible();
   const closeButtons = page.locator('button[aria-busy]');
   await closeButtons.first().click();
@@ -92,7 +92,7 @@ test('receiving pagination, filter reset and pending close guard in BM', async (
   releaseClose?.();
   await expect(page.getByText('C1-0', { exact: true })).toBeVisible();
   expect(closeCount).toBe(1);
-  await page.getByRole('button', { name: 'Seterusnya', exact: true }).click();
+  await page.getByRole('button', { name: 'Next', exact: true }).click();
   await expect(page.getByText('C2-0', { exact: true })).toBeVisible();
   await page
     .getByRole('combobox', { name: 'Status', exact: true })
@@ -107,7 +107,7 @@ test('receiving pagination, filter reset and pending close guard in BM', async (
 });
 
 for (const role of ['staff', 'admin', 'super-admin']) {
-  test(`${role} request links support keyboard navigation in BM`, async ({
+  test(`${role} request links support keyboard navigation`, async ({
     page,
     context,
   }) => {
@@ -159,7 +159,7 @@ for (const role of ['staff', 'admin', 'super-admin']) {
     });
     await page.goto(`/${role}/pickup-requests`);
     const link = page.getByRole('link', {
-      name: 'Lihat permintaan kutipan R1001',
+      name: 'View pickup request R1001',
       exact: true,
     });
     await expect(link).toBeVisible();

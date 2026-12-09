@@ -13,7 +13,7 @@ type ContentGridProps = {
   icons: Record<string, IconType>;
   cards: Record<string, { title: string; summary: string }>;
   basePath: string;
-  heading: { eyebrow: string; headline: string };
+  heading: { headline: string };
   learnMoreLabel: string;
 };
 
@@ -32,7 +32,7 @@ const ContentGrid = ({
   <section className="bg-white py-16 md:py-20">
     <div className="mx-auto max-w-7xl px-5 md:px-8">
       <div className="mb-14 text-center">
-        <SectionHeading eyebrow={heading.eyebrow} headline={heading.headline} />
+        <SectionHeading headline={heading.headline} />
       </div>
 
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">

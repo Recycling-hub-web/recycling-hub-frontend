@@ -4,7 +4,7 @@ import { LuArrowRight } from 'react-icons/lu';
 
 import { Meta } from '../../components/layout/Meta';
 import { PublicSeoSchema } from '../../components/layout/PublicSeoSchema';
-import { ServicesGrid } from '../../components/public/services/ServicesGrid';
+import { ServiceSections } from '../../components/public/services/ServiceSections';
 import { ServicesTrustBar } from '../../components/public/services/ServicesTrustBar';
 import { AcceptedItemsSection } from '../../components/public/shared/AcceptedItemsSection';
 import { ReusableHero } from '../../components/ui/hero';
@@ -23,13 +23,12 @@ const ServicesPage: NextPageWithLayout = () => {
       <Meta {...seo.services} />
       <PublicSeoSchema page="services" />
       <ReusableHero
-        eyebrow={hero.eyebrow}
         headline={hero.headline}
         headlineAccent={hero.headlineAccent}
         description={hero.description}
       />
       <ServicesTrustBar />
-      <ServicesGrid />
+      <ServiceSections />
       <AcceptedItemsSection />
       <section className="bg-white px-5 pb-16 md:px-8">
         <div className="mx-auto max-w-3xl">
@@ -40,12 +39,8 @@ const ServicesPage: NextPageWithLayout = () => {
             {intent.description}
           </p>
           <div className="mt-6 flex flex-col gap-4 text-brand-700 underline underline-offset-4">
-            <Link href="/services/certified-data-destruction">
-              {intent.dataLink}
-            </Link>
-            <Link href="/services/bulk-industrial-collection">
-              {intent.bulkLink}
-            </Link>
+            <Link href="#certified-data-destruction">{intent.dataLink}</Link>
+            <Link href="#bulk-industrial-collection">{intent.bulkLink}</Link>
             <Link href="/request-quote">{intent.quoteLink}</Link>
           </div>
         </div>

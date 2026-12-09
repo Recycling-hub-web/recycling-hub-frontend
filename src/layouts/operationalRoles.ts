@@ -72,7 +72,7 @@ const OPERATIONAL_ROLES: Record<OperationalRole, OperationalRoleConfig> = {
       { title: 'Finance', entries: ['financeMenu'] },
       {
         title: 'Content',
-        entries: ['blogs', 'categories', 'partnerships', 'contact'],
+        entries: ['blogs', 'catalog', 'categories', 'partnerships', 'contact'],
       },
     ]),
   },

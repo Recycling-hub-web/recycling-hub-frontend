@@ -54,7 +54,6 @@ const B2BSection = () => {
     <section className="relative overflow-hidden bg-brand-50 py-20 md:py-28">
       <div className="mx-auto max-w-6xl px-5 md:px-8">
         <SectionHeading
-          eyebrow={content.eyebrow}
           headline={content.headline}
           subtext={content.subheadline}
         />

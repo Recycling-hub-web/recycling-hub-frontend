@@ -133,10 +133,7 @@ const HowItWorks = () => {
       <div className="mx-auto max-w-7xl rounded-3xl bg-slate-100 p-5 md:rounded-[2rem] md:p-8">
         {/* Heading */}
         <div className="mb-20 text-center md:mb-28">
-          <SectionHeading
-            eyebrow={content.eyebrow}
-            headline={content.headline}
-          />
+          <SectionHeading headline={content.headline} />
         </div>
 
         {/* Steps */}

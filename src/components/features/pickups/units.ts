@@ -30,6 +30,8 @@ type ItemDraft = {
   category: string;
   estimated_quantity?: string;
   quantity_unit?: string;
+  catalog_item?: string;
+  other_description?: string;
 };
 
 /** Errors for one quantity in `unit` — '' when it's fine (or empty). */
@@ -52,6 +54,10 @@ const validateItem = (
   unitsByCategory: UnitsByCategory,
 ): Record<string, string> => {
   const errors: Record<string, string> = {};
+  // "Other (describe it)" needs the description.
+  if (item.catalog_item === 'other' && !item.other_description?.trim()) {
+    errors.other_description = 'Describe the item.';
+  }
   if (!item.category) {
     errors.category = 'Category is required.';
     return errors;

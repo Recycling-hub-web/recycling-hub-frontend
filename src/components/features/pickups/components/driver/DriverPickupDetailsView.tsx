@@ -40,6 +40,7 @@ import {
   PICKUP_STATUS_LABELS,
 } from '../../types';
 import { formatQuantity } from '../../units';
+import { itemName } from '../../utils/catalogItems';
 import {
   googleMapsDirectionsUrl,
   wazeNavigateUrl,
@@ -187,7 +188,13 @@ const DriverPickupDetailsView = ({
                       <ul className="space-y-0.5">
                         {request.items.map((item) => (
                           <li key={item.id}>
-                            {item.category.name}
+                            {itemName(item)}
+                            {itemName(item) !== item.category.name && (
+                              <span className="text-slate-500">
+                                {' '}
+                                ({item.category.name})
+                              </span>
+                            )}
                             {item.estimated_quantity
                               ? ` — ${formatQuantity(item.estimated_quantity, item.quantity_unit)}`
                               : ''}

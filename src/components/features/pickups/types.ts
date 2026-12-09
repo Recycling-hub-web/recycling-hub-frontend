@@ -58,9 +58,22 @@ type CollectionPointOption = {
 /** One material line on an Order — optional at Order creation (unlike
  * the old, now-removed public create, which required at least one),
  * added/corrected afterward via the Order's own PATCH. */
+/** The catalog item an order line names, with its guide prices — a hint
+ * for the evaluator, never the price itself. */
+type CatalogItemHint = {
+  id: string;
+  name: string;
+  price_working: string | null;
+  price_not_working: string | null;
+  price_unit: 'item' | 'kg';
+};
+
 type PickupRequestItem = {
   id: string;
   category: PickupCategory;
+  catalog_item?: CatalogItemHint | null;
+  /** What the item is when it isn't in the catalog ('' otherwise). */
+  other_description?: string;
   estimated_quantity: string | null;
   quantity_unit: string;
   collected_quantity: string | null;
@@ -348,6 +361,7 @@ export {
   PICKUP_STATUS_LABELS,
 };
 export type {
+  CatalogItemHint,
   CollectionPointOption,
   CollectionRequestDetails,
   CollectionRequestListItem,

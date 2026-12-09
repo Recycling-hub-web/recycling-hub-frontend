@@ -22,7 +22,7 @@ test.describe('Public blog', () => {
     await expect(link).toHaveAttribute('href', '/resources/blog');
   });
 
-  test('Blog and FAQ sit under the Resources menu, which is marked current on a post', async ({
+  test('Guides and Blog sit under the Resources menu, FAQ is its own link', async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
@@ -39,10 +39,11 @@ test.describe('Public blog', () => {
       'href',
       '/resources',
     );
-    await expect(menu.getByRole('link', { name: /^FAQ/ })).toHaveAttribute(
-      'href',
-      '/faq',
-    );
+    // FAQ is a top-level link now, not inside Resources.
+    await expect(menu.getByRole('link', { name: /^FAQ/ })).toHaveCount(0);
+    await expect(
+      nav.getByRole('link', { name: 'FAQ', exact: true }),
+    ).toHaveAttribute('href', '/faq');
     const blogItem = menu.getByRole('link', { name: /^Blog/ });
     await expect(blogItem).toHaveAttribute('aria-current', 'page');
     await blogItem.click();
@@ -60,7 +61,7 @@ test.describe('Public blog', () => {
       ),
     ).toBe(true);
     await expect(
-      page.locator('nav').first().getByRole('link', { name: 'Minta Kutipan' }),
+      page.locator('nav').first().getByRole('link', { name: 'Tempah Kutipan' }),
     ).toBeInViewport({ ratio: 1 });
   });
 

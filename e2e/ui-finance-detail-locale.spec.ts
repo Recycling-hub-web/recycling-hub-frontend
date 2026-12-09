@@ -169,41 +169,42 @@ test('activity presentation supports custom labels while preserving user text', 
 });
 
 for (const role of ['accounting', 'driver'])
-  test(`BM ${role} can follow the finance detail workflow with appropriate actions`, async ({
+  test(`${role} can follow the finance detail workflow with appropriate actions`, async ({
     page,
     context,
   }) => {
     const writes = await setup(page, context, role);
     await page.goto(`/${role}/finance`);
     await page
-      .getByRole('link', { name: 'Lihat rekod kewangan untuk Verified' })
+      .getByRole('link', { name: 'View finance record for Verified' })
       .click();
     await expect(page).toHaveURL(new RegExp(`/${role}/finance/record$`));
     await expect(
       page.getByRole('heading', { name: 'Verified', exact: true }),
     ).toBeVisible();
-    await expect(
-      page.getByText('Harga dipersetujui', { exact: true }),
-    ).toBeVisible();
+    await expect(page.getByText('Agreed price', { exact: true })).toBeVisible();
     await expect(page.getByText(/RM\s*1,250\.00/)).toHaveCount(3);
-    await expect(page.getByText('Paid', { exact: true })).toHaveCount(2);
-    await expect(
-      page.getByText(role === 'driver' ? 'Dibayar' : 'Menunggu semakan', {
-        exact: true,
-      }),
-    ).toBeVisible();
+    // Two stored "Paid" values, plus the driver's "Paid" status label
+    // (in English the label and the stored text are the same word).
+    await expect(page.getByText('Paid', { exact: true })).toHaveCount(
+      role === 'driver' ? 3 : 2,
+    );
+    if (role !== 'driver')
+      await expect(
+        page.getByText('Awaiting review', { exact: true }),
+      ).toBeVisible();
     await expect(page.getByText('Approved', { exact: true })).toBeVisible();
     await expect(
-      page.getByText('Bayaran direkodkan untuk semakan', { exact: true }),
+      page.getByText('Payment recorded for review', { exact: true }),
     ).toBeVisible();
     await expect(
-      page.getByRole('link', { name: 'Lihat bukti bayaran' }),
+      page.getByRole('link', { name: 'View payment proof' }),
     ).toHaveAttribute('href', 'https://example.test/proof');
     await expect(
-      page.getByRole('button', { name: 'Edit butiran bayaran', exact: true }),
+      page.getByRole('button', { name: 'Edit payout details', exact: true }),
     ).toHaveCount(0);
     await expect(
-      page.getByRole('button', { name: 'Semak & Bayar Balik', exact: true }),
+      page.getByRole('button', { name: 'Verify & Reimburse', exact: true }),
     ).toHaveCount(role === 'driver' ? 0 : 1);
     await page.setViewportSize({ width: 390, height: 844 });
     expect(
@@ -217,46 +218,39 @@ for (const role of ['accounting', 'driver'])
         path: 'audit-evidence/batch4-finance-details-bm-mobile.png',
         fullPage: true,
       });
-    await page.getByRole('button', { name: 'Menu', exact: true }).click();
-    await page
-      .getByRole('dialog')
-      .getByRole('button', { name: 'EN', exact: true })
-      .click();
-    await page
-      .getByRole('dialog')
-      .getByRole('button', { name: 'Close menu' })
-      .click();
     await expect(page.getByText('Agreed price', { exact: true })).toBeVisible();
     await page.getByRole('link', { name: 'Back to finance records' }).click();
     await expect(page).toHaveURL(new RegExp(`/${role}/finance$`));
     expect(writes).toEqual([]);
   });
 
-test('BM administrator payout editing preserves account values and leading zeros', async ({
+test('administrator payout editing preserves account values and leading zeros', async ({
   page,
   context,
 }) => {
   const writes = await setup(page, context, 'super_admin');
   await page.goto('/super-admin/finance/record');
-  await page.getByRole('button', { name: 'Sejarah bank', exact: true }).click();
+  await page.getByRole('button', { name: 'Bank history', exact: true }).click();
   let dialog = page.getByRole('dialog');
-  await expect(dialog.getByText('Nombor akaun', { exact: true })).toBeVisible();
   await expect(
-    dialog.getByText('Sebelum: 00001234', { exact: true }),
+    dialog.getByText('Account number', { exact: true }),
   ).toBeVisible();
-  await dialog.getByRole('button', { name: 'Tutup dialog' }).click();
+  await expect(
+    dialog.getByText('Previous: 00001234', { exact: true }),
+  ).toBeVisible();
+  await dialog.getByRole('button', { name: 'Close dialog' }).click();
   await expect(dialog).toBeHidden();
   await page
-    .getByRole('button', { name: 'Edit butiran bayaran', exact: true })
+    .getByRole('button', { name: 'Edit payout details', exact: true })
     .click();
   dialog = page.getByRole('dialog');
-  await dialog.getByLabel('Nombor akaun').fill('0000987654');
-  await expect(dialog.getByLabel('Nama pemegang akaun')).toHaveValue('Paid');
+  await dialog.getByLabel('Account number').fill('0000987654');
+  await expect(dialog.getByLabel('Account holder name')).toHaveValue('Paid');
   await expect(
     dialog.getByRole('combobox', { name: 'Bank *', exact: true }),
   ).toHaveValue('bank-1');
   await dialog
-    .getByRole('button', { name: 'Simpan butiran', exact: true })
+    .getByRole('button', { name: 'Save details', exact: true })
     .click();
   await expect(dialog).toBeHidden();
   expect(writes).toHaveLength(1);
@@ -268,7 +262,7 @@ test('BM administrator payout editing preserves account values and leading zeros
   });
 });
 
-test('finance detail errors offer a localized retry and recover', async ({
+test('finance detail errors offer a retry and recover', async ({
   page,
   context,
 }) => {
@@ -277,15 +271,15 @@ test('finance detail errors offer a localized retry and recover', async ({
   await expect(
     page
       .getByRole('alert')
-      .filter({ hasText: 'Tidak dapat memuatkan rekod kewangan ini.' }),
+      .filter({ hasText: 'Could not load this finance record.' }),
   ).toBeVisible();
-  await page.getByRole('button', { name: 'Cuba lagi', exact: true }).click();
+  await page.getByRole('button', { name: 'Retry', exact: true }).click();
   await expect(
     page.getByRole('heading', { name: 'Verified', exact: true }),
   ).toBeVisible();
 });
 
-test('payout bank loading failure has a localized retry without clearing entered values', async ({
+test('payout bank loading failure has a retry without clearing entered values', async ({
   page,
   context,
 }) => {
@@ -301,24 +295,24 @@ test('payout bank loading failure has a localized retry without clearing entered
   });
   await page.goto('/super-admin/finance/record');
   await page
-    .getByRole('button', { name: 'Edit butiran bayaran', exact: true })
+    .getByRole('button', { name: 'Edit payout details', exact: true })
     .click();
   const dialog = page.getByRole('dialog');
   await expect(dialog.getByRole('alert')).toContainText(
-    'Tidak dapat memuatkan bank. Sila cuba lagi.',
+    'Could not load banks. Please try again.',
   );
-  await dialog.getByLabel('Nombor akaun').fill('0000123456');
-  await dialog.getByRole('button', { name: 'Cuba lagi', exact: true }).click();
+  await dialog.getByLabel('Account number').fill('0000123456');
+  await dialog.getByRole('button', { name: 'Retry', exact: true }).click();
   await expect(
     dialog.getByRole('combobox', { name: 'Bank *', exact: true }),
   ).toBeEnabled();
-  await expect(dialog.getByLabel('Nombor akaun')).toHaveValue('0000123456');
-  await dialog.getByLabel('Nama pemegang akaun').fill('');
+  await expect(dialog.getByLabel('Account number')).toHaveValue('0000123456');
+  await dialog.getByLabel('Account holder name').fill('');
   await dialog
-    .getByRole('button', { name: 'Simpan butiran', exact: true })
+    .getByRole('button', { name: 'Save details', exact: true })
     .click();
   await expect(dialog.getByRole('alert')).toContainText(
-    'Medan ini diperlukan.',
+    'This field is required.',
   );
   expect(writes).toEqual([]);
   await expect(dialog).toHaveAttribute('data-shown', 'true');

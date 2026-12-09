@@ -11,11 +11,7 @@ const FinalCTA = () => {
   return (
     <section className="bg-white py-20 md:py-28">
       <div className="mx-auto max-w-7xl px-5 text-center md:px-8">
-        <SectionHeading
-          eyebrow={content.eyebrow}
-          headline={content.headline}
-          subtext={content.subtext}
-        />
+        <SectionHeading headline={content.headline} subtext={content.subtext} />
 
         <FadeIn delay={0.5}>
           <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">

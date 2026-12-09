@@ -15,7 +15,6 @@ const FaqPage: NextPageWithLayout = () => {
       <Meta {...seo.faq} />
       <PublicSeoSchema page="faq" />
       <ReusableHero
-        eyebrow={faqPage.eyebrow}
         headline={faqPage.headline}
         headlineAccent={faqPage.headlineAccent}
         description={faqPage.subtext}

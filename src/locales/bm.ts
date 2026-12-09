@@ -54,11 +54,11 @@ const bm: Dictionary = {
     serviceGroupMain: 'Kutipan & kitar semula',
     serviceGroupSupport: 'Sokongan perniagaan',
     home: 'Laman Utama',
-    pricing: 'Harga',
+    acceptedDevices: 'Peranti Diterima',
     about: 'Tentang Kami',
     contact: 'Hubungi Kami',
     whatsapp: 'WhatsApp Kami',
-    requestPickup: 'Minta Kutipan',
+    requestPickup: 'Tempah Kutipan',
     services: 'Perkhidmatan',
     solutions: 'Penyelesaian',
     resources: 'Sumber',
@@ -96,9 +96,10 @@ const bm: Dictionary = {
       { label: 'Kitar Semula & Dapat Bayaran', href: '/request-pickup' },
       {
         label: 'Pengumpulan Pukal & Perusahaan',
-        href: '/services/bulk-industrial-collection',
+        href: '/services#bulk-industrial-collection',
       },
       { label: 'Cara Ia Berfungsi', href: '/#how-it-works' },
+      { label: 'Peranti Diterima', href: '/devices' },
     ],
     company: [
       { label: 'Tentang Kami', href: '/about' },
@@ -1457,6 +1458,128 @@ const bm: Dictionary = {
     },
   },
 
+  devicesPage: {
+    meta: {
+      title:
+        'Apa yang kami kutip | Kitar semula elektronik & perkakas elektrik | Recycling Hub',
+      description:
+        'Elektronik dan perkakas elektrik yang kami kutip, dengan harga panduan. Kutipan rumah percuma di Lembah Klang untuk 3+ barang, kutipan perniagaan di seluruh Malaysia, bayaran serta-merta DuitNow.',
+    },
+    breadcrumbHome: 'Laman Utama',
+    breadcrumb: 'Apa yang kami kutip',
+    hero: {
+      eyebrow: 'Apa yang kami kutip',
+      headline: 'Kitar semula elektronik dan perkakas elektrik lama anda',
+      description:
+        'Telefon, komputer, peralatan pejabat, paparan, storan dan perkakas rumah kecil — berfungsi atau tidak.',
+      points: [
+        'Rumah di Lembah Klang',
+        'Perniagaan di seluruh Malaysia',
+        'Bayaran serta-merta melalui DuitNow',
+      ],
+      primary: 'Tempah kutipan percuma',
+      secondary: 'Dapatkan sebut harga perniagaan',
+    },
+    catalog: {
+      eyebrow: 'Harga panduan',
+      heading: 'Elektronik dan perkakas elektrik yang kami kutip',
+      subtext: 'Pilih kategori untuk melihat barang dan bayaran kami.',
+      tabsLabel: 'Kategori',
+      upTo: 'Sehingga {price}',
+      working: '(berfungsi)',
+      notWorking: '(tidak berfungsi)',
+      getQuote: 'Dapatkan sebut harga',
+      finalPrice: 'Harga akhir disahkan selepas kami memeriksa barang.',
+      notSure: 'Tidak pasti?',
+      whatsapp: 'Hantar gambar kepada kami melalui WhatsApp',
+      emptyTitle: 'Senarai kami akan datang',
+      emptyDescription:
+        'Hantar gambar melalui WhatsApp dan kami akan beritahu jika kami mengutipnya.',
+    },
+    audiences: {
+      heading: 'Untuk rumah dan perniagaan',
+      homes: {
+        title: 'Rumah',
+        points: [
+          'Kutipan percuma di Lembah Klang',
+          'Minimum 3 barang — boleh campur',
+          'Bayaran serta-merta melalui DuitNow',
+        ],
+      },
+      businesses: {
+        title: 'Perniagaan',
+        points: [
+          'Kutipan di mana-mana di Malaysia',
+          'Harga berdasarkan sebut harga',
+          'Pemusnahan data dan rekod',
+        ],
+      },
+    },
+    dataSafe: {
+      heading: 'Data anda selamat',
+      cards: [
+        {
+          title: 'Dipadam atau dimusnahkan',
+          body: 'Storan dalam elektronik anda dipadam atau dimusnahkan secara fizikal sebelum dikitar semula.',
+        },
+        {
+          title: 'Berdaftar dengan DOE',
+          body: 'Barang anda dikitar semula melalui saluran berdaftar DOE, bukan dijual semula begitu sahaja.',
+        },
+        {
+          title: 'Rekod untuk perniagaan',
+          body: 'Perniagaan menerima rekod kutipan dan sijil pemusnahan data.',
+        },
+      ],
+    },
+    howItWorks: {
+      heading: 'Cara ia berfungsi',
+      steps: [
+        {
+          title: 'Tempah kutipan',
+          body: 'Dalam talian atau melalui WhatsApp. Beritahu kami apa yang anda ada.',
+        },
+        {
+          title: 'Kami kutip dan periksa',
+          body: 'Kami datang kepada anda, memeriksa setiap barang dan mengesahkan harga.',
+        },
+        {
+          title: 'Terima bayaran',
+          body: 'Dibayar serta-merta melalui DuitNow semasa kutipan.',
+        },
+      ],
+    },
+    faq: {
+      heading: 'Soalan',
+      items: [
+        {
+          question: 'Adakah anda menerima elektronik yang tidak berfungsi?',
+          answer:
+            'Ya. Elektronik dan perkakas elektrik lama, rosak dan tidak berfungsi masih bernilai untuk dikitar semula, dan yang berfungsi boleh mendapat lebih.',
+        },
+        {
+          question: 'Bagaimana harga ditentukan?',
+          answer:
+            'Harga yang ditunjukkan ialah bayaran maksimum. Kami mengesahkan harga akhir selepas memeriksa setiap barang, berdasarkan keadaan dan modelnya.',
+        },
+        {
+          question: 'Adakah kutipan rumah percuma?',
+          answer:
+            'Ya, untuk rumah di Lembah Klang dengan 3 barang atau lebih. Anda boleh mencampurkan barang daripada kategori berbeza.',
+        },
+        {
+          question: 'Apa yang berlaku kepada data dalam peranti saya?',
+          answer:
+            'Storan dipadam atau dimusnahkan secara fizikal sebelum dikitar semula. Perniagaan boleh mendapatkan sijil pemusnahan data.',
+        },
+      ],
+    },
+    cta: {
+      heading: 'Sedia untuk kitar semula?',
+      subtext:
+        'Tempah kutipan percuma, atau dapatkan sebut harga untuk perniagaan anda.',
+    },
+  },
   faqPage: {
     eyebrow: 'Soalan Lazim',
     headline: 'Soalan lazim kitar semula e-waste',

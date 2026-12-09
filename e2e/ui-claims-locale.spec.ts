@@ -70,6 +70,12 @@ async function setup(
     writes: [] as { path: string; body: Record<string, unknown> }[],
     uploads: 0,
     requests: [] as URL[],
+    // With the fail options, the endpoint fails until the test clears
+    // this — not just the first call, since dev mode fetches twice.
+    failing: {
+      vehicle: options.vehicle === 'fail',
+      list: !!options.failList,
+    },
   };
   let claims = [
     { ...baseClaim },
@@ -80,8 +86,6 @@ async function setup(
       driver: { id: 'driver-2', full_name: 'Other Driver' },
     },
   ];
-  let vehicleAttempts = 0;
-  let listAttempts = 0;
   await page.route('https://mock-storage.example/**', async (route) => {
     await options.storageGate;
     return route.fulfill({ status: 200 });
@@ -116,13 +120,12 @@ async function setup(
       });
     }
     if (path.endsWith('/claims/vehicles/mine/')) {
-      vehicleAttempts += 1;
       if (options.vehicle === 'missing')
         return route.fulfill({
           status: 404,
           json: { detail: 'No vehicle is assigned to you.' },
         });
-      if (options.vehicle === 'fail' && vehicleAttempts === 1)
+      if (state.failing.vehicle)
         return route.fulfill({
           status: 503,
           json: { detail: 'Could not load your assigned vehicle.' },
@@ -138,8 +141,7 @@ async function setup(
     }
     if (path.endsWith('/claims/') && route.request().method() === 'GET') {
       state.requests.push(url);
-      listAttempts += 1;
-      if (options.failList && listAttempts === 1)
+      if (state.failing.list)
         return route.fulfill({
           status: 503,
           json: { detail: 'Could not load claims.' },
@@ -194,36 +196,36 @@ async function setup(
 }
 
 for (const role of ['driver', 'staff'])
-  test(`BM ${role} claims stay keyboard accessible and read-only`, async ({
+  test(`${role} claims stay keyboard accessible and read-only`, async ({
     page,
     context,
   }) => {
     const state = await setup(page, context, role);
     await page.goto(`/${role}/claims`);
     await expect(
-      page.getByRole('heading', { name: 'Tuntutan Perbelanjaan', exact: true }),
+      page.getByRole('heading', { name: 'Expense Claims', exact: true }),
     ).toBeVisible();
     await expect(page.getByRole('checkbox')).toHaveCount(0);
     await expect(
-      page.getByRole('link', { name: 'Tuntutan baharu', exact: true }),
+      page.getByRole('link', { name: 'New claim', exact: true }),
     ).toHaveCount(role === 'driver' ? 1 : 0);
     const link = page
-      .getByRole('link', { name: 'Lihat tuntutan untuk Paid', exact: true })
+      .getByRole('link', { name: 'View claim for Paid', exact: true })
       .first();
     await link.focus();
     await page.keyboard.press('Enter');
     await expect(page).toHaveURL(new RegExp(`/${role}/claims/claim-1$`));
     await expect(
       page.getByRole('heading', {
-        name: 'Paid — tuntutan Peralatan',
+        name: 'Paid — Tool claim',
         exact: true,
       }),
     ).toBeVisible();
     await expect(
-      page.getByRole('button', { name: 'Tindakan', exact: true }),
+      page.getByRole('button', { name: 'Actions', exact: true }),
     ).toHaveCount(0);
     await expect(
-      page.getByRole('link', { name: 'Lihat resit', exact: true }),
+      page.getByRole('link', { name: 'View receipt', exact: true }),
     ).toHaveAttribute('href', 'https://example.test/receipt.pdf');
     await expect(
       page.locator('img[src="https://example.test/receipt.pdf"]'),
@@ -241,21 +243,17 @@ test('driver receipt validation focuses the picker, supports PDFs and blocks sub
   });
   const state = await setup(page, context, 'driver', { storageGate: gate });
   await page.goto('/driver/claims/new');
-  await page.getByLabel('Kategori').selectOption('tool');
-  await page.getByLabel('Jumlah dituntut').fill('75.20');
-  await page.getByRole('button', { name: 'EN', exact: true }).click();
+  await page.getByLabel('Category').selectOption('tool');
+  await page.getByLabel('Amount claimed').fill('75.20');
   await expect(page.getByLabel('Amount claimed')).toHaveValue('75.20');
-  await page.getByRole('button', { name: 'BM', exact: true }).click();
-  await page
-    .getByRole('button', { name: 'Hantar tuntutan', exact: true })
-    .click();
+  await page.getByRole('button', { name: 'Submit claim', exact: true }).click();
   await page
     .getByRole('button', {
-      name: 'Muat naik resit untuk tuntutan RM50 atau lebih.',
+      name: 'Upload a receipt for claims of RM50 or more.',
       exact: true,
     })
     .click();
-  const receipt = page.getByLabel('Resit', { exact: true });
+  const receipt = page.getByLabel('Receipt', { exact: true });
   await expect(receipt).toBeFocused();
   await expect(receipt).toHaveAttribute('aria-invalid', 'true');
   await receipt.setInputFiles({
@@ -267,30 +265,28 @@ test('driver receipt validation focuses the picker, supports PDFs and blocks sub
   try {
     await receipt.setInputFiles(pdf);
     await expect(
-      page.getByRole('button', { name: 'Hantar tuntutan', exact: true }),
+      page.getByRole('button', { name: 'Submit claim', exact: true }),
     ).toBeDisabled();
-    await expect(page.getByLabel('Kategori')).toBeDisabled();
+    await expect(page.getByLabel('Category')).toBeDisabled();
     expect(state.writes).toEqual([]);
   } finally {
     release();
   }
   await expect(
-    page.getByRole('button', { name: 'Hantar tuntutan', exact: true }),
+    page.getByRole('button', { name: 'Submit claim', exact: true }),
   ).toBeEnabled();
   await page
-    .getByRole('button', { name: 'Tutup pemberitahuan', exact: true })
+    .getByRole('button', { name: 'Dismiss notification', exact: true })
     .click();
   await page
-    .getByRole('heading', { name: 'Tuntutan perbelanjaan baharu', exact: true })
+    .getByRole('heading', { name: 'New expense claim', exact: true })
     .scrollIntoViewIfNeeded();
   await page.screenshot({
     path: 'audit-evidence/batch6-claim-form-bm.png',
     fullPage: true,
     animations: 'disabled',
   });
-  await page
-    .getByRole('button', { name: 'Hantar tuntutan', exact: true })
-    .click();
+  await page.getByRole('button', { name: 'Submit claim', exact: true }).click();
   await expect(page).toHaveURL(/\/driver\/claims\/claim-1$/);
   expect(state.writes).toHaveLength(1);
   expect(state.writes[0]?.body).toMatchObject({
@@ -307,17 +303,17 @@ for (const mode of ['missing', 'fleet'] as const)
   }) => {
     const state = await setup(page, context, 'driver', { vehicle: mode });
     await page.goto('/driver/claims/new');
-    await page.getByLabel('Kategori').selectOption('petrol');
+    await page.getByLabel('Category').selectOption('petrol');
     await expect(
       page.getByText(
         mode === 'missing'
-          ? 'Tiada kenderaan ditugaskan kepada anda — hubungi pentadbir sebelum menghantar tuntutan petrol.'
-          : 'Bayaran balik kenderaan kad fleet diuruskan terus — tuntutan tidak diperlukan.',
+          ? 'No vehicle is assigned to you — contact an admin before submitting a petrol claim.'
+          : 'Fleet card vehicles are reimbursed directly — no claim needed.',
         { exact: true },
       ),
     ).toBeVisible();
     await expect(
-      page.getByRole('button', { name: 'Hantar tuntutan', exact: true }),
+      page.getByRole('button', { name: 'Submit claim', exact: true }),
     ).toBeDisabled();
     expect(state.writes).toEqual([]);
   });
@@ -326,20 +322,18 @@ test('petrol vehicle lookup retries without clearing the selected category', asy
   page,
   context,
 }) => {
-  await setup(page, context, 'driver', { vehicle: 'fail' });
+  const state = await setup(page, context, 'driver', { vehicle: 'fail' });
   await page.goto('/driver/claims/new');
-  await page.getByLabel('Kategori').selectOption('petrol');
+  await page.getByLabel('Category').selectOption('petrol');
   await expect(
-    page.getByText(
-      'Tidak dapat memuatkan kenderaan yang ditugaskan kepada anda.',
-      { exact: true },
-    ),
+    page.getByText('Could not load your assigned vehicle.', { exact: true }),
   ).toBeVisible();
-  await page.getByRole('button', { name: 'Cuba lagi', exact: true }).click();
+  state.failing.vehicle = false;
+  await page.getByRole('button', { name: 'Retry', exact: true }).click();
   await expect(
-    page.getByText('Kenderaan anda: ABC 0123', { exact: true }),
+    page.getByText('Your vehicle: ABC 0123', { exact: true }),
   ).toBeVisible();
-  await expect(page.getByLabel('Kategori')).toHaveValue('petrol');
+  await expect(page.getByLabel('Category')).toHaveValue('petrol');
 });
 
 for (const mode of ['approve', 'reject'])
@@ -349,43 +343,43 @@ for (const mode of ['approve', 'reject'])
   }) => {
     const state = await setup(page, context);
     await page.goto('/accounting/claims/claim-1');
-    await page.getByRole('button', { name: 'Tindakan', exact: true }).click();
+    await page.getByRole('button', { name: 'Actions', exact: true }).click();
     await page
       .getByRole('menuitem', {
-        name: mode === 'approve' ? 'Luluskan & tandakan dibayar' : 'Tolak',
+        name: mode === 'approve' ? 'Approve & mark as paid' : 'Reject',
         exact: true,
       })
       .click();
     const dialog = page.getByRole('dialog');
     const submit = dialog.getByRole('button', {
-      name: mode === 'approve' ? 'Luluskan & tandakan dibayar' : 'Tolak',
+      name: mode === 'approve' ? 'Approve & mark as paid' : 'Reject',
       exact: true,
     });
     await submit.click();
     expect(state.writes).toEqual([]);
     if (mode === 'approve') {
-      await expect(
-        dialog.getByText(
-          'Muat naik bukti bayaran sebelum meluluskan dan menandakan tuntutan ini sebagai dibayar.',
-          { exact: true },
-        ),
-      ).toBeVisible();
+      // A payment reference is required; the proof is optional, but
+      // attach one to check it is sent.
+      await expect(dialog.getByRole('alert')).toContainText(
+        'Payment reference:',
+      );
+      await dialog.getByLabel('Payment reference').fill('DN-12345');
       await dialog
-        .getByLabel('Bukti bayaran', { exact: true })
+        .getByLabel('Payment proof (optional)', { exact: true })
         .setInputFiles(pdf);
       await expect(
-        dialog.getByRole('button', { name: 'Buang', exact: true }),
+        dialog.getByRole('button', { name: 'Remove', exact: true }),
       ).toBeVisible();
     } else {
       await expect(dialog.getByRole('alert')).toBeVisible();
-      await dialog.getByLabel('Sebab penolakan').fill('Paid');
+      await dialog.getByLabel('Rejection reason').fill('Paid');
     }
     await submit.click();
     await expect(dialog).toBeHidden();
     expect(state.writes).toHaveLength(1);
     expect(state.writes[0]?.body).toMatchObject(
       mode === 'approve'
-        ? { payment_proof: 'mock/receipt.pdf' }
+        ? { payment_proof: 'mock/receipt.pdf', payment_reference: 'DN-12345' }
         : { rejection_reason: 'Paid' },
     );
   });
@@ -404,25 +398,28 @@ test('bulk payment limits selection to one driver and keeps exact totals and pro
   ).toBeDisabled();
   await page
     .getByRole('checkbox', {
-      name: 'Pilih tuntutan pemandu ini yang menunggu pada halaman ini',
+      name: "Select this driver's pending claims on this page",
       exact: true,
     })
     .check();
   await page
-    .getByRole('button', { name: 'Bayar tuntutan dipilih', exact: true })
+    .getByRole('button', { name: 'Pay selected claims', exact: true })
     .click();
   const dialog = page.getByRole('dialog');
   await expect(dialog.getByText(/RM\s*100\.00/)).toBeVisible();
   await dialog
-    .getByRole('button', { name: 'Sahkan bayaran', exact: true })
+    .getByRole('button', { name: 'Confirm payment', exact: true })
     .click();
   expect(state.writes).toEqual([]);
+  // A payment reference is required; the proof is optional, but attach
+  // one to check it is sent.
+  await expect(dialog.getByRole('alert')).toContainText('Payment reference:');
+  await dialog.getByLabel('Payment reference').fill('DN-67890');
+  await dialog
+    .getByLabel('Payment proof (optional)', { exact: true })
+    .setInputFiles(pdf);
   await expect(
-    dialog.getByText('Muat naik bukti bayaran gabungan.', { exact: true }),
-  ).toBeVisible();
-  await dialog.getByLabel('Bukti bayaran', { exact: true }).setInputFiles(pdf);
-  await expect(
-    dialog.getByRole('button', { name: 'Buang', exact: true }),
+    dialog.getByRole('button', { name: 'Remove', exact: true }),
   ).toBeVisible();
   await expect(dialog).toHaveAttribute('data-shown', 'true');
   await page.setViewportSize({ width: 390, height: 844 });
@@ -437,29 +434,32 @@ test('bulk payment limits selection to one driver and keeps exact totals and pro
     animations: 'disabled',
   });
   await dialog
-    .getByRole('button', { name: 'Sahkan bayaran', exact: true })
+    .getByRole('button', { name: 'Confirm payment', exact: true })
     .click();
   await expect(dialog).toBeHidden();
   expect(state.writes[0]?.body).toEqual({
     claim_ids: ['claim-1', 'claim-2'],
     driver: 'driver-1',
     total_amount: '100.00',
+    payment_reference: 'DN-67890',
     payment_proof: 'mock/receipt.pdf',
+    confirm_duplicate_reference: false,
   });
 });
 
-test('claims list failures retry into a localized empty state', async ({
+test('claims list failures retry into the empty state', async ({
   page,
   context,
 }) => {
-  await setup(page, context, 'accounting', { failList: true });
+  const state = await setup(page, context, 'accounting', { failList: true });
   await page.goto('/accounting/claims');
   await expect(
-    page.getByText('Tidak dapat memuatkan tuntutan.', { exact: true }),
+    page.getByText('Could not load claims.', { exact: true }),
   ).toBeVisible();
-  await page.getByRole('button', { name: 'Cuba lagi', exact: true }).click();
+  state.failing.list = false;
+  await page.getByRole('button', { name: 'Retry', exact: true }).click();
   await expect(
-    page.getByText('Belum ada tuntutan perbelanjaan', { exact: true }),
+    page.getByText('No expense claims yet', { exact: true }),
   ).toBeVisible();
 });
 
@@ -470,22 +470,22 @@ test('administrator retains claim review controls without driver-only creation',
   const state = await setup(page, context, 'super_admin');
   await page.goto('/super-admin/claims');
   await expect(
-    page.getByRole('link', { name: 'Tuntutan baharu', exact: true }),
+    page.getByRole('link', { name: 'New claim', exact: true }),
   ).toHaveCount(0);
   await expect(page.getByRole('checkbox')).toHaveCount(4);
   await page
-    .getByRole('link', { name: 'Lihat tuntutan untuk Paid', exact: true })
+    .getByRole('link', { name: 'View claim for Paid', exact: true })
     .first()
     .click();
-  await page.getByRole('button', { name: 'Tindakan', exact: true }).click();
+  await page.getByRole('button', { name: 'Actions', exact: true }).click();
   await expect(
     page.getByRole('menuitem', {
-      name: 'Luluskan & tandakan dibayar',
+      name: 'Approve & mark as paid',
       exact: true,
     }),
   ).toBeVisible();
   await expect(
-    page.getByRole('menuitem', { name: 'Tolak', exact: true }),
+    page.getByRole('menuitem', { name: 'Reject', exact: true }),
   ).toBeVisible();
   expect(state.writes).toEqual([]);
 });

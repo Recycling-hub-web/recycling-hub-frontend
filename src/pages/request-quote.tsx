@@ -72,7 +72,6 @@ const RequestQuotePage: NextPageWithLayout = () => {
       <PublicSeoSchema page="quote" />
 
       <ReusableHero
-        eyebrow={content.hero.eyebrow}
         headline={content.hero.headline}
         headlineAccent={content.hero.headlineAccent}
         description={content.hero.description}

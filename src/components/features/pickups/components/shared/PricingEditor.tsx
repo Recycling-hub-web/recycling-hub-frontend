@@ -11,6 +11,8 @@ type PriceLine = {
   label: string;
   /** Secondary text, e.g. "10 kg". */
   detail?: string;
+  /** A guide, e.g. the catalog price — shown, never applied. */
+  hint?: string;
   /** data-field for the line's price input (e2e hooks). */
   dataField: string;
 };
@@ -103,6 +105,11 @@ const PricingEditor = ({
                 </p>
                 {line.detail && (
                   <p className="text-xs text-slate-500">{line.detail}</p>
+                )}
+                {line.hint && (
+                  <p className="text-xs font-medium text-brand-700">
+                    {line.hint}
+                  </p>
                 )}
               </div>
               {perItem && (

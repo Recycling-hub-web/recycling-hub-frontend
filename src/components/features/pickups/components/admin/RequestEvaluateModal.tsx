@@ -14,6 +14,7 @@ import { Modal } from '../../../../ui/modal/Modal';
 import { useEvaluateWholeRequest } from '../../hooks';
 import type { PickupRequestItem, PickupStatus } from '../../types';
 import { formatQuantity } from '../../units';
+import { catalogGuide, itemName } from '../../utils/catalogItems';
 import { isValidPrice, PricingEditor } from '../shared/PricingEditor';
 
 /** The bits of an order this modal needs — both the list and details
@@ -180,15 +181,17 @@ const RequestEvaluateModal = ({
         <PricingEditor
           lines={lines.map(({ order, item }) => ({
             key: item.id,
-            label: item.category.name,
+            label: itemName(item),
             detail: [
               covered.length > 1 ? order.code : '',
+              itemName(item) !== item.category.name ? item.category.name : '',
               item.estimated_quantity
                 ? formatQuantity(item.estimated_quantity, item.quantity_unit)
                 : '',
             ]
               .filter(Boolean)
               .join(' · '),
+            hint: catalogGuide(item.catalog_item),
             dataField: `item-price-${item.id}`,
           }))}
           itemized={itemized}

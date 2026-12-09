@@ -1,7 +1,7 @@
 import Head from 'next/head';
 import { useRouter } from 'next/router';
 
-import { BRAND, SERVICES, type ServiceSlug } from '../../constants/content';
+import { BRAND, SERVICES } from '../../constants/content';
 import { useDictionary } from '../../hooks/useDictionary';
 
 const SITE_URL = `https://${BRAND.website}`;
@@ -25,17 +25,14 @@ const PATHS = {
 
 type PublicSeoSchemaProps = {
   page: keyof typeof PATHS;
-  serviceSlug?: ServiceSlug;
 };
 
-const PublicSeoSchema = ({ page, serviceSlug }: PublicSeoSchemaProps) => {
+const PublicSeoSchema = ({ page }: PublicSeoSchemaProps) => {
   const { locale } = useRouter();
   const { seo, nav, footer, services, faqPage } = useDictionary();
   const localizedUrl = (path: string) =>
     `${SITE_URL}${locale === 'bm' ? '/bm' : ''}${path === '/' && locale === 'bm' ? '' : path}`;
-  const url = localizedUrl(
-    serviceSlug ? `/services/${serviceSlug}` : PATHS[page],
-  );
+  const url = localizedUrl(PATHS[page]);
   const businessId = `${SITE_URL}/#business`;
   const graph: Record<string, unknown>[] = [];
 
@@ -73,36 +70,15 @@ const PublicSeoSchema = ({ page, serviceSlug }: PublicSeoSchemaProps) => {
         {
           '@type': 'ListItem',
           position: 2,
-          name: serviceSlug ? nav.services : seo[page].title.split(' | ')[0],
-          item: serviceSlug ? localizedUrl('/services') : url,
+          name: seo[page].title.split(' | ')[0],
+          item: url,
         },
-        ...(serviceSlug
-          ? [
-              {
-                '@type': 'ListItem',
-                position: 3,
-                name: services.cards[serviceSlug].title,
-                item: url,
-              },
-            ]
-          : []),
       ],
     });
   }
 
-  if (page === 'services' && serviceSlug) {
-    graph.push({
-      '@type': 'Service',
-      '@id': `${url}#service`,
-      url,
-      name: services.cards[serviceSlug].title,
-      description: services.detail[serviceSlug].description,
-      provider: { '@id': businessId },
-      areaServed: { '@type': 'Place', name: 'Klang Valley' },
-    });
-  }
-
-  if (page === 'services' && !serviceSlug) {
+  // Every service is a section of /services (anchored by slug).
+  if (page === 'services') {
     graph.push({
       '@type': 'ItemList',
       '@id': `${url}#services`,
@@ -111,10 +87,10 @@ const PublicSeoSchema = ({ page, serviceSlug }: PublicSeoSchemaProps) => {
         position: index + 1,
         item: {
           '@type': 'Service',
-          '@id': `${localizedUrl(`/services/${slug}`)}#service`,
+          '@id': `${url}#${slug}`,
           name: services.cards[slug].title,
           description: services.cards[slug].summary,
-          url: localizedUrl(`/services/${slug}`),
+          url: `${url}#${slug}`,
           provider: { '@id': businessId },
           areaServed: { '@type': 'Place', name: 'Klang Valley' },
         },

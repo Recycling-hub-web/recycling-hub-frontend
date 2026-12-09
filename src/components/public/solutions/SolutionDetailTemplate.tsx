@@ -20,7 +20,7 @@ type SolutionDetailTemplateProps = {
 };
 
 const SolutionDetailTemplate = ({ slug }: SolutionDetailTemplateProps) => {
-  const { nav, solutions: dictSolutions } = useDictionary();
+  const { solutions: dictSolutions } = useDictionary();
   const structural = SOLUTION_DETAILS[slug];
   const { title } = dictSolutions.cards[slug];
   const details = dictSolutions.detail[slug];
@@ -28,11 +28,7 @@ const SolutionDetailTemplate = ({ slug }: SolutionDetailTemplateProps) => {
   return (
     <>
       <SolutionBreadcrumbs slug={slug} />
-      <ReusableHero
-        eyebrow={nav.solutions}
-        headline={title}
-        description={details.framing}
-      />
+      <ReusableHero headline={title} description={details.framing} />
 
       {/* Why this segment chooses Recycling Hub */}
       <section className="bg-white pb-16 md:pb-20">
@@ -72,7 +68,7 @@ const SolutionDetailTemplate = ({ slug }: SolutionDetailTemplateProps) => {
             {dictSolutions.relatedServiceHeading}
           </h2>
           <Link
-            href={`/services/${details.serviceSlug}`}
+            href={`/services#${details.serviceSlug}`}
             className="mt-4 inline-flex min-h-11 items-center font-semibold text-brand-700 underline underline-offset-4"
           >
             {details.serviceLabel}

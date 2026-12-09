@@ -20,7 +20,6 @@ const AboutPage: NextPageWithLayout = () => {
     <>
       <Meta title={meta.title} description={meta.description} />
       <ReusableHero
-        eyebrow={hero.eyebrow}
         headline={hero.headline}
         headlineAccent={hero.headlineAccent}
         description={hero.description}

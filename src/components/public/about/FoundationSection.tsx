@@ -54,10 +54,7 @@ const FoundationSection = () => {
           transition={{ duration: 0.5, ease }}
           className="mb-20 text-center"
         >
-          <p className="text-xs font-semibold uppercase tracking-widest text-slate-600">
-            {foundation.eyebrow}
-          </p>
-          <h2 className="mt-3 font-montserrat text-4xl font-bold tracking-tight text-neutral-950 md:text-5xl">
+          <h2 className="font-montserrat text-4xl font-bold tracking-tight text-neutral-950 md:text-5xl">
             {foundation.heading}
           </h2>
         </motion.div>
