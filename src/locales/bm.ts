@@ -749,6 +749,53 @@ const bm: Dictionary = {
     },
 
     page: {
+      heroImageAlt:
+        'Elektronik dan perkakas elektrik lama menunggu untuk dikitar semula',
+      servicesHeading: 'Pilih perkhidmatan e-sisa yang sesuai untuk anda',
+      servicesIntro:
+        'Untuk mengosongkan rumah, menukar peralatan pejabat atau menamatkan penggunaan peralatan yang menyimpan data.',
+      dataSafe: {
+        heading: 'Kitar semula peranti. Data kekal peribadi.',
+        description:
+          'Storan dalam elektronik anda diuruskan sebelum apa-apa dikitar semula.',
+        imageAlt: 'Papan litar daripada komputer yang dikitar semula',
+        cards: [
+          {
+            title: 'Pemadaman data selamat',
+            body: 'Pemacu dan storan dipadam sebelum peralatan dikitar semula.',
+          },
+          {
+            title: 'Pemusnahan fizikal',
+            body: 'Storan yang tidak boleh dipadam, atau yang anda mahu dimusnahkan, dimusnahkan secara fizikal.',
+          },
+          {
+            title: 'Sijil pemusnahan',
+            body: 'Perniagaan menerima sijil pemusnahan data dan rekod kutipan.',
+          },
+        ],
+      },
+      areas: {
+        heading: 'Di mana kami mengutip',
+        description:
+          'Tempah dalam talian atau melalui WhatsApp dan kongsi alamat anda supaya kami boleh mengesahkan akses dan masa.',
+        regions: [
+          {
+            title: 'Lembah Klang',
+            subtitle: 'Rumah dan perniagaan',
+            places:
+              'Kuala Lumpur · Petaling Jaya · Shah Alam · Subang Jaya · Klang · Puchong · Cheras · Cyberjaya · Putrajaya',
+          },
+          {
+            title: 'Seluruh Malaysia',
+            subtitle: 'Perniagaan',
+            places:
+              'Kutipan di mana-mana di Malaysia, dengan sebut harga berdasarkan peralatan dan jumlah anda.',
+          },
+        ],
+        cta: 'Dapatkan sebut harga perniagaan',
+      },
+      trust:
+        'ialah syarikat berdaftar di Malaysia. Kami mengutip e-sisa daripada rumah di Lembah Klang dan perniagaan di seluruh Malaysia, dan mengitar semulanya melalui saluran berdaftar DOE.',
       seeServices: 'Lihat perkhidmatan kami',
       acceptedLink: 'Lihat elektronik dan perkakas elektrik yang kami terima',
       steps: [
@@ -1569,6 +1616,7 @@ const bm: Dictionary = {
       heading: 'Elektronik dan perkakas elektrik yang kami kutip',
       subtext: 'Pilih kategori untuk melihat barang dan bayaran kami.',
       tabsLabel: 'Kategori',
+      all: 'Semua',
       upTo: 'Sehingga {price}',
       working: '(berfungsi)',
       notWorking: '(tidak berfungsi)',

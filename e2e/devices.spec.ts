@@ -90,6 +90,14 @@ test.describe('page structure', () => {
     expect(types).toEqual(['BreadcrumbList', 'FAQPage']);
     expect(schema['@graph'][1]!.mainEntity).toHaveLength(4);
 
+    // "All" comes first, is selected, and shows every category's items.
+    const all = page.getByRole('tab', { name: 'All', exact: true });
+    await expect(all).toHaveAttribute('aria-selected', 'true');
+    await expect(page.getByRole('tab').first()).toHaveText('All');
+    const panel = page.getByRole('tabpanel');
+    await expect(panel.getByText('E2E Phone', { exact: true })).toBeVisible();
+    await expect(panel.getByText('E2E Screen', { exact: true })).toBeVisible();
+
     // Arrow keys move between category tabs.
     const first = page.getByRole('tab').first();
     await first.focus();
