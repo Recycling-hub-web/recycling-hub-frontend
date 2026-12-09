@@ -146,6 +146,7 @@ const en = {
       { label: 'Terms of Service', href: '/terms' },
     ],
     copyrightLine: 'All rights reserved.',
+    followUs: 'Follow us',
   },
 
   home: {
@@ -1686,11 +1687,16 @@ const en = {
       submittedButton: 'Message Sent',
       successMessage: "Message received — we'll reply within 24 hours.",
       errorMessage: 'Something went wrong. Please try again.',
+      errorSummary: 'Please correct the following fields.',
       sidePanel: {
         heading: "Hi! We're always here to help you.",
         hotlineLabel: 'Hotline',
         whatsappLabel: 'WhatsApp',
         emailLabel: 'Email',
+        locationLabel: 'Location',
+        hoursLabel: 'Business hours',
+        mapTitle: 'Map of Kuala Lumpur, Malaysia',
+        openMap: 'Open in Google Maps',
         connectHeading: 'Connect with us',
       },
     },

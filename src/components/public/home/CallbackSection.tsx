@@ -50,7 +50,7 @@ const CallbackSection = () => {
           </div>
         </div>
         <div className="lg:order-1">
-          <QuickPickupRequestForm bare featured />
+          <QuickPickupRequestForm bare />
         </div>
       </div>
     </section>

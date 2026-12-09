@@ -11,6 +11,7 @@ import { useDictionary } from '../../../../../hooks/useDictionary';
 import { ApiError } from '../../../../../lib/api';
 import { PhoneInputField } from '../../../../form/fields/PhoneInputField';
 import { ValidatedForm } from '../../../../form/ValidatedForm';
+import { BrandFormCard } from '../../../../ui/BrandFormCard';
 import { Button } from '../../../../ui/buttons/Button';
 import { FadeIn } from '../../../../ui/FadeIn';
 import { useCreateQuickPickupRequest } from '../../hooks';
@@ -43,13 +44,10 @@ const INITIAL_STATE: FormState = {
 type QuickPickupRequestFormProps = {
   /** Just the card, for a page that lays it out itself (Home). */
   bare?: boolean;
-  /** The landing style: thick brand border on a light tint. */
-  featured?: boolean;
 };
 
 const QuickPickupRequestForm = ({
   bare = false,
-  featured = false,
 }: QuickPickupRequestFormProps) => {
   const {
     pickupRequest: { quickForm: content },
@@ -127,25 +125,13 @@ const QuickPickupRequestForm = ({
 
   const card = (
     <FadeIn>
-      <div
-        className={
-          featured
-            ? 'rounded-[1.75rem] border-[6px] border-brand-600 bg-brand-50/70 p-6 md:p-8'
-            : 'rounded-3xl border border-slate-200 p-6 shadow-sm md:p-8'
-        }
-      >
-        <h2 className="text-xl font-bold text-neutral-950">
-          {content.heading}
-        </h2>
-        <p className="mt-2 text-sm text-slate-500">{content.subheading}</p>
-
+      <BrandFormCard title={content.heading} description={content.subheading}>
         <ValidatedForm
           onSubmit={handleSubmit}
           validationMode="external"
           fieldErrors={errors}
           errorSummaryLabel={content.errorSummary}
           noValidate
-          className="mt-6"
         >
           <div className="inline-flex w-full rounded-full border border-slate-200 bg-slate-50 p-1">
             {(Object.keys(REQUEST_TYPE_ICONS) as PickupRequestType[]).map(
@@ -200,7 +186,7 @@ const QuickPickupRequestForm = ({
             </Button>
           </div>
         </ValidatedForm>
-      </div>
+      </BrandFormCard>
     </FadeIn>
   );
 

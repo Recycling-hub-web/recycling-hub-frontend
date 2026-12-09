@@ -1,9 +1,11 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { FaLinkedinIn, FaTiktok } from 'react-icons/fa6';
+import { FaLinkedinIn, FaTiktok, FaWhatsapp } from 'react-icons/fa6';
+import { LuClock, LuMail, LuMapPin } from 'react-icons/lu';
 
 import { ASSETS, BRAND, LOGO_SIZE } from '../../constants/content';
 import { useDictionary } from '../../hooks/useDictionary';
+import { ArrowPillLink } from '../ui/buttons/ArrowPillLink';
 
 const InstagramIcon = () => (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
@@ -17,153 +19,162 @@ const FacebookIcon = () => (
   </svg>
 );
 
+const SOCIALS = [
+  { label: 'Instagram', href: BRAND.social.instagram, icon: <InstagramIcon /> },
+  { label: 'Facebook', href: BRAND.social.facebook, icon: <FacebookIcon /> },
+  { label: 'TikTok', href: BRAND.social.tiktok, icon: <FaTiktok size={15} /> },
+  {
+    label: 'LinkedIn',
+    href: BRAND.social.linkedin,
+    icon: <FaLinkedinIn size={15} />,
+  },
+];
+
+/** Public footer: an inset deep-green panel — logo, contact details
+ * (location, WhatsApp, email, hours) and the link columns, then a bottom
+ * bar with the company line, copyright and socials. */
 const Footer = () => {
-  const dict = useDictionary();
+  const { footer, nav, contact } = useDictionary();
+  const labels = contact.form.sidePanel;
+
+  const contacts = [
+    {
+      icon: LuMapPin,
+      label: labels.locationLabel,
+      value: BRAND.location,
+      href: BRAND.mapLink,
+    },
+    {
+      icon: FaWhatsapp,
+      label: labels.whatsappLabel,
+      value: BRAND.phone,
+      href: BRAND.whatsapp,
+    },
+    {
+      icon: LuMail,
+      label: labels.emailLabel,
+      value: BRAND.email,
+      href: `mailto:${BRAND.email}`,
+    },
+    { icon: LuClock, label: labels.hoursLabel, value: BRAND.businessHours },
+  ];
+
+  const columns = [
+    { heading: footer.servicesHeading, links: footer.services },
+    { heading: footer.companyHeading, links: footer.company },
+    { heading: footer.legalHeading, links: footer.legal },
+  ];
 
   return (
-    <footer className="border-t border-slate-200 bg-neutral-50">
-      <div className="mx-auto max-w-7xl px-5 pb-8 pt-16 md:px-8 md:pt-20">
-        <div className="grid gap-10 sm:grid-cols-2 md:grid-cols-4">
-          {/* Brand column */}
-          <div className="sm:col-span-2 md:col-span-1">
-            <Link href="/" className="mb-5 inline-flex no-underline">
-              <Image
-                src={ASSETS.logo.combinedColor}
-                alt="Recycling Hub"
-                width={LOGO_SIZE.horizontal.width}
-                height={LOGO_SIZE.horizontal.height}
-                className="h-8 w-auto object-contain"
-              />
-            </Link>
+    <footer className="px-2 pb-2 pt-6 md:px-3 md:pb-3">
+      <div className="mx-auto max-w-[90rem] rounded-[2rem] bg-brand-900 px-5 pb-8 pt-14 text-white md:px-10 md:pt-16">
+        <div className="mx-auto max-w-6xl">
+          {/* Logo, tagline and the main call to action */}
+          <div className="flex flex-col items-start justify-between gap-6 border-b border-white/10 pb-10 md:flex-row md:items-center">
+            <div>
+              <Link href="/" className="inline-flex">
+                <Image
+                  src={ASSETS.logo.combinedWhite}
+                  alt="Recycling Hub"
+                  width={LOGO_SIZE.horizontal.width}
+                  height={LOGO_SIZE.horizontal.height}
+                  className="h-9 w-auto object-contain"
+                />
+              </Link>
+              <p className="mt-4 max-w-md text-sm leading-relaxed text-white/70">
+                {footer.tagline}
+              </p>
+            </div>
+            <ArrowPillLink href="/request-pickup" tone="light">
+              {nav.requestPickup}
+            </ArrowPillLink>
+          </div>
 
-            <p className="mb-5 text-sm leading-relaxed text-slate-500">
-              {dict.footer.tagline}
+          <div className="grid gap-10 py-12 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+            {/* Contact details */}
+            <ul className="flex flex-col gap-4">
+              {contacts.map(({ icon: Icon, label, value, href }) => {
+                const inner = (
+                  <>
+                    <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-brand-600 text-white">
+                      <Icon className="size-4" aria-hidden />
+                    </span>
+                    <span className="min-w-0">
+                      <span className="block text-xs font-medium text-white/60">
+                        {label}
+                      </span>
+                      <span className="block text-sm font-semibold">
+                        {value}
+                      </span>
+                    </span>
+                  </>
+                );
+                return (
+                  <li key={label}>
+                    {href ? (
+                      <a
+                        href={href}
+                        target={href.startsWith('http') ? '_blank' : undefined}
+                        rel={
+                          href.startsWith('http')
+                            ? 'noopener noreferrer'
+                            : undefined
+                        }
+                        className="flex items-center gap-3 transition-colors hover:text-brand-200"
+                      >
+                        {inner}
+                      </a>
+                    ) : (
+                      <div className="flex items-center gap-3">{inner}</div>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+
+            {columns.map(({ heading, links }) => (
+              <div key={heading}>
+                <h2 className="font-montserrat text-base font-bold">
+                  {heading}
+                </h2>
+                <ul className="mt-4 flex flex-col gap-3">
+                  {links.map(({ label, href }) => (
+                    <li key={href}>
+                      <Link
+                        href={href}
+                        className="text-sm text-white/70 transition-colors hover:text-white"
+                      >
+                        {label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+
+          {/* Bottom bar */}
+          <div className="flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-6 text-xs text-white/60 md:flex-row md:items-center">
+            <p>
+              © {new Date().getFullYear()} <span>{BRAND.companyLine}</span> ·{' '}
+              {footer.copyrightLine} · {BRAND.website}
             </p>
-
-            <div className="flex flex-col gap-1.5 text-sm">
-              <a
-                href={BRAND.whatsapp}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-fit text-neutral-950 transition-colors hover:text-brand-700"
-              >
-                {dict.contact.form.sidePanel.whatsappLabel}: {BRAND.phone}
-              </a>
-              <a
-                href={`mailto:${BRAND.email}`}
-                className="w-fit text-neutral-950 hover:text-brand-700"
-              >
-                {BRAND.email}
-              </a>
-              <span className="text-xs text-slate-500">
-                {BRAND.companyLine}
-              </span>
-              <span className="text-xs text-slate-600">
-                {BRAND.businessHours}
-              </span>
-            </div>
-
-            <div className="mt-5 flex items-center gap-2.5">
-              <a
-                href={BRAND.social.instagram}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex size-8 items-center justify-center rounded-lg bg-neutral-100 text-slate-500 transition-colors hover:bg-brand-50 hover:text-brand-700"
-                aria-label="Instagram"
-              >
-                <InstagramIcon />
-              </a>
-              <a
-                href={BRAND.social.facebook}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex size-8 items-center justify-center rounded-lg bg-neutral-100 text-slate-500 transition-colors hover:bg-brand-50 hover:text-brand-700"
-                aria-label="Facebook"
-              >
-                <FacebookIcon />
-              </a>
-              <a
-                href={BRAND.social.tiktok}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex size-8 items-center justify-center rounded-lg bg-neutral-100 text-slate-500 transition-colors hover:bg-brand-50 hover:text-brand-700"
-                aria-label="TikTok"
-              >
-                <FaTiktok size={15} />
-              </a>
-              <a
-                href={BRAND.social.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex size-8 items-center justify-center rounded-lg bg-neutral-100 text-slate-500 transition-colors hover:bg-brand-50 hover:text-brand-700"
-                aria-label="LinkedIn"
-              >
-                <FaLinkedinIn size={15} />
-              </a>
+            <div className="flex items-center gap-2">
+              <span className="sr-only">{footer.followUs}</span>
+              {SOCIALS.map(({ label, href, icon }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={label}
+                  className="flex size-9 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-brand-600"
+                >
+                  {icon}
+                </a>
+              ))}
             </div>
           </div>
-
-          {/* Services */}
-          <div>
-            <h2 className="mb-4 text-xs font-semibold uppercase tracking-widest text-slate-600">
-              {dict.footer.servicesHeading}
-            </h2>
-            <ul className="flex flex-col gap-2.5">
-              {dict.footer.services.map(({ label, href }) => (
-                <li key={href}>
-                  <Link
-                    href={href}
-                    className="text-sm text-slate-500 transition-colors hover:text-neutral-950"
-                  >
-                    {label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Company */}
-          <div>
-            <h2 className="mb-4 text-xs font-semibold uppercase tracking-widest text-slate-600">
-              {dict.footer.companyHeading}
-            </h2>
-            <ul className="flex flex-col gap-2.5">
-              {dict.footer.company.map(({ label, href }) => (
-                <li key={href}>
-                  <Link
-                    href={href}
-                    className="text-sm text-slate-500 transition-colors hover:text-neutral-950"
-                  >
-                    {label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Legal */}
-          <div>
-            <h2 className="mb-4 text-xs font-semibold uppercase tracking-widest text-slate-600">
-              {dict.footer.legalHeading}
-            </h2>
-            <ul className="flex flex-col gap-2.5">
-              {dict.footer.legal.map(({ label, href }) => (
-                <li key={href}>
-                  <Link
-                    href={href}
-                    className="text-sm text-slate-500 transition-colors hover:text-neutral-950"
-                  >
-                    {label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-
-        <div className="mt-12 border-t border-slate-200 pt-6 text-center text-xs text-slate-600">
-          © {new Date().getFullYear()} {BRAND.name}.{' '}
-          {dict.footer.copyrightLine} · {BRAND.website}
         </div>
       </div>
     </footer>

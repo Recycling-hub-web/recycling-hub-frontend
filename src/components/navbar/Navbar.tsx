@@ -6,6 +6,7 @@ import { Fragment, useEffect, useState } from 'react';
 
 import { ASSETS, BRAND, LOGO_SIZE } from '../../constants/content';
 import { useDictionary } from '../../hooks/useDictionary';
+import { ArrowPillLink } from '../ui/buttons/ArrowPillLink';
 import { PublicButton } from '../ui/buttons/PublicButton';
 import { LanguageSwitcher } from './LanguageSwitcher';
 import {
@@ -66,7 +67,6 @@ const ICON_SPRING = { type: 'spring', stiffness: 600, damping: 25 } as const;
 const Navbar = ({ variant = 'dark' }: NavbarProps) => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [hoveredHref, setHoveredHref] = useState<string | null>(null);
   const router = useRouter();
   const dict = useDictionary();
 
@@ -107,10 +107,11 @@ const Navbar = ({ variant = 'dark' }: NavbarProps) => {
       : 'bg-white border-b border-slate-100 shadow-sm';
   };
 
-  const getLinkActiveCls = () => (light ? 'text-brand-700' : 'text-white');
+  const getLinkActiveCls = () =>
+    light ? 'bg-white text-brand-700 shadow-sm' : 'bg-white/15 text-white';
   const getLinkCls = () =>
     light
-      ? 'text-slate-500 hover:text-neutral-950'
+      ? 'text-slate-600 hover:text-brand-800'
       : 'text-white/75 hover:text-white';
   const getToggleCls = () =>
     light
@@ -168,57 +169,44 @@ const Navbar = ({ variant = 'dark' }: NavbarProps) => {
           )}
         </Link>
 
-        {/* Desktop nav */}
-        <div
-          className="hidden flex-1 items-center justify-center gap-1 lg:gap-1 xl:flex"
-          onMouseLeave={() => setHoveredHref(null)}
-        >
-          {navLinks.map((link) => {
-            const active = isActive(link.href);
-            const hovered = hoveredHref === link.href;
-            const showDot = active || hovered;
-            return (
-              <Fragment key={link.href}>
-                <Link
-                  href={link.href}
-                  onMouseEnter={() => setHoveredHref(link.href)}
-                  className={`group relative flex items-center gap-1 whitespace-nowrap rounded-lg p-2 text-xs font-medium transition-colors duration-200 lg:text-sm 2xl:gap-1.5 2xl:px-3 ${
-                    active ? getLinkActiveCls() : getLinkCls()
-                  }`}
-                >
-                  <motion.span
-                    className="shrink-0"
-                    initial={false}
-                    animate={{
-                      scale: showDot ? 1 : 0,
-                      opacity: showDot ? 1 : 0,
-                    }}
-                    whileHover={{ scale: 1.5 }}
-                    transition={ICON_SPRING}
-                    style={{ display: 'inline-flex' }}
+        {/* Desktop nav — links in one rounded pill group */}
+        <div className="hidden flex-1 justify-center xl:flex">
+          <div
+            className={`flex items-center gap-0.5 rounded-full p-1 ${
+              light ? 'bg-brand-50' : 'bg-white/10'
+            }`}
+          >
+            {navLinks.map((link) => {
+              const active = isActive(link.href);
+              return (
+                <Fragment key={link.href}>
+                  <Link
+                    href={link.href}
+                    aria-current={active ? 'page' : undefined}
+                    className={`flex min-h-10 items-center whitespace-nowrap rounded-full px-3.5 text-sm font-medium transition-colors duration-200 2xl:px-4 ${
+                      active ? getLinkActiveCls() : getLinkCls()
+                    }`}
                   >
-                    <NavLinkIcon />
-                  </motion.span>
-                  {link.label}
-                </Link>
-                {link.href === '/devices' && (
-                  <ResourcesDropdown light={light} />
-                )}
-              </Fragment>
-            );
-          })}
+                    {link.label}
+                  </Link>
+                  {link.href === '/devices' && (
+                    <ResourcesDropdown light={light} />
+                  )}
+                </Fragment>
+              );
+            })}
+          </div>
         </div>
 
         {/* CTA — desktop only */}
         <div className="hidden shrink-0 items-center gap-3 xl:flex">
           <LanguageSwitcher light={light} />
-          <PublicButton
+          <ArrowPillLink
             href="/request-pickup"
-            variant="primary"
-            className="whitespace-nowrap"
+            tone={light ? 'brand' : 'light'}
           >
             {dict.nav.requestPickup}
-          </PublicButton>
+          </ArrowPillLink>
         </div>
 
         {/* Mobile toggle */}

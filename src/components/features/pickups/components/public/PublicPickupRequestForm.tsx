@@ -4,7 +4,6 @@ import { type FormEvent, useEffect, useRef } from 'react';
 import {
   LuCircleAlert,
   LuClipboardCheck,
-  LuClipboardList,
   LuPencil,
   LuPhoneCall,
   LuTruck,
@@ -16,8 +15,8 @@ import { InputField } from '../../../../form/fields/InputField';
 import { PhoneInputField } from '../../../../form/fields/PhoneInputField';
 import { TextareaField } from '../../../../form/fields/TextareaField';
 import { ValidatedForm } from '../../../../form/ValidatedForm';
+import { BrandFormCard } from '../../../../ui/BrandFormCard';
 import { Button } from '../../../../ui/buttons/Button';
-import { IconTile } from '../../../../ui/card/IconTile';
 import { SectionCard } from '../../../../ui/card/SectionCard';
 import { DescriptionList } from '../../../../ui/DescriptionList';
 import { FadeIn } from '../../../../ui/FadeIn';
@@ -164,19 +163,11 @@ const PublicPickupRequestForm = () => {
       <div className="mx-auto max-w-6xl px-5 md:px-8">
         <FadeIn>
           <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start">
-            <div className="rounded-3xl border border-slate-200 bg-white shadow-sm">
-              <header className="flex items-start gap-3 border-b border-slate-100 p-6 md:px-8">
-                <IconTile icon={<LuClipboardList />} size="sm" />
-                <div className="min-w-0">
-                  <h2 className="text-2xl font-bold text-neutral-950 sm:text-3xl">
-                    {copy.heading}
-                  </h2>
-                  <p className="mt-2 text-sm text-slate-500">
-                    {copy.requiredNote}
-                  </p>
-                </div>
-              </header>
-
+            <BrandFormCard
+              title={copy.heading}
+              description={copy.requiredNote}
+              bodyClassName="overflow-hidden"
+            >
               <div
                 ref={stepTopRef}
                 className="scroll-mt-24 border-b border-slate-100 px-6 py-3 md:scroll-mt-28 md:px-8"
@@ -449,7 +440,7 @@ const PublicPickupRequestForm = () => {
                   </div>
                 </div>
               </ValidatedForm>
-            </div>
+            </BrandFormCard>
 
             <NextSteps title={copy.nextTitle} steps={copy.nextSteps} />
           </div>

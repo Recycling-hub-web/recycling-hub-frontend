@@ -45,6 +45,11 @@ const PublicSeoSchema = ({ page }: PublicSeoSchemaProps) => {
       url: `${SITE_URL}/`,
       telephone: BRAND.phone,
       email: BRAND.email,
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Kuala Lumpur',
+        addressCountry: 'MY',
+      },
       areaServed: CITIES.map((name) => ({ '@type': 'City', name })),
       // Our social profiles, so search engines tie them to the business.
       sameAs: Object.values(BRAND.social),

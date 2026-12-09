@@ -139,6 +139,7 @@ const bm: Dictionary = {
       { label: 'Terma Perkhidmatan', href: '/terms' },
     ],
     copyrightLine: 'Hak cipta terpelihara.',
+    followUs: 'Ikuti kami',
   },
 
   home: {
@@ -1693,11 +1694,16 @@ const bm: Dictionary = {
       submittedButton: 'Mesej Dihantar',
       successMessage: 'Mesej diterima — kami akan membalas dalam 24 jam.',
       errorMessage: 'Sesuatu tidak kena. Sila cuba lagi.',
+      errorSummary: 'Sila betulkan medan berikut.',
       sidePanel: {
         heading: 'Hai! Kami sentiasa di sini untuk membantu anda.',
         hotlineLabel: 'Talian Hotline',
         whatsappLabel: 'WhatsApp',
         emailLabel: 'E-mel',
+        locationLabel: 'Lokasi',
+        hoursLabel: 'Waktu operasi',
+        mapTitle: 'Peta Kuala Lumpur, Malaysia',
+        openMap: 'Buka di Google Maps',
         connectHeading: 'Ikuti kami',
       },
     },

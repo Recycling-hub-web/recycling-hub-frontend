@@ -48,6 +48,12 @@ export const BRAND = {
     ].join('\n'),
   )}`,
   businessHours: 'Mon–Fri 9am–6pm · Sat 9am–1pm (MYT)',
+  location: 'Kuala Lumpur, Malaysia',
+  // Google Maps embed of the location (frame-src allows www.google.com).
+  mapEmbed:
+    'https://www.google.com/maps?q=Kuala+Lumpur,+Malaysia&z=11&output=embed',
+  mapLink:
+    'https://www.google.com/maps/search/?api=1&query=Kuala+Lumpur%2C+Malaysia',
   social: {
     linkedin: 'https://www.linkedin.com/company/recycling-hub-sdn-bhd/',
     instagram: 'https://www.instagram.com/recyclinghub.eco',

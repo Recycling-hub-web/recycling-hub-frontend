@@ -51,7 +51,7 @@ const ReusableHero = ({
           {headlineAccent && (
             <>
               {' '}
-              <span className="text-slate-600">{headlineAccent}</span>
+              <span className="text-brand-600">{headlineAccent}</span>
             </>
           )}
         </motion.h1>
