@@ -31,8 +31,7 @@ export const ASSETS = {
 export const BRAND = {
   name: 'Recycling Hub',
   legalName: 'RECYCLING HUB SDN. BHD.',
-  registrationNo: '202601029453 (1691548-U)',
-  companyLine: 'RECYCLING HUB SDN. BHD. (202601029453 / 1691548-U)',
+  companyLine: 'RECYCLING HUB SDN. BHD.',
   tagline: 'Certified E-Waste Collection & Disposal for Malaysia.',
   email: 'info@recyclinghub.eco',
   phone: '+60 11-6766 3035',

@@ -1399,8 +1399,8 @@ const bm: Dictionary = {
     },
     hero: {
       eyebrow: 'Siapa Kami',
-      headline: 'Pengasas Kami.',
-      headlineAccent: 'Satu Misi: Dibina untuk Malaysia.',
+      headline: 'Satu Misi:',
+      headlineAccent: 'Dibina untuk Malaysia.',
       description:
         'Kami ialah pasukan yang berpangkalan di Lembah Klang. Kami membina Recycling Hub kerana rumah dan perniagaan di Malaysia layak mendapat pengutip e-waste yang berdaftar, didokumenkan dan telus tentang apa yang berlaku kepada barangan anda selepas kutipan.',
     },
@@ -1470,32 +1470,6 @@ const bm: Dictionary = {
           label: 'Kerajaan & NGO',
           description:
             'Agensi sektor awam, GLC dan badan bukan untung berdaftar yang memerlukan pematuhan sedia untuk perolehan serta dokumentasi yang telus dan boleh diaudit.',
-        },
-      ],
-    },
-    founders: {
-      eyebrow: 'Pasukan Kami',
-      heading: 'Pengasas Kami',
-      people: [
-        {
-          name: 'Anas Alhaj',
-          role: 'Ketua Pegawai Eksekutif',
-          initials: 'AA',
-          hidden: false,
-        },
-        {
-          name: 'Adnan Madi',
-          role: 'Ketua Pegawai Teknologi',
-          initials: 'AM',
-          hidden: false,
-        },
-        // TODO: nama + jawatan pengasas ketiga. Disembunyikan daripada
-        // halaman sehingga diisi — tetapkan `hidden: false` selepas itu.
-        {
-          name: 'TODO: nama',
-          role: 'TODO: jawatan',
-          initials: '',
-          hidden: true,
         },
       ],
     },
@@ -2114,7 +2088,7 @@ const bm: Dictionary = {
           blocks: [
             {
               type: 'p',
-              text: 'Dengan mengakses laman web kami (recyclinghub.eco), menempah kutipan, atau melibatkan Recycling Hub, dikendalikan oleh RECYCLING HUB SDN. BHD. (202601029453 / 1691548-U) ("kami"), bagi sebarang perkhidmatan, anda bersetuju untuk terikat dengan Terma Perkhidmatan ini. Jika anda tidak bersetuju, sila jangan gunakan laman web atau perkhidmatan kami.',
+              text: 'Dengan mengakses laman web kami (recyclinghub.eco), menempah kutipan, atau melibatkan Recycling Hub, dikendalikan oleh RECYCLING HUB SDN. BHD. ("kami"), bagi sebarang perkhidmatan, anda bersetuju untuk terikat dengan Terma Perkhidmatan ini. Jika anda tidak bersetuju, sila jangan gunakan laman web atau perkhidmatan kami.',
             },
             {
               type: 'p',
@@ -2305,7 +2279,7 @@ const bm: Dictionary = {
             {
               type: 'p-link',
               prefix:
-                'Recycling Hub ("kami") dikendalikan oleh RECYCLING HUB SDN. BHD. (202601029453 / 1691548-U), syarikat kutipan dan kitar semula e-sisa berdaftar DOE yang beroperasi di Malaysia, melayani rumah di Lembah Klang dan perniagaan di seluruh Malaysia. E-mel hubungan berdaftar kami ialah ',
+                'Recycling Hub ("kami") dikendalikan oleh RECYCLING HUB SDN. BHD., syarikat kutipan dan kitar semula e-sisa berdaftar DOE yang beroperasi di Malaysia, melayani rumah di Lembah Klang dan perniagaan di seluruh Malaysia. E-mel hubungan berdaftar kami ialah ',
               linkText: BRAND.email,
               suffix: '.',
               href: `mailto:${BRAND.email}`,

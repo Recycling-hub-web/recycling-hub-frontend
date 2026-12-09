@@ -4,13 +4,13 @@ import { expect, test } from '@playwright/test';
  * Public website content (EN + BM): the "What can I recycle?" section on
  * Home and About (linking to /devices), the pickup form; the FAQ's accepted-items,
  * service-area and minimum answers; the company line in the footer;
- * the founders on About; and animated headings keeping real spaces.
+ * and animated headings keeping real spaces.
  */
 
 // The "What can I recycle?" section points to the admin-managed catalog.
 const CATALOG_LINK = { en: 'Accepted Devices', bm: 'Peranti Diterima' };
 
-const COMPANY_LINE = 'RECYCLING HUB SDN. BHD. (202601029453 / 1691548-U)';
+const COMPANY_LINE = 'RECYCLING HUB SDN. BHD.';
 
 for (const [locale, prefix] of [
   ['en', ''],
@@ -30,9 +30,7 @@ for (const [locale, prefix] of [
     });
   }
 
-  test(`${locale}: every page's footer names the company with its registration`, async ({
-    page,
-  }) => {
+  test(`${locale}: every page's footer names the company`, async ({ page }) => {
     await page.goto(`${prefix}/contact`);
     await expect(
       page.getByRole('contentinfo').getByText(COMPANY_LINE, { exact: true }),
@@ -85,13 +83,6 @@ test('FAQ: accepted items, service area and minimum (EN + BM)', async ({
   );
 });
 
-test('About lists the founders and hides the placeholder', async ({ page }) => {
-  await page.goto('/about');
-  await expect(page.getByText('Anas Alhaj', { exact: true })).toBeVisible();
-  await expect(page.getByText('Adnan Madi', { exact: true })).toBeVisible();
-  await expect(page.getByText(/TODO/)).toHaveCount(0);
-});
-
 test('Terms and Privacy name the company and the new date', async ({
   page,
 }) => {
@@ -106,9 +97,12 @@ test('Terms and Privacy name the company and the new date', async ({
     await expect(
       page
         .locator('main')
-        .getByText(/202601029453 \/ 1691548-U/)
+        .getByText(/RECYCLING HUB SDN\. BHD\./)
         .first(),
     ).toBeVisible();
+    // The registration number is no longer shown anywhere.
+    // eslint-disable-next-line no-await-in-loop
+    await expect(page.getByText(/202601029453|1691548-U/)).toHaveCount(0);
   }
 });
 

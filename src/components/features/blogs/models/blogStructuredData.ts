@@ -20,11 +20,6 @@ const organization = () => ({
   '@id': ORGANIZATION_ID,
   name: BRAND.name,
   legalName: BRAND.legalName,
-  identifier: {
-    '@type': 'PropertyValue',
-    propertyID: 'SSM',
-    value: BRAND.registrationNo,
-  },
   url: `${SITE_URL}/`,
   logo: `${SITE_URL}${ASSETS.logo.combinedColor}`,
   email: BRAND.email,
