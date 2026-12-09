@@ -30,6 +30,7 @@ export { useDrivers } from './useDrivers';
 export { useDropOffRoute } from './useDropOffRoute';
 export { useMarkQuickPickupRequestContacted } from './useMarkQuickPickupRequestContacted';
 export { useOptimizeRoute } from './useOptimizeRoute';
+export { usePickupCatalog } from './usePickupCatalog';
 export { usePickupCategories } from './usePickupCategories';
 export type { PickupRequestBasePath } from './usePickupRequestCreateForm';
 export { usePickupRequestCreateForm } from './usePickupRequestCreateForm';

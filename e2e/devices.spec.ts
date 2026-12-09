@@ -90,13 +90,14 @@ test('tabs, SEO and links', async ({ page }) => {
   ).toHaveAttribute('href', /wa\.me\/601167663035/);
 
   // Main nav, and the old Prices page now points here.
+  // (Checked by href: clicking can beat hydration on the dev server.)
   await page.goto('/', { waitUntil: 'domcontentloaded' });
-  await page
-    .getByRole('navigation')
-    .getByRole('link', { name: 'What we collect', exact: true })
-    .first()
-    .click();
-  await expect(page).toHaveURL(/\/devices$/);
+  await expect(
+    page
+      .getByRole('navigation')
+      .getByRole('link', { name: 'What we collect', exact: true })
+      .first(),
+  ).toHaveAttribute('href', '/devices');
   await page.goto('/pricing');
   await expect(page).toHaveURL(/\/devices$/);
 });

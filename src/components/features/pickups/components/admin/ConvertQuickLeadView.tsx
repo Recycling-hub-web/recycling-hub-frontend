@@ -41,6 +41,7 @@ import {
 import type { PickupRequestItemInput } from '../../services/pickupService';
 import type { PickupRequestItem, PickupRequestType } from '../../types';
 import { hasItemErrors, validateItems } from '../../units';
+import { itemToPayload } from '../../utils/catalogItems';
 import { PickupCategoryStatus } from '../shared/PickupCategoryStatus';
 import { PickupItemsFieldArray } from '../shared/PickupItemsFieldArray';
 import { isValidPrice, PricingEditor } from '../shared/PricingEditor';
@@ -259,11 +260,7 @@ const ConvertQuickLeadView = ({ basePath }: ConvertQuickLeadViewProps) => {
         ? new Date(formData.requested_at).toISOString()
         : undefined,
       note: formData.note || undefined,
-      items: items.map((item) => ({
-        category: item.category,
-        estimated_quantity: item.estimated_quantity?.trim() || undefined,
-        quantity_unit: item.quantity_unit?.trim() || undefined,
-      })),
+      items: items.map(itemToPayload),
     };
 
     try {

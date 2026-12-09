@@ -22,6 +22,10 @@ type PickupRequestItemInput = {
   category: string;
   estimated_quantity?: string;
   quantity_unit?: string;
+  /** A "What we collect" item id — or, in a form draft only,
+   * OTHER_CATALOG_ITEM for "Other (describe it)". */
+  catalog_item?: string;
+  other_description?: string;
 };
 
 type Paginated<T> = {
