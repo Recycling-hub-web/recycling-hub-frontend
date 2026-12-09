@@ -748,6 +748,88 @@ const en = {
       quoteLink: 'Request an e-waste pickup quote',
     },
 
+    page: {
+      seeServices: 'See our services',
+      acceptedLink: 'See which electronics and electrical appliances we accept',
+      steps: [
+        {
+          title: 'Book a pickup',
+          body: 'Online or on WhatsApp. Tell us what you have.',
+        },
+        {
+          title: 'We collect and check',
+          body: 'We come to you, check each item and confirm the price.',
+        },
+        {
+          title: 'Get paid',
+          body: 'Paid instantly by DuitNow when we collect.',
+        },
+      ],
+      impact: {
+        heading: "Old electronics shouldn't end up in landfill",
+        description:
+          "Most of the world's e-waste is never formally collected. Recycling yours properly starts with a pickup at your door.",
+        stats: [
+          {
+            value: '62 million tonnes',
+            label: 'of e-waste generated worldwide in 2022',
+          },
+          {
+            value: '22.3%',
+            label: 'of it documented as formally collected and recycled',
+          },
+        ],
+        source: 'Source: Global E-waste Monitor 2024 (ITU and UNITAR)',
+      },
+      useCases: {
+        heading: 'Whatever the reason, leave the e-waste to us',
+        items: [
+          {
+            title: 'Moving house or renovating?',
+            body: 'Clear out old electronics and appliances in one visit. Home pickup is free in the Klang Valley for 3 or more items.',
+          },
+          {
+            title: 'Office or department clear-out',
+            body: 'Retiring computers and office equipment? Get a quote for collection anywhere in Malaysia, with data destruction if you need it.',
+          },
+          {
+            title: 'Storeroom finally getting cleared',
+            body: 'Mixed boxes of cables, chargers and old devices are welcome. Not sure about an item? Send us a photo.',
+          },
+        ],
+      },
+      faq: {
+        heading: 'Good to know before your pickup',
+        items: [
+          {
+            question: 'Is home pickup free?',
+            answer:
+              'Yes, for homes in the Klang Valley with 3 or more items. You can mix items from different categories.',
+          },
+          {
+            question:
+              'Do you collect from businesses outside the Klang Valley?',
+            answer:
+              'Yes. We collect from businesses anywhere in Malaysia. Request a quote with your equipment and volume.',
+          },
+          {
+            question: 'Can you destroy the data on our equipment?',
+            answer:
+              'Yes. Businesses can request certified data destruction. Tell us which devices hold data and what evidence you need.',
+          },
+          {
+            question: 'How do I get paid?',
+            answer:
+              'We confirm the price when we check your items and pay you instantly by DuitNow at collection.',
+          },
+        ],
+        allLink: 'See all questions',
+      },
+      cta: {
+        heading: 'Ready to clear out your electronics?',
+        subtext: 'Book a free home pickup, or get a quote for your business.',
+      },
+    },
     hero: {
       eyebrow: 'What we do',
       headline: 'E-waste collection services',

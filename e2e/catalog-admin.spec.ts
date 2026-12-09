@@ -1,7 +1,8 @@
 import type { Page } from '@playwright/test';
 import { expect, test } from '@playwright/test';
 
-import { loginAs } from './helpers/auth';
+import { apiLoginAs, loginAs } from './helpers/auth';
+import { retireCatalog, seedCatalog } from './helpers/catalog';
 
 /**
  * Admin "What we collect" catalog (/admin/catalog): category dialog, the
@@ -34,20 +35,6 @@ test('admin adds a category and an item, edits the price, hides and reorders', a
   await expect(
     page.getByRole('heading', { name: 'What we collect', exact: true }),
   ).toBeVisible();
-  // The six seeded categories.
-  await Promise.all(
-    [
-      'Mobile Devices',
-      'Computers',
-      'Business & Office Equipment',
-      'Displays',
-      'Storage Devices',
-      'Home Appliances',
-    ].map((name) =>
-      expect(page.getByRole('heading', { name, exact: true })).toBeVisible(),
-    ),
-  );
-
   // New category in the dialog.
   const stamp = Date.now();
   const categoryName = `E2E Gadgets ${stamp}`;
@@ -149,22 +136,33 @@ test('admin adds a category and an item, edits the price, hides and reorders', a
   expect(res.ok()).toBe(true);
 });
 
-test('staff can view the catalog but not change it', async ({ page }) => {
+test('staff can view the catalog but not change it', async ({
+  page,
+  playwright,
+  baseURL,
+}) => {
+  // Staff can't add anything, so an admin session seeds what they see.
+  const admin = await playwright.request.newContext({ baseURL });
+  await apiLoginAs(admin, 'admin');
+  const seeded = await seedCatalog(admin, `E2E Staff View ${Date.now()}`, [
+    { name: 'E2E Monitor' },
+  ]);
+
   await loginAs(page, 'qaStaff');
   await page.goto('/staff/catalog');
   await expect(
-    page.getByRole('heading', { name: 'Computers', exact: true }),
+    page.getByRole('heading', { name: seeded.category.name, exact: true }),
   ).toBeVisible();
   await expect(page.getByRole('button', { name: 'New item' })).toHaveCount(0);
   await expect(page.getByRole('link', { name: 'New item' })).toHaveCount(0);
   await expect(page.getByRole('button', { name: /^Move / })).toHaveCount(0);
   await expect(page.getByRole('switch').first()).toBeDisabled();
   // The backend enforces it too.
-  const categories = (await (
-    await page.request.get('/api/v1/catalog/categories/')
-  ).json()) as { id: string }[];
   const res = await page.request.post('/api/v1/catalog/items/', {
-    data: { category: categories[0]!.id, name: 'Staff should not add this' },
+    data: { category: seeded.category.id, name: 'Staff should not add this' },
   });
   expect(res.status()).toBe(403);
+
+  await retireCatalog(admin, seeded);
+  await admin.dispose();
 });

@@ -33,7 +33,7 @@ const ServiceSections = () => {
   const { nav, services: copy } = useDictionary();
 
   return (
-    <div className="bg-white">
+    <div id="services" className="scroll-mt-24 bg-white">
       {SERVICE_GROUPS.map(({ key, items }) => (
         <section
           key={key}
@@ -58,9 +58,9 @@ const ServiceSections = () => {
                   <article
                     key={slug}
                     id={slug}
-                    className="scroll-mt-28 rounded-2xl border border-slate-200 p-6 md:p-8"
+                    className="scroll-mt-28 rounded-2xl border border-slate-200 p-5 md:p-8"
                   >
-                    <div className="flex items-start gap-4">
+                    <div className="flex flex-col items-start gap-4 sm:flex-row">
                       <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-700">
                         <Icon size={22} aria-hidden />
                       </span>
