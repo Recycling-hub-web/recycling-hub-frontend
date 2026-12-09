@@ -2,7 +2,7 @@ import { expect, type Page, test } from '@playwright/test';
 
 /**
  * Public website content (EN + BM): the six accepted-item categories on
- * Home, Services, About and the pickup form; the FAQ's accepted-items,
+ * Home, About and the pickup form; the FAQ's accepted-items,
  * service-area and minimum answers; the company line in the footer;
  * the founders on About; and animated headings keeping real spaces.
  */
@@ -46,7 +46,8 @@ for (const [locale, prefix] of [
   ['en', ''],
   ['bm', '/bm'],
 ] as const) {
-  for (const path of ['', '/services', '/about']) {
+  // /services links to /devices instead of repeating the categories.
+  for (const path of ['', '/about']) {
     test(`${locale}${path || ' home'}: shows the six accepted categories`, async ({
       page,
     }) => {

@@ -748,6 +748,90 @@ const bm: Dictionary = {
       quoteLink: 'Minta sebut harga pickup e-waste',
     },
 
+    page: {
+      seeServices: 'Lihat perkhidmatan kami',
+      acceptedLink: 'Lihat elektronik dan perkakas elektrik yang kami terima',
+      steps: [
+        {
+          title: 'Tempah kutipan',
+          body: 'Dalam talian atau melalui WhatsApp. Beritahu kami apa yang anda ada.',
+        },
+        {
+          title: 'Kami kutip dan periksa',
+          body: 'Kami datang kepada anda, memeriksa setiap barang dan mengesahkan harga.',
+        },
+        {
+          title: 'Terima bayaran',
+          body: 'Dibayar serta-merta melalui DuitNow semasa kutipan.',
+        },
+      ],
+      impact: {
+        heading: 'Elektronik lama tidak patut berakhir di tapak pelupusan',
+        description:
+          'Kebanyakan e-sisa dunia tidak pernah dikutip secara rasmi. Kitar semula yang betul bermula dengan kutipan di depan pintu anda.',
+        stats: [
+          {
+            value: '62 juta tan',
+            label: 'e-sisa dijana di seluruh dunia pada 2022',
+          },
+          {
+            value: '22.3%',
+            label:
+              'daripadanya direkodkan dikutip dan dikitar semula secara rasmi',
+          },
+        ],
+        source: 'Sumber: Global E-waste Monitor 2024 (ITU dan UNITAR)',
+      },
+      useCases: {
+        heading: 'Apa pun sebabnya, serahkan e-sisa kepada kami',
+        items: [
+          {
+            title: 'Berpindah rumah atau mengubah suai?',
+            body: 'Kosongkan elektronik dan perkakas lama dalam satu lawatan. Kutipan rumah percuma di Lembah Klang untuk 3 barang atau lebih.',
+          },
+          {
+            title: 'Pengosongan pejabat atau jabatan',
+            body: 'Menamatkan penggunaan komputer dan peralatan pejabat? Dapatkan sebut harga untuk kutipan di mana-mana di Malaysia, dengan pemusnahan data jika perlu.',
+          },
+          {
+            title: 'Stor akhirnya dikemas',
+            body: 'Kotak campuran kabel, pengecas dan peranti lama dialu-alukan. Tidak pasti tentang sesuatu barang? Hantar gambar kepada kami.',
+          },
+        ],
+      },
+      faq: {
+        heading: 'Perkara yang patut diketahui sebelum kutipan',
+        items: [
+          {
+            question: 'Adakah kutipan rumah percuma?',
+            answer:
+              'Ya, untuk rumah di Lembah Klang dengan 3 barang atau lebih. Anda boleh mencampurkan barang daripada kategori berbeza.',
+          },
+          {
+            question:
+              'Adakah anda mengutip daripada perniagaan di luar Lembah Klang?',
+            answer:
+              'Ya. Kami mengutip daripada perniagaan di mana-mana di Malaysia. Minta sebut harga dengan peralatan dan jumlah anda.',
+          },
+          {
+            question: 'Bolehkah anda memusnahkan data dalam peralatan kami?',
+            answer:
+              'Ya. Perniagaan boleh meminta pemusnahan data bertauliah. Beritahu kami peranti mana yang menyimpan data dan bukti yang anda perlukan.',
+          },
+          {
+            question: 'Bagaimana saya dibayar?',
+            answer:
+              'Kami mengesahkan harga semasa memeriksa barang anda dan membayar serta-merta melalui DuitNow semasa kutipan.',
+          },
+        ],
+        allLink: 'Lihat semua soalan',
+      },
+      cta: {
+        heading: 'Sedia mengosongkan elektronik anda?',
+        subtext:
+          'Tempah kutipan rumah percuma, atau dapatkan sebut harga untuk perniagaan anda.',
+      },
+    },
     hero: {
       eyebrow: 'Apa yang kami lakukan',
       headline: 'Perkhidmatan kutipan e-waste',
