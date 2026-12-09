@@ -32,13 +32,16 @@ const CoreInsightBanner = () => {
             </div>
 
             {/* Right: Recycling Hub white icon */}
+            {/* Sized in CSS: the file is 1000×1000, which otherwise takes
+                the card's width and squeezes the text. */}
             <div className="shrink-0 opacity-90 md:pr-4">
               <Image
                 src={ASSETS.logo.symbolWhite}
                 alt="Recycling Hub"
                 width={LOGO_SIZE.symbol.width}
                 height={LOGO_SIZE.symbol.height}
-                className="object-contain"
+                sizes="160px"
+                className="size-24 object-contain md:size-40"
               />
             </div>
           </div>
