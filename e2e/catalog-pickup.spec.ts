@@ -1,7 +1,7 @@
-import type { APIRequestContext } from '@playwright/test';
 import { expect, test } from '@playwright/test';
 
 import { loginAs } from './helpers/auth';
+import { retireCatalog, seedCatalog } from './helpers/catalog';
 import { requestAction } from './helpers/orderActions';
 import { attachPhoto, mockStorageUploads } from './helpers/storage';
 
@@ -11,25 +11,21 @@ import { attachPhoto, mockStorageUploads } from './helpers/storage';
  * price as a hint — the evaluator still sets the price.
  */
 
-type CatalogItem = { id: string; slug: string };
-
-const laptops = async (request: APIRequestContext) =>
-  (
-    (await (
-      await request.get('/api/v1/catalog/items/')
-    ).json()) as CatalogItem[]
-  ).find((item) => item.slug === 'laptops')!;
-
 test('an order names a catalog item and evaluation shows its guide price', async ({
   page,
 }) => {
   await loginAs(page, 'admin');
   await mockStorageUploads(page);
-  const item = await laptops(page.request);
-  // Guide prices for the hint; put back at the end.
-  await page.request.patch(`/api/v1/catalog/items/${item.id}/`, {
-    data: { price_working: '50.00', price_not_working: '8.00' },
-  });
+  // The catalog starts empty: add an item with guide prices for the hint.
+  const stamp = Date.now();
+  const seeded = await seedCatalog(page.request, `E2E Computers ${stamp}`, [
+    {
+      name: `E2E Laptops ${stamp}`,
+      price_working: '50.00',
+      price_not_working: '8.00',
+    },
+  ]);
+  const option = `E2E Laptops ${stamp} (E2E Computers ${stamp})`;
 
   try {
     const created = await (
@@ -46,9 +42,9 @@ test('an order names a catalog item and evaluation shows its guide price', async
 
     await page.getByRole('button', { name: 'Add another item' }).click();
     const itemSelect = page.locator('[data-field="catalog_item"] select');
-    await expect(
-      itemSelect.locator('option', { hasText: 'Laptops (Computers)' }),
-    ).toHaveCount(1);
+    await expect(itemSelect.locator('option', { hasText: option })).toHaveCount(
+      1,
+    );
 
     // "Other" needs a description.
     await itemSelect.selectOption({ label: 'Other (describe it)' });
@@ -57,7 +53,7 @@ test('an order names a catalog item and evaluation shows its guide price', async
     ).toBeVisible();
 
     // A catalog item fills in the E-waste material.
-    await itemSelect.selectOption({ label: 'Laptops (Computers)' });
+    await itemSelect.selectOption({ label: option });
     await expect(page.locator('[data-field="other_description"]')).toHaveCount(
       0,
     );
@@ -76,7 +72,11 @@ test('an order names a catalog item and evaluation shows its guide price', async
       new RegExp(`/admin/pickup-requests/${created.id}([?]|$)`),
     );
     // "Laptops (E-waste) — 2 units" on the order card.
-    await expect(page.getByText(/Laptops\s*\(E-waste\)/).first()).toBeVisible();
+    await expect(
+      page
+        .getByText(new RegExp(`E2E Laptops ${stamp}\\s*\\(E-waste\\)`))
+        .first(),
+    ).toBeVisible();
 
     // Evaluation: the catalog price is a hint, the evaluator decides.
     await requestAction(page, 'Evaluate');
@@ -86,9 +86,7 @@ test('an order names a catalog item and evaluation shows its guide price', async
     ).toBeVisible();
     await expect(dialog.getByLabel('Total price')).toHaveValue('');
   } finally {
-    await page.request.patch(`/api/v1/catalog/items/${item.id}/`, {
-      data: { price_working: null, price_not_working: null },
-    });
+    await retireCatalog(page.request, seeded);
   }
 });
 
