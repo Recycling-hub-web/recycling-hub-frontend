@@ -749,6 +749,53 @@ const en = {
     },
 
     page: {
+      heroImageAlt:
+        'Old electronics and electrical appliances waiting to be recycled',
+      servicesHeading: 'Choose the e-waste service that fits you',
+      servicesIntro:
+        'For a home clear-out, an office refresh or retiring data-bearing equipment.',
+      dataSafe: {
+        heading: 'Recycle the device. Keep the data private.',
+        description:
+          'Storage in your electronics is dealt with before anything is recycled.',
+        imageAlt: 'Circuit boards from recycled computers',
+        cards: [
+          {
+            title: 'Secure data erasure',
+            body: 'Drives and storage are wiped before the equipment is recycled.',
+          },
+          {
+            title: 'Physical destruction',
+            body: 'Storage that cannot be wiped, or that you want destroyed, is physically destroyed.',
+          },
+          {
+            title: 'Destruction certificates',
+            body: 'Businesses get a data destruction certificate and collection records.',
+          },
+        ],
+      },
+      areas: {
+        heading: 'Where we collect',
+        description:
+          'Book online or on WhatsApp and share your address so we can confirm access and timing.',
+        regions: [
+          {
+            title: 'Klang Valley',
+            subtitle: 'Homes and businesses',
+            places:
+              'Kuala Lumpur · Petaling Jaya · Shah Alam · Subang Jaya · Klang · Puchong · Cheras · Cyberjaya · Putrajaya',
+          },
+          {
+            title: 'Across Malaysia',
+            subtitle: 'Businesses',
+            places:
+              'Collection anywhere in Malaysia, quoted on your equipment and volume.',
+          },
+        ],
+        cta: 'Request a business quote',
+      },
+      trust:
+        'is a registered Malaysian company. We collect e-waste from homes in the Klang Valley and from businesses across Malaysia, and recycle it through DOE-registered channels.',
       seeServices: 'See our services',
       acceptedLink: 'See which electronics and electrical appliances we accept',
       steps: [
