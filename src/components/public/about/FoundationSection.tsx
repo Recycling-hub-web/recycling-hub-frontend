@@ -76,7 +76,7 @@ const FoundationSection = () => {
                         className={`block font-montserrat font-bold transition-all duration-500 ${
                           activeIndex === i
                             ? 'text-4xl text-neutral-950'
-                            : 'text-2xl text-slate-300 hover:text-slate-600'
+                            : 'text-2xl text-slate-500 hover:text-slate-700'
                         }`}
                       >
                         {label}

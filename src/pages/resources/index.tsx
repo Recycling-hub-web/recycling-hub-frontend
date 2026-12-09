@@ -13,14 +13,12 @@ import type { NextPageWithLayout } from '../../types/next';
 const ResourcesPage: NextPageWithLayout = () => {
   const {
     resources: { hero },
+    seo,
   } = useDictionary();
 
   return (
     <>
-      <Meta
-        title="Resources — Recycling Hub E-Waste Guides & Compliance"
-        description="Guides on DOE registration, SW110 compliance, certified data destruction, ESG reporting, and how to prepare for your e-waste pickup."
-      />
+      <Meta {...seo.resources} />
       <ReusableHero headline={hero.headline} description={hero.description} />
       <ResourcesGrid />
 

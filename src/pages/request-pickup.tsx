@@ -15,6 +15,7 @@ import type { NextPageWithLayout } from '../types/next';
 const RequestPickupPage: NextPageWithLayout = () => {
   const {
     pickupRequest: { hero: defaultHero, businessHero, typeSelector },
+    seo,
   } = useDictionary();
   // The public site offers two paths only: a callback (phone number
   // only) or a business/bulk request (the full form). null means
@@ -35,10 +36,7 @@ const RequestPickupPage: NextPageWithLayout = () => {
 
   return (
     <>
-      <Meta
-        title="Request a Pickup — Recycling Hub"
-        description="Request a free, scheduled doorstep collection for your e-waste. No account needed."
-      />
+      <Meta {...seo.requestPickup} />
       <ReusableHero
         headline={hero.headline}
         headlineAccent={hero.headlineAccent}

@@ -5,8 +5,6 @@ import { useEffect, useRef, useState } from 'react';
 
 import { SmoothScroll } from '../components/ui/SmoothScroll';
 import { ToastProvider } from '../components/ui/toast/ToastContext';
-import { AuthProvider } from '../contexts/AuthContext';
-import { AuthFlowProvider } from '../contexts/AuthFlowContext';
 import type { AppPropsWithLayout } from '../types/next';
 
 const MyApp = ({ Component, pageProps }: AppPropsWithLayout) => {
@@ -40,22 +38,21 @@ const MyApp = ({ Component, pageProps }: AppPropsWithLayout) => {
   const getLayout = Component.getLayout ?? ((page) => page);
 
   return (
-    <AuthProvider>
-      <AuthFlowProvider>
-        <ToastProvider>
-          <SmoothScroll root>
-            <div
-              ref={wrapperRef}
-              className={`page-transition-enter transition-opacity duration-200 ${
-                transitioning ? 'opacity-30' : 'opacity-100'
-              }`}
-            >
-              {getLayout(<Component {...pageProps} />)}
-            </div>
-          </SmoothScroll>
-        </ToastProvider>
-      </AuthFlowProvider>
-    </AuthProvider>
+    // No AuthProvider here: the public site never uses the signed-in user,
+    // and loading it cost every visitor two failing API calls per page.
+    // The staff portal (src/app) has its own providers.
+    <ToastProvider>
+      <SmoothScroll root>
+        <div
+          ref={wrapperRef}
+          className={`page-transition-enter transition-opacity duration-200 ${
+            transitioning ? 'opacity-30' : 'opacity-100'
+          }`}
+        >
+          {getLayout(<Component {...pageProps} />)}
+        </div>
+      </SmoothScroll>
+    </ToastProvider>
   );
 };
 

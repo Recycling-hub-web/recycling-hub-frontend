@@ -32,6 +32,31 @@ import { authEn } from './portalAuth';
 
 const en = {
   seo: {
+    contact: {
+      title: 'Contact — Recycling Hub E-Waste Collection',
+      description:
+        "Have a question about e-waste collection or bulk disposal? We're here to help. Reach us by email or WhatsApp.",
+    },
+    resources: {
+      title: 'Resources — Recycling Hub E-Waste Guides & Compliance',
+      description:
+        'Guides on DOE registration, SW110 compliance, certified data destruction, ESG reporting, and how to prepare for your e-waste pickup.',
+    },
+    requestPickup: {
+      title: 'Request a Pickup — Recycling Hub',
+      description:
+        'Request a free, scheduled doorstep collection for your e-waste. No account needed.',
+    },
+    privacy: {
+      title: 'Privacy Policy — Recycling Hub',
+      description:
+        "How Recycling Hub collects, uses, and protects your personal data in accordance with Malaysia's Personal Data Protection Act 2010.",
+    },
+    terms: {
+      title: 'Terms of Service — Recycling Hub',
+      description:
+        "The terms and conditions governing your use of Recycling Hub's e-waste collection and disposal services.",
+    },
     home: {
       title: 'E-waste recycling Malaysia | Free pickup | Recycling Hub',
       description:
@@ -1372,8 +1397,8 @@ const en = {
     },
     hero: {
       eyebrow: 'Who We Are',
-      headline: 'Our Founders.',
-      headlineAccent: 'One Mandate: Built for Malaysia.',
+      headline: 'One Mandate:',
+      headlineAccent: 'Built for Malaysia.',
       description:
         'We are a team based in the Klang Valley. We built Recycling Hub because Malaysian homes and businesses deserved an e-waste collector that was registered, documented, and honest about what happens to your items after pickup.',
     },
@@ -1444,27 +1469,6 @@ const en = {
           description:
             'Public sector agencies, GLCs, and registered non-profits that need procurement-ready compliance and transparent, auditable documentation.',
         },
-      ],
-    },
-    founders: {
-      eyebrow: 'The Team',
-      heading: 'Our Founders',
-      people: [
-        {
-          name: 'Anas Alhaj',
-          role: 'Chief Executive Officer',
-          initials: 'AA',
-          hidden: false,
-        },
-        {
-          name: 'Adnan Madi',
-          role: 'Chief Technology Officer',
-          initials: 'AM',
-          hidden: false,
-        },
-        // TODO: name + role of the third founder. Hidden from the live
-        // page until filled in — set `hidden: false` once it is.
-        { name: 'TODO: name', role: 'TODO: role', initials: '', hidden: true },
       ],
     },
   },
@@ -2075,7 +2079,7 @@ const en = {
           blocks: [
             {
               type: 'p',
-              text: 'By accessing our website (recyclinghub.eco), booking a pickup, or otherwise engaging Recycling Hub, operated by RECYCLING HUB SDN. BHD. (202601029453 / 1691548-U) ("we", "us", "our"), for any service, you agree to be bound by these Terms of Service. If you do not agree, please do not use our website or services.',
+              text: 'By accessing our website (recyclinghub.eco), booking a pickup, or otherwise engaging Recycling Hub, operated by RECYCLING HUB SDN. BHD. ("we", "us", "our"), for any service, you agree to be bound by these Terms of Service. If you do not agree, please do not use our website or services.',
             },
             {
               type: 'p',
@@ -2265,7 +2269,7 @@ const en = {
             {
               type: 'p-link',
               prefix:
-                'Recycling Hub ("we", "us", "our") is operated by RECYCLING HUB SDN. BHD. (202601029453 / 1691548-U), a DOE-registered e-waste collection and recycling company operating in Malaysia, serving homes in the Klang Valley and businesses across Malaysia. Our registered contact email is ',
+                'Recycling Hub ("we", "us", "our") is operated by RECYCLING HUB SDN. BHD., a DOE-registered e-waste collection and recycling company operating in Malaysia, serving homes in the Klang Valley and businesses across Malaysia. Our registered contact email is ',
               linkText: BRAND.email,
               suffix: '.',
               href: `mailto:${BRAND.email}`,

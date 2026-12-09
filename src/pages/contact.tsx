@@ -11,14 +11,12 @@ import type { NextPageWithLayout } from '../types/next';
 const ContactPage: NextPageWithLayout = () => {
   const {
     contact: { hero },
+    seo,
   } = useDictionary();
 
   return (
     <>
-      <Meta
-        title="Contact — Recycling Hub E-Waste Collection"
-        description="Have a question about e-waste collection or bulk disposal? We're here to help. Reach us by email or WhatsApp."
-      />
+      <Meta {...seo.contact} />
       <ReusableHero
         headline={hero.headline}
         headlineAccent={hero.headlineAccent}

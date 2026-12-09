@@ -78,7 +78,7 @@ const SolutionCard = ({
           {title}
         </h3>
         <p
-          className={`mt-3 flex-1 leading-relaxed text-slate-500 ${
+          className={`mt-3 flex-1 leading-relaxed text-slate-600 ${
             featured ? 'text-sm md:text-base' : 'text-sm'
           }`}
         >

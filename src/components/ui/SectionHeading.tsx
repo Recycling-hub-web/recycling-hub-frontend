@@ -30,7 +30,7 @@ const SectionHeading = ({
       <FadeIn delay={0.35}>
         <p
           className={`mx-auto mt-4 max-w-2xl text-base leading-relaxed md:text-lg ${
-            light ? 'text-white/65' : 'text-slate-500'
+            light ? 'text-white/65' : 'text-slate-600'
           }`}
         >
           {subtext}

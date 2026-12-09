@@ -212,7 +212,7 @@ const HowItWorks = () => {
                           className="flex items-start gap-3"
                         >
                           <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-slate-400" />
-                          <span className="text-base leading-relaxed text-slate-500">
+                          <span className="text-base leading-relaxed text-slate-600">
                             <span className="font-bold text-slate-900">
                               {b.bold}
                             </span>

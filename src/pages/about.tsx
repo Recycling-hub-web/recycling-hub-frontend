@@ -3,7 +3,6 @@ import type { ReactElement } from 'react';
 import { Meta } from '../components/layout/Meta';
 import { CoreInsightBanner } from '../components/public/about/CoreInsightBanner';
 import { FoundationSection } from '../components/public/about/FoundationSection';
-import { FoundersSection } from '../components/public/about/FoundersSection';
 import { StatisticsSection } from '../components/public/about/StatisticsSection';
 import { WhoWeWorkWith } from '../components/public/about/WhoWeWorkWith';
 import { AcceptedItemsSection } from '../components/public/shared/AcceptedItemsSection';
@@ -34,7 +33,6 @@ const AboutPage: NextPageWithLayout = () => {
       <div className="relative z-30">
         <WhoWeWorkWith />
         <AcceptedItemsSection />
-        <FoundersSection />
       </div>
     </>
   );

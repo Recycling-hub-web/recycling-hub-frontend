@@ -105,9 +105,9 @@ const Footer = () => {
 
           {/* Services */}
           <div>
-            <h4 className="mb-4 text-xs font-semibold uppercase tracking-widest text-slate-600">
+            <h2 className="mb-4 text-xs font-semibold uppercase tracking-widest text-slate-600">
               {dict.footer.servicesHeading}
-            </h4>
+            </h2>
             <ul className="flex flex-col gap-2.5">
               {dict.footer.services.map(({ label, href }) => (
                 <li key={href}>
@@ -124,9 +124,9 @@ const Footer = () => {
 
           {/* Company */}
           <div>
-            <h4 className="mb-4 text-xs font-semibold uppercase tracking-widest text-slate-600">
+            <h2 className="mb-4 text-xs font-semibold uppercase tracking-widest text-slate-600">
               {dict.footer.companyHeading}
-            </h4>
+            </h2>
             <ul className="flex flex-col gap-2.5">
               {dict.footer.company.map(({ label, href }) => (
                 <li key={href}>
@@ -143,9 +143,9 @@ const Footer = () => {
 
           {/* Legal */}
           <div>
-            <h4 className="mb-4 text-xs font-semibold uppercase tracking-widest text-slate-600">
+            <h2 className="mb-4 text-xs font-semibold uppercase tracking-widest text-slate-600">
               {dict.footer.legalHeading}
-            </h4>
+            </h2>
             <ul className="flex flex-col gap-2.5">
               {dict.footer.legal.map(({ label, href }) => (
                 <li key={href}>

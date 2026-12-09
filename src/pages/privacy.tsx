@@ -10,14 +10,12 @@ import type { NextPageWithLayout } from '../types/next';
 const PrivacyPage: NextPageWithLayout = () => {
   const {
     legal: { privacy: content },
+    seo,
   } = useDictionary();
 
   return (
     <>
-      <Meta
-        title="Privacy Policy — Recycling Hub"
-        description="How Recycling Hub collects, uses, and protects your personal data in accordance with Malaysia's Personal Data Protection Act 2010."
-      />
+      <Meta {...seo.privacy} />
 
       <ReusableHero
         headline={content.hero.headline}

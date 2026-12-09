@@ -57,7 +57,7 @@ const ContentGrid = ({
                 <h3 className="font-montserrat text-base font-extrabold text-neutral-950">
                   {title}
                 </h3>
-                <p className="mt-3 flex-1 text-sm leading-relaxed text-slate-500">
+                <p className="mt-3 flex-1 text-sm leading-relaxed text-slate-600">
                   {summary}
                 </p>
                 <p className="mt-5 text-xs font-semibold text-brand-700">

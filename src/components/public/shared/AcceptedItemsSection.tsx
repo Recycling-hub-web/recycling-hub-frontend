@@ -1,36 +1,19 @@
 import { FaWhatsapp } from 'react-icons/fa6';
-import {
-  LuCheck,
-  LuHardDrive,
-  LuLaptop,
-  LuMicrowave,
-  LuMonitor,
-  LuPrinter,
-  LuSmartphone,
-} from 'react-icons/lu';
+import { LuArrowRight, LuCheck } from 'react-icons/lu';
 
 import { BRAND } from '../../../constants/content';
 import { useDictionary } from '../../../hooks/useDictionary';
 import { PublicButton } from '../../ui/buttons/PublicButton';
 import { SectionHeading } from '../../ui/SectionHeading';
 
-// One icon per category, in the dictionary's category order.
-const CATEGORY_ICONS = [
-  LuSmartphone,
-  LuLaptop,
-  LuPrinter,
-  LuMonitor,
-  LuHardDrive,
-  LuMicrowave,
-];
-
-/** "What can I recycle?" — the six categories of electronic and electrical
- * items we take, a send-a-photo WhatsApp link for anything unsure, and the
- * pickup rules in one line, so a visitor knows before booking. Shared by
- * the Home, Services and About pages. */
+/** "What can I recycle?" — the pickup rules in one line, a link to the
+ * Accepted Devices catalog (managed by admins, so never out of date
+ * here) and a send-a-photo WhatsApp link for anything unsure. Shared by
+ * the Home and About pages. */
 const AcceptedItemsSection = () => {
   const {
     home: { accepted },
+    nav,
   } = useDictionary();
   return (
     <section
@@ -58,37 +41,13 @@ const AcceptedItemsSection = () => {
           ))}
         </ul>
 
-        <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {accepted.categories.map((category, index) => {
-            const Icon = CATEGORY_ICONS[index] ?? LuCheck;
-            return (
-              <div
-                key={category.title}
-                className="rounded-2xl border border-slate-200 bg-white p-5"
-              >
-                <span className="flex size-11 items-center justify-center rounded-xl bg-brand-50 text-brand-700">
-                  <Icon className="size-5" aria-hidden />
-                </span>
-                <h3 className="mt-4 text-base font-semibold text-neutral-950">
-                  {category.title}
-                </h3>
-                <p className="mt-1 text-sm text-slate-600">
-                  {category.description}
-                </p>
-                <ul className="mt-3 space-y-1.5 text-sm text-slate-600">
-                  {category.items.map((item) => (
-                    <li key={item} className="flex gap-2">
-                      <LuCheck
-                        className="mt-0.5 size-4 shrink-0 text-brand-600"
-                        aria-hidden
-                      />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            );
-          })}
+        {/* What we accept lives in the admin-managed catalog on /devices,
+            so this section points there instead of listing items. */}
+        <div className="mt-8">
+          <PublicButton href="/devices">
+            {nav.acceptedDevices}
+            <LuArrowRight className="ml-2 size-4" aria-hidden />
+          </PublicButton>
         </div>
 
         <div className="mt-6 flex flex-col gap-4 rounded-2xl bg-brand-50 p-5 sm:flex-row sm:items-center sm:justify-between">

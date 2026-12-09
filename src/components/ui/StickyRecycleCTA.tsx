@@ -15,6 +15,8 @@ const StickyRecycleCTA = () => {
   const [visible, setVisible] = useState(false);
   const { nav } = useDictionary();
 
+  const [footerInView, setFooterInView] = useState(false);
+
   useEffect(() => {
     setMounted(true);
     const onScroll = () => setVisible(window.scrollY > SCROLL_THRESHOLD);
@@ -22,6 +24,19 @@ const StickyRecycleCTA = () => {
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
+
+  // Step aside once the footer shows, so the bar never covers its links
+  // and copyright line.
+  useEffect(() => {
+    const footer = document.querySelector('footer');
+    if (!footer || typeof IntersectionObserver === 'undefined')
+      return undefined;
+    const observer = new IntersectionObserver(([entry]) =>
+      setFooterInView(Boolean(entry?.isIntersecting)),
+    );
+    observer.observe(footer);
+    return () => observer.disconnect();
+  }, [pathname]);
 
   if (
     !mounted ||
@@ -35,7 +50,7 @@ const StickyRecycleCTA = () => {
 
   return createPortal(
     <AnimatePresence>
-      {visible && (
+      {visible && !footerInView && (
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
