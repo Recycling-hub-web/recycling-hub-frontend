@@ -9,6 +9,8 @@ type FaqAccordionProps = {
   heading: ReactNode;
   footer?: ReactNode;
   sectionClassName?: string;
+  /** Width/padding of the inner column; '' lets a parent grid size it. */
+  containerClassName?: string;
   answerClassName?: string;
 };
 
@@ -38,13 +40,14 @@ const FaqAccordion = ({
   heading,
   footer,
   sectionClassName = 'bg-white py-20 md:py-28',
+  containerClassName = 'mx-auto max-w-3xl px-5 md:px-8',
   answerClassName = 'text-slate-600',
 }: FaqAccordionProps) => {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
     <section className={sectionClassName}>
-      <div className="mx-auto max-w-3xl px-5 md:px-8">
+      <div className={containerClassName}>
         {heading}
 
         <div className="flex flex-col gap-3">

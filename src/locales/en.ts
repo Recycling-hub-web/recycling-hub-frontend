@@ -242,11 +242,122 @@ const en = {
       quoteLink: 'Request an e-waste pickup quote',
     },
 
+    marquee: [
+      'Free home pickup for 3+ items',
+      'Instant DuitNow payment',
+      'Certified data destruction',
+      'Business collection across Malaysia',
+      'DOE-registered recycling',
+      'Homes in the Klang Valley',
+    ],
+    landing: {
+      servicesHeading: 'E-waste collection services for homes and businesses',
+      servicesIntro:
+        'From a few old phones at home to an office clear-out, choose the collection that fits.',
+      serviceTags: {
+        'collection-pickup': 'Home',
+        'bulk-industrial-collection': 'Business',
+        'certified-data-destruction': 'Data',
+      },
+      explore: 'Explore more',
+      quoteBand: {
+        text: "We're ready to collect your e-waste",
+        link: 'Get a business quote',
+      },
+      why: {
+        heading: 'Why homes and businesses choose Recycling Hub',
+        body: 'Registered, documented e-waste collection that is simple for homes and compliant for businesses.',
+        imageAlt: 'Copper wiring recovered from recycled electronics',
+        overlays: ['DOE-registered recycling', 'Certified data destruction'],
+        features: [
+          {
+            title: 'Free home pickup',
+            body: 'Free in the Klang Valley for 3 or more items.',
+          },
+          {
+            title: 'Paid instantly',
+            body: 'DuitNow payment the moment we collect.',
+          },
+          {
+            title: 'Data destroyed properly',
+            body: 'Storage is wiped or destroyed before recycling.',
+          },
+          {
+            title: 'Across Malaysia',
+            body: 'Business collection anywhere in Malaysia, by quote.',
+          },
+        ],
+        cta: 'Get a free quote',
+      },
+      processHeading: 'Our easy and simple pickup process',
+      area: {
+        heading: 'Areas we serve',
+        sub: 'Free home pickup across the Klang Valley, and business collection anywhere in Malaysia.',
+        cities: [
+          'Kuala Lumpur',
+          'Petaling Jaya',
+          'Shah Alam',
+          'Subang Jaya',
+          'Klang',
+          'Puchong',
+          'Cheras',
+          'Cyberjaya',
+          'Putrajaya',
+        ],
+        cta: 'Check availability',
+      },
+      faqSupport: {
+        title: 'Still have questions?',
+        body: 'Message us on WhatsApp or send us a note — we reply during business hours.',
+        cta: 'Get in touch',
+      },
+      finalCta: {
+        heading: 'Your partner for responsible e-waste recycling',
+        body: 'Book a free home pickup, or get a quote for your business.',
+        imageAlt: 'Old computer monitors ready for recycling',
+      },
+    },
+    missionVision: {
+      heading:
+        'Building a cleaner Malaysia through responsible e-waste recycling',
+      body: 'Every collection registered, every item accounted for, and every byte of data properly destroyed — for homes and businesses alike.',
+      imageAlt: 'A pile of old electronics waiting to be recycled',
+      cards: [
+        {
+          title: 'Mission — Documented collection made easy',
+          body: 'Free for homes, compliant and reported for businesses, and safe for your data either way.',
+          points: [
+            'Free home pickup for 3+ items',
+            'Records and certificates for businesses',
+          ],
+          imageAlt: 'Old mobile phones collected for recycling',
+        },
+        {
+          title: 'Vision — Nothing left to informal scrap',
+          body: 'A Malaysia where no old electronic or electrical item ends up with an informal scrap dealer.',
+          points: ['Every collection registered', 'Data properly destroyed'],
+          imageAlt: 'Copper cables and wires sorted for recycling',
+        },
+      ],
+    },
+    callbackIntro: {
+      heading: 'E-waste collection you can rely on',
+      body: 'Leave your number and we will call you back to arrange a pickup. Homes in the Klang Valley get free pickup for 3 or more items; businesses across Malaysia get a quote.',
+      points: [
+        'Free home pickup for 3+ items',
+        'Instant DuitNow payment',
+        'Certified data destruction',
+        'Business collection across Malaysia',
+      ],
+      moreLink: 'More about us',
+    },
     hero: {
+      callLabel: 'WhatsApp us anytime',
       headlinePrefix: 'E-waste recycling',
       headlinePill: 'Malaysia',
       headlineSuffix: '',
-      imageAlt: 'Old televisions and electronic equipment on shelves',
+      imageAlt:
+        'A heap of old computer monitors and TVs waiting to be recycled',
       subheadline:
         'E-waste recycling Malaysia starts at your doorstep. Recycling Hub offers free home pickup in the Klang Valley for at least 3 items, with instant DuitNow payment. Businesses across Malaysia can arrange bulk collection, certified data destruction and compliance documents.',
       cta: 'Book Pickup',

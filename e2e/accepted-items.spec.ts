@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 
 /**
  * Public website content (EN + BM): the "What can I recycle?" section on
- * Home and About (linking to /devices), the pickup form; the FAQ's accepted-items,
+ * About (linking to /devices), the landing page's sections, the pickup form; the FAQ's accepted-items,
  * service-area and minimum answers; the company line in the footer;
  * and animated headings keeping real spaces.
  */
@@ -16,19 +16,16 @@ for (const [locale, prefix] of [
   ['en', ''],
   ['bm', '/bm'],
 ] as const) {
-  // /services links to /devices instead of repeating the categories.
-  for (const path of ['', '/about']) {
-    test(`${locale}${path || ' home'}: links to the accepted devices catalog`, async ({
-      page,
-    }) => {
-      await page.goto(`${prefix}${path}` || '/');
-      await expect(
-        page
-          .locator('#what-we-accept')
-          .getByRole('link', { name: CATALOG_LINK[locale] }),
-      ).toHaveAttribute('href', `${prefix}/devices`);
-    });
-  }
+  test(`${locale} about: links to the accepted devices catalog`, async ({
+    page,
+  }) => {
+    await page.goto(`${prefix}/about`);
+    await expect(
+      page
+        .locator('#what-we-accept')
+        .getByRole('link', { name: CATALOG_LINK[locale] }),
+    ).toHaveAttribute('href', `${prefix}/devices`);
+  });
 
   test(`${locale}: every page's footer names the company`, async ({ page }) => {
     await page.goto(`${prefix}/contact`);
@@ -38,21 +35,50 @@ for (const [locale, prefix] of [
   });
 }
 
-test('home: the WhatsApp ask-first link and free-pickup facts', async ({
-  page,
-}) => {
+test('home: the WhatsApp link and free-pickup facts', async ({ page }) => {
   await page.goto('/');
-  const section = page.locator('#what-we-accept');
   await expect(
-    section.getByText('Free home pickup for 3+ items', { exact: true }),
+    page.getByText('Free home pickup for 3+ items', { exact: true }).first(),
   ).toBeVisible();
   await expect(
-    section.getByRole('link', { name: /WhatsApp/ }).first(),
-  ).toHaveAttribute('href', /^https:\/\/wa\.me\/601167663035\?text=/);
+    page.locator('main').getByRole('link', { name: /WhatsApp us anytime/ }),
+  ).toHaveAttribute('href', /^https:\/\/wa\.me\/601167663035/);
+});
+
+test('home: landing sections link to the right places', async ({ page }) => {
+  await page.goto('/');
+  const main = page.locator('main');
+  await expect(main.getByRole('heading', { level: 1 })).toContainText(
+    'E-waste recycling',
+  );
+  for (const slug of [
+    'collection-pickup',
+    'bulk-industrial-collection',
+    'certified-data-destruction',
+  ]) {
+    // eslint-disable-next-line no-await-in-loop
+    await expect(main.locator(`a[href="/services#${slug}"]`)).toHaveCount(1);
+  }
+  await expect(
+    main.getByRole('link', { name: /Get a business quote/ }).first(),
+  ).toHaveAttribute('href', '/request-quote');
+  await expect(main.locator('#how-it-works ol > li')).toHaveCount(3);
+  await expect(main.getByText('Cyberjaya', { exact: true })).toBeVisible();
+  await expect(
+    main.getByRole('link', { name: /Get in touch/ }),
+  ).toHaveAttribute('href', '/contact');
+
+  await page.goto('/bm');
+  await expect(
+    page
+      .locator('main')
+      .getByRole('link', { name: /Lihat lagi/ })
+      .first(),
+  ).toHaveAttribute('href', '/bm/services#collection-pickup');
 });
 
 test('animated headings keep real spaces between words', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/about');
   const heading = page
     .locator('#what-we-accept')
     .getByRole('heading', { level: 2 })

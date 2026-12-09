@@ -40,7 +40,17 @@ const INITIAL_STATE: FormState = {
  * see the quick-pickup-requests plan for why); staff complete the rest
  * later via CreatePickupRequestView's convert path, which links back to
  * this same submission. */
-const QuickPickupRequestForm = () => {
+type QuickPickupRequestFormProps = {
+  /** Just the card, for a page that lays it out itself (Home). */
+  bare?: boolean;
+  /** The landing style: thick brand border on a light tint. */
+  featured?: boolean;
+};
+
+const QuickPickupRequestForm = ({
+  bare = false,
+  featured = false,
+}: QuickPickupRequestFormProps) => {
   const {
     pickupRequest: { quickForm: content },
     countryCallingCode,
@@ -115,80 +125,90 @@ const QuickPickupRequestForm = () => {
       />
     );
 
+  const card = (
+    <FadeIn>
+      <div
+        className={
+          featured
+            ? 'rounded-[1.75rem] border-[6px] border-brand-300 bg-brand-50/70 p-6 md:p-8'
+            : 'rounded-3xl border border-slate-200 p-6 shadow-sm md:p-8'
+        }
+      >
+        <h2 className="text-xl font-bold text-neutral-950">
+          {content.heading}
+        </h2>
+        <p className="mt-2 text-sm text-slate-500">{content.subheading}</p>
+
+        <ValidatedForm
+          onSubmit={handleSubmit}
+          validationMode="external"
+          fieldErrors={errors}
+          errorSummaryLabel={content.errorSummary}
+          noValidate
+          className="mt-6"
+        >
+          <div className="inline-flex w-full rounded-full border border-slate-200 bg-slate-50 p-1">
+            {(Object.keys(REQUEST_TYPE_ICONS) as PickupRequestType[]).map(
+              (type) => {
+                const Icon = REQUEST_TYPE_ICONS[type];
+                const active = type === formData.request_type;
+                return (
+                  <button
+                    key={type}
+                    type="button"
+                    onClick={() => updateField('request_type', type)}
+                    aria-pressed={active}
+                    className={`flex flex-1 items-center justify-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-medium transition ${
+                      active
+                        ? 'bg-white text-brand-700 shadow-sm'
+                        : 'text-slate-500 hover:text-slate-700'
+                    }`}
+                  >
+                    <Icon size={16} />
+                    {type === 'individual'
+                      ? content.individual
+                      : content.business}
+                  </button>
+                );
+              },
+            )}
+          </div>
+
+          <div className="mt-4">
+            <PhoneInputField
+              label={content.phone}
+              dialCodeLabel={countryCallingCode}
+              dialCodeField="phone_dial_code"
+              numberField="phone_local"
+              placeholder={content.phonePlaceholder}
+              formData={formData}
+              errors={errors}
+              updateFormData={updateField}
+              disabled={submitting}
+            />
+          </div>
+
+          {apiError && (
+            <p role="alert" className="mt-4 text-sm text-red-700">
+              {apiError}
+            </p>
+          )}
+
+          <div className="mt-6">
+            <Button type="submit" disabled={submitting} className="w-full">
+              {submitting ? content.submittingButton : content.submitButton}
+            </Button>
+          </div>
+        </ValidatedForm>
+      </div>
+    </FadeIn>
+  );
+
+  if (bare) return card;
+
   return (
     <section className="bg-white py-16 md:py-20">
-      <div className="mx-auto max-w-md px-5 md:px-8">
-        <FadeIn>
-          <div className="rounded-3xl border border-slate-200 p-6 shadow-sm md:p-8">
-            <h2 className="text-xl font-bold text-neutral-950">
-              {content.heading}
-            </h2>
-            <p className="mt-2 text-sm text-slate-500">{content.subheading}</p>
-
-            <ValidatedForm
-              onSubmit={handleSubmit}
-              validationMode="external"
-              fieldErrors={errors}
-              errorSummaryLabel={content.errorSummary}
-              noValidate
-              className="mt-6"
-            >
-              <div className="inline-flex w-full rounded-full border border-slate-200 bg-slate-50 p-1">
-                {(Object.keys(REQUEST_TYPE_ICONS) as PickupRequestType[]).map(
-                  (type) => {
-                    const Icon = REQUEST_TYPE_ICONS[type];
-                    const active = type === formData.request_type;
-                    return (
-                      <button
-                        key={type}
-                        type="button"
-                        onClick={() => updateField('request_type', type)}
-                        aria-pressed={active}
-                        className={`flex flex-1 items-center justify-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-medium transition ${
-                          active
-                            ? 'bg-white text-brand-700 shadow-sm'
-                            : 'text-slate-500 hover:text-slate-700'
-                        }`}
-                      >
-                        <Icon size={16} />
-                        {type === 'individual'
-                          ? content.individual
-                          : content.business}
-                      </button>
-                    );
-                  },
-                )}
-              </div>
-
-              <div className="mt-4">
-                <PhoneInputField
-                  label={content.phone}
-                  dialCodeLabel={countryCallingCode}
-                  dialCodeField="phone_dial_code"
-                  numberField="phone_local"
-                  placeholder={content.phonePlaceholder}
-                  formData={formData}
-                  errors={errors}
-                  updateFormData={updateField}
-                  disabled={submitting}
-                />
-              </div>
-
-              {apiError && (
-                <p role="alert" className="mt-4 text-sm text-red-700">
-                  {apiError}
-                </p>
-              )}
-
-              <div className="mt-6">
-                <Button type="submit" disabled={submitting} className="w-full">
-                  {submitting ? content.submittingButton : content.submitButton}
-                </Button>
-              </div>
-            </ValidatedForm>
-          </div>
-        </FadeIn>
-      </div>
+      <div className="mx-auto max-w-md px-5 md:px-8">{card}</div>
     </section>
   );
 };

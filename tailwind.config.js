@@ -153,6 +153,11 @@ module.exports = {
           '0%, 100%': { opacity: '0.25' },
           '50%': { opacity: '0.45' },
         },
+        // The strip holds its items twice; sliding by half loops seamlessly.
+        marquee: {
+          '0%': { transform: 'translateX(0)' },
+          '100%': { transform: 'translateX(-50%)' },
+        },
       },
       animation: {
         'slide-in': 'slide-in 0.25s ease-out forwards',
@@ -163,6 +168,7 @@ module.exports = {
         'page-enter': 'page-enter 0.25s ease-out backwards',
         'logout-fade': 'logout-fade 0.3s ease-out both',
         'glow-pulse': 'glow-pulse 6s ease-in-out infinite',
+        marquee: 'marquee 40s linear infinite',
       },
     },
     screens: {
