@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { LuArrowLeft, LuArrowRight, LuClock } from 'react-icons/lu';
 
 import { useDictionary } from '../../../../hooks/useDictionary';
-import { Button } from '../../../ui/buttons/Button';
+import { ArrowPillLink } from '../../../ui/buttons/ArrowPillLink';
 import { AppDate } from '../../../ui/date/AppDate';
 import { fillTemplate } from '../../pickups/models/publicPickupRequestModel';
 import type { BlogPost } from '../types';
@@ -26,49 +26,50 @@ const PublicBlogPostView = ({
   const { blog } = useDictionary();
 
   return (
-    // pt-[calc(70px+2.5rem)] clears the Navbar's fixed positioning — same
-    // value ReusableHero uses, since this page has no hero of its own to
-    // do that automatically.
-    <article className="bg-white pb-16 pt-[calc(70px+2.5rem)] md:pb-20 md:pt-[calc(80px+3.5rem)]">
-      <div className="mx-auto max-w-3xl px-5 md:px-8">
-        <Link
-          href="/resources/blog"
-          className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-slate-500 hover:text-brand-700"
-        >
-          <LuArrowLeft className="size-4" />
-          {blog.back}
-        </Link>
+    <article className="bg-white pb-16 md:pb-20">
+      {/* Deep-green banner the navbar's white tab notches into. */}
+      <header className="px-2 pt-2 md:px-3 md:pt-3">
+        <div className="rounded-[2rem] bg-brand-900 px-5 pb-12 pt-[calc(78px+2.5rem)] md:px-8 md:pb-16 md:pt-[calc(92px+3.5rem)]">
+          <div className="mx-auto max-w-3xl">
+            <Link
+              href="/resources/blog"
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-white/10 px-4 text-sm font-medium text-white/80 hover:text-white"
+            >
+              <LuArrowLeft className="size-4" />
+              {blog.back}
+            </Link>
+            <p className="mt-6 text-xs font-semibold uppercase tracking-widest text-brand-200">
+              {blog.contentTypes[post.content_type]}
+            </p>
+            <h1 className="mt-2 font-montserrat text-3xl font-extrabold tracking-[-0.02em] text-white md:text-5xl">
+              {post.title}
+            </h1>
+            <p className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-white/80">
+              {post.published_at && (
+                <AppDate value={post.published_at} format="long" />
+              )}
+              {post.reading_time > 0 && (
+                <span className="inline-flex items-center gap-1">
+                  <LuClock className="size-3.5" aria-hidden />
+                  {fillTemplate(blog.minRead, { count: post.reading_time })}
+                </span>
+              )}
+            </p>
+            <p className="mt-1 text-xs text-white/65">
+              {blog.lastUpdated}:{' '}
+              <AppDate value={post.updated_at} format="long" />
+            </p>
+          </div>
+        </div>
+      </header>
 
-        <header>
-          <p className="mt-6 text-xs font-semibold uppercase tracking-widest text-brand-700">
-            {blog.contentTypes[post.content_type]}
-          </p>
-          <h1 className="mt-2 font-montserrat text-3xl font-extrabold tracking-[-0.02em] text-neutral-950 md:text-4xl">
-            {post.title}
-          </h1>
-          <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-slate-600">
-            {post.published_at && (
-              <AppDate value={post.published_at} format="long" />
-            )}
-            {post.reading_time > 0 && (
-              <span className="inline-flex items-center gap-1">
-                <LuClock className="size-3.5" aria-hidden />
-                {fillTemplate(blog.minRead, { count: post.reading_time })}
-              </span>
-            )}
-          </p>
-          <p className="mt-1 text-xs text-slate-500">
-            {blog.lastUpdated}:{' '}
-            <AppDate value={post.updated_at} format="long" />
-          </p>
-        </header>
-
+      <div className="mx-auto max-w-3xl px-5 pt-4 md:px-8">
         {post.cover_image?.public_url && (
           // eslint-disable-next-line @next/next/no-img-element -- remote/presigned URL, not a static asset
           <img
             src={post.cover_image.public_url}
             alt={post.cover_image_alt}
-            className="mt-8 h-64 w-full rounded-2xl object-cover md:h-96"
+            className="mt-8 h-64 w-full rounded-3xl object-cover md:h-96"
           />
         )}
 
@@ -102,18 +103,20 @@ const PublicBlogPostView = ({
           </section>
         )}
 
-        <aside className="mt-12 rounded-3xl border border-brand-100 bg-brand-50/60 p-6 md:p-8">
-          <h2 className="font-montserrat text-xl font-extrabold text-neutral-950">
+        <aside className="mt-12 rounded-[2rem] bg-brand-600 p-6 text-white md:p-8">
+          <h2 className="font-montserrat text-xl font-bold md:text-2xl">
             {blog.cta.heading}
           </h2>
-          <p className="mt-2 text-sm leading-relaxed text-slate-600">
+          <p className="mt-2 text-sm leading-relaxed text-white/90">
             {blog.cta.body}
           </p>
-          <div className="mt-5 flex flex-col gap-3 sm:flex-row">
-            <Button href="/request-pickup">{blog.cta.pickup}</Button>
-            <Button href="/request-quote" variant="secondary">
+          <div className="mt-6 flex flex-wrap gap-3">
+            <ArrowPillLink href="/request-pickup" tone="light">
+              {blog.cta.pickup}
+            </ArrowPillLink>
+            <ArrowPillLink href="/request-quote" tone="dark">
               {blog.cta.quote}
-            </Button>
+            </ArrowPillLink>
           </div>
         </aside>
       </div>

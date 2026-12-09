@@ -3,8 +3,14 @@ import Image from 'next/image';
 import { useDictionary } from '../../../hooks/useDictionary';
 import { ArrowPillLink } from '../../ui/buttons/ArrowPillLink';
 
+type FinalCtaProps = {
+  /** Defaults to the home page's closing copy. */
+  heading?: string;
+  body?: string;
+};
+
 /** Closing banner: photo behind dark brand green, with both bookings. */
-const FinalCta = () => {
+const FinalCta = ({ heading, body }: FinalCtaProps) => {
   const {
     nav,
     home: { landing },
@@ -23,10 +29,10 @@ const FinalCta = () => {
         <div className="absolute inset-0 -z-10 bg-gradient-to-r from-brand-900 via-brand-900/85 to-brand-900/40" />
         <div className="mx-auto max-w-6xl">
           <h2 className="max-w-2xl font-montserrat text-3xl font-bold leading-tight text-white md:text-5xl">
-            {landing.finalCta.heading}
+            {heading ?? landing.finalCta.heading}
           </h2>
           <p className="mt-4 max-w-xl leading-relaxed text-white/80">
-            {landing.finalCta.body}
+            {body ?? landing.finalCta.body}
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <ArrowPillLink href="/request-pickup" tone="light">

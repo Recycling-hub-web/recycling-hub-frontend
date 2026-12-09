@@ -12,7 +12,7 @@ import {
 import type { SERVICES } from '../../../constants/content';
 import { SERVICE_GROUPS } from '../../../constants/content';
 import { useDictionary } from '../../../hooks/useDictionary';
-import { PublicButton } from '../../ui/buttons/PublicButton';
+import { ArrowPillLink } from '../../ui/buttons/ArrowPillLink';
 
 type ServiceIconKey = (typeof SERVICES)[number]['icon'];
 
@@ -36,12 +36,12 @@ const ServiceSections = () => {
     <section
       id="services"
       aria-labelledby="services-heading"
-      className="scroll-mt-24 bg-white px-5 py-16 md:px-8"
+      className="scroll-mt-24 bg-white px-5 py-16 md:px-8 md:py-24"
     >
       <div className="mx-auto max-w-6xl">
         <h2
           id="services-heading"
-          className="font-montserrat text-2xl font-bold text-neutral-950 md:text-3xl"
+          className="font-montserrat text-3xl font-bold leading-tight text-neutral-950 md:text-4xl"
         >
           {copy.page.servicesHeading}
         </h2>
@@ -58,10 +58,10 @@ const ServiceSections = () => {
                 <article
                   key={slug}
                   id={slug}
-                  className="flex scroll-mt-28 flex-col rounded-2xl border border-slate-200 p-6"
+                  className="flex scroll-mt-28 flex-col rounded-3xl border border-slate-200 bg-white p-6 transition-colors hover:border-brand-600 md:p-7"
                 >
                   <div className="flex items-center gap-3">
-                    <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-700">
+                    <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-brand-600 text-white">
                       <Icon size={20} aria-hidden />
                     </span>
                     <h3 className="font-montserrat text-lg font-bold text-neutral-950">
@@ -88,16 +88,16 @@ const ServiceSections = () => {
                   </ul>
                   <div className="mt-auto pt-6">
                     {slug === 'collection-pickup' ? (
-                      <PublicButton href="/request-pickup">
+                      <ArrowPillLink href="/request-pickup">
                         {nav.requestPickup}
-                      </PublicButton>
+                      </ArrowPillLink>
                     ) : (
-                      <PublicButton
+                      <ArrowPillLink
                         href={`/request-quote?service=${slug}`}
-                        variant="secondary"
+                        tone="dark"
                       >
                         {copy.intent.quoteLink}
-                      </PublicButton>
+                      </ArrowPillLink>
                     )}
                   </div>
                 </article>

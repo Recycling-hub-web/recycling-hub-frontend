@@ -5,6 +5,7 @@ import { CoreInsightBanner } from '../components/public/about/CoreInsightBanner'
 import { FoundationSection } from '../components/public/about/FoundationSection';
 import { StatisticsSection } from '../components/public/about/StatisticsSection';
 import { WhoWeWorkWith } from '../components/public/about/WhoWeWorkWith';
+import { FinalCta } from '../components/public/home/FinalCta';
 import { AcceptedItemsSection } from '../components/public/shared/AcceptedItemsSection';
 import { ReusableHero } from '../components/ui/hero';
 import { useDictionary } from '../hooks/useDictionary';
@@ -24,16 +25,11 @@ const AboutPage: NextPageWithLayout = () => {
         description={hero.description}
       />
       <FoundationSection />
-      <div className="sticky top-20 z-[15] overflow-hidden rounded-t-3xl">
-        <CoreInsightBanner />
-      </div>
-      <div className="relative z-20">
-        <StatisticsSection />
-      </div>
-      <div className="relative z-30">
-        <WhoWeWorkWith />
-        <AcceptedItemsSection />
-      </div>
+      <CoreInsightBanner />
+      <StatisticsSection />
+      <WhoWeWorkWith />
+      <AcceptedItemsSection />
+      <FinalCta />
     </>
   );
 };

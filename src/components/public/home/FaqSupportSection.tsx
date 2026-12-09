@@ -5,8 +5,22 @@ import { useDictionary } from '../../../hooks/useDictionary';
 import { ArrowPillLink } from '../../ui/buttons/ArrowPillLink';
 import { FaqAccordion } from '../shared/FaqAccordion';
 
-/** FAQ accordion beside a "still have questions?" support card. */
-const FaqSupportSection = () => {
+type FaqSupportSectionProps = {
+  /** Defaults to the home page's FAQ. */
+  items?: readonly { question: string; answer: string }[];
+  heading?: string;
+  moreHref?: string;
+  moreLabel?: string;
+};
+
+/** FAQ accordion beside a "still have questions?" support card. Home by
+ * default; other pages pass their own questions. */
+const FaqSupportSection = ({
+  items,
+  heading,
+  moreHref,
+  moreLabel,
+}: FaqSupportSectionProps) => {
   const {
     home: { faq, landing },
   } = useDictionary();
@@ -15,20 +29,20 @@ const FaqSupportSection = () => {
     <section className="bg-white px-5 py-16 md:px-8 md:py-24">
       <div className="mx-auto grid max-w-6xl items-start gap-10 lg:grid-cols-[1fr_22rem] lg:gap-12">
         <FaqAccordion
-          items={faq.items}
+          items={items ?? faq.items}
           sectionClassName=""
           containerClassName=""
           heading={
             <h2 className="mb-8 font-montserrat text-3xl font-bold leading-tight text-neutral-950 md:text-4xl">
-              {faq.headline} {faq.headlineAccent}
+              {heading ?? `${faq.headline} ${faq.headlineAccent}`.trim()}
             </h2>
           }
           footer={
             <Link
-              href={faq.seeMoreHref}
+              href={moreHref ?? faq.seeMoreHref}
               className="mt-6 inline-block text-sm font-semibold text-brand-700 underline-offset-4 hover:underline"
             >
-              {faq.seeMoreLabel} →
+              {moreLabel ?? faq.seeMoreLabel} →
             </Link>
           }
         />
