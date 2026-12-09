@@ -10,14 +10,12 @@ import type { NextPageWithLayout } from '../types/next';
 const TermsPage: NextPageWithLayout = () => {
   const {
     legal: { terms: content },
+    seo,
   } = useDictionary();
 
   return (
     <>
-      <Meta
-        title="Terms of Service — Recycling Hub"
-        description="The terms and conditions governing your use of Recycling Hub's e-waste collection and disposal services."
-      />
+      <Meta {...seo.terms} />
 
       <ReusableHero
         headline={content.hero.headline}

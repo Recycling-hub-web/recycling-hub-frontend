@@ -1,46 +1,16 @@
-import { expect, type Page, test } from '@playwright/test';
+import { expect, test } from '@playwright/test';
 
 /**
- * Public website content (EN + BM): the six accepted-item categories on
- * Home, About and the pickup form; the FAQ's accepted-items,
+ * Public website content (EN + BM): the "What can I recycle?" section on
+ * Home and About (linking to /devices), the pickup form; the FAQ's accepted-items,
  * service-area and minimum answers; the company line in the footer;
  * the founders on About; and animated headings keeping real spaces.
  */
 
-const CATEGORIES = {
-  en: [
-    'Mobile Devices',
-    'Computers',
-    'Business & Office Equipment',
-    'Displays',
-    'Storage Devices',
-    'Home Appliances',
-  ],
-  bm: [
-    'Peranti Mudah Alih',
-    'Komputer',
-    'Peralatan Perniagaan & Pejabat',
-    'Paparan',
-    'Peranti Storan',
-    'Perkakas Rumah',
-  ],
-};
+// The "What can I recycle?" section points to the admin-managed catalog.
+const CATALOG_LINK = { en: 'Accepted Devices', bm: 'Peranti Diterima' };
 
 const COMPANY_LINE = 'RECYCLING HUB SDN. BHD. (202601029453 / 1691548-U)';
-
-const expectCategories = async (page: Page, titles: string[]) => {
-  const section = page.locator('#what-we-accept');
-  await expect(
-    section.getByRole('heading', { name: titles[0], exact: true }),
-  ).toBeVisible();
-  await Promise.all(
-    titles.map((title) =>
-      expect(
-        section.getByRole('heading', { name: title, exact: true }),
-      ).toBeVisible(),
-    ),
-  );
-};
 
 for (const [locale, prefix] of [
   ['en', ''],
@@ -48,11 +18,15 @@ for (const [locale, prefix] of [
 ] as const) {
   // /services links to /devices instead of repeating the categories.
   for (const path of ['', '/about']) {
-    test(`${locale}${path || ' home'}: shows the six accepted categories`, async ({
+    test(`${locale}${path || ' home'}: links to the accepted devices catalog`, async ({
       page,
     }) => {
       await page.goto(`${prefix}${path}` || '/');
-      await expectCategories(page, CATEGORIES[locale]);
+      await expect(
+        page
+          .locator('#what-we-accept')
+          .getByRole('link', { name: CATALOG_LINK[locale] }),
+      ).toHaveAttribute('href', `${prefix}/devices`);
     });
   }
 

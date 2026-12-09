@@ -291,7 +291,7 @@ const ServicesPage: NextPageWithLayout = () => {
         <h2 className="font-montserrat text-2xl font-bold text-white md:text-3xl">
           {page.cta.heading}
         </h2>
-        <p className="mx-auto mt-3 max-w-xl text-white/80">
+        <p className="mx-auto mt-3 max-w-xl text-white/90">
           {page.cta.subtext}
         </p>
         <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">

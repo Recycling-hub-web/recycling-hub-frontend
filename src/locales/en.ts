@@ -32,6 +32,31 @@ import { authEn } from './portalAuth';
 
 const en = {
   seo: {
+    contact: {
+      title: 'Contact — Recycling Hub E-Waste Collection',
+      description:
+        "Have a question about e-waste collection or bulk disposal? We're here to help. Reach us by email or WhatsApp.",
+    },
+    resources: {
+      title: 'Resources — Recycling Hub E-Waste Guides & Compliance',
+      description:
+        'Guides on DOE registration, SW110 compliance, certified data destruction, ESG reporting, and how to prepare for your e-waste pickup.',
+    },
+    requestPickup: {
+      title: 'Request a Pickup — Recycling Hub',
+      description:
+        'Request a free, scheduled doorstep collection for your e-waste. No account needed.',
+    },
+    privacy: {
+      title: 'Privacy Policy — Recycling Hub',
+      description:
+        "How Recycling Hub collects, uses, and protects your personal data in accordance with Malaysia's Personal Data Protection Act 2010.",
+    },
+    terms: {
+      title: 'Terms of Service — Recycling Hub',
+      description:
+        "The terms and conditions governing your use of Recycling Hub's e-waste collection and disposal services.",
+    },
     home: {
       title: 'E-waste recycling Malaysia | Free pickup | Recycling Hub',
       description:

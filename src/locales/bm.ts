@@ -25,6 +25,31 @@ import { authBm } from './portalAuth';
 
 const bm: Dictionary = {
   seo: {
+    contact: {
+      title: 'Hubungi Kami — Kutipan E-Sisa Recycling Hub',
+      description:
+        'Ada soalan tentang kutipan e-sisa atau pelupusan pukal? Kami sedia membantu. Hubungi kami melalui e-mel atau WhatsApp.',
+    },
+    resources: {
+      title: 'Sumber — Panduan & Pematuhan E-Sisa Recycling Hub',
+      description:
+        'Panduan tentang pendaftaran DOE, pematuhan SW110, pemusnahan data bertauliah, pelaporan ESG dan cara bersedia untuk kutipan e-sisa anda.',
+    },
+    requestPickup: {
+      title: 'Tempah Kutipan — Recycling Hub',
+      description:
+        'Tempah kutipan e-sisa percuma di depan pintu mengikut jadual. Tiada akaun diperlukan.',
+    },
+    privacy: {
+      title: 'Dasar Privasi — Recycling Hub',
+      description:
+        'Cara Recycling Hub mengumpul, menggunakan dan melindungi data peribadi anda selaras dengan Akta Perlindungan Data Peribadi 2010.',
+    },
+    terms: {
+      title: 'Terma Perkhidmatan — Recycling Hub',
+      description:
+        'Terma dan syarat penggunaan perkhidmatan kutipan dan pelupusan e-sisa Recycling Hub.',
+    },
     home: {
       title: 'Kitar semula sisa elektronik | Recycling Hub',
       description:

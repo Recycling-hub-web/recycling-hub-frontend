@@ -44,11 +44,11 @@ const PageTransition = ({ children }: { children: ReactNode }) => {
   );
 };
 
-/** Root provider tree for the App Router side of the app (src/app/) —
- * mirrors src/pages/_app.tsx's provider order exactly (AuthProvider >
- * AuthFlowProvider > ToastProvider > ReactLenis) so context consumers
- * shared between both routers (AuthCard, RequireAuth, ProfileSummaryCard,
- * etc.) behave identically regardless of which router served the page. */
+/** Root provider tree for the App Router side of the app (src/app/): the
+ * portal and sign-in pages. Auth lives only here (AuthProvider >
+ * AuthFlowProvider > ToastProvider > ReactLenis) — the public site in
+ * src/pages/ never reads the signed-in user, so its _app has no
+ * AuthProvider. */
 const Providers = ({ children }: { children: ReactNode }) => (
   <PortalLocaleProvider>
     <AuthProvider>

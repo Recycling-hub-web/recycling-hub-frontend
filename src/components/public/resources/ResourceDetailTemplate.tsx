@@ -3,6 +3,7 @@ import { LuCheck } from 'react-icons/lu';
 
 import type { ResourceSlug } from '../../../constants/content';
 import { useDictionary } from '../../../hooks/useDictionary';
+import { Meta } from '../../layout/Meta';
 import { PublicButton } from '../../ui/buttons/PublicButton';
 import { FadeIn } from '../../ui/FadeIn';
 import { ReusableHero } from '../../ui/hero';
@@ -16,11 +17,12 @@ type ResourceDetailTemplateProps = {
 
 const ResourceDetailTemplate = ({ slug }: ResourceDetailTemplateProps) => {
   const { resources: dictResources } = useDictionary();
-  const { title } = dictResources.cards[slug];
+  const { title, summary } = dictResources.cards[slug];
   const details = dictResources.detail[slug];
 
   return (
     <>
+      <Meta title={`${title} — Recycling Hub`} description={summary} />
       <ReusableHero headline={title} description={details.description} />
 
       {/* Key points */}

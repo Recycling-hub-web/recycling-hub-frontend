@@ -310,7 +310,7 @@ const ContactFormSection = () => {
                           {card.icon}
                         </span>
                         <span className="min-w-0">
-                          <span className="block text-xs font-semibold text-white/70">
+                          <span className="block text-xs font-semibold text-white">
                             {card.label}
                           </span>
                           <span className="block truncate text-sm font-medium">
@@ -323,7 +323,7 @@ const ContactFormSection = () => {
                 </div>
 
                 <div className="border-t border-white/10 pt-6">
-                  <p className="text-xs font-semibold uppercase tracking-widest text-white/50">
+                  <p className="text-xs font-semibold uppercase tracking-widest text-white/90">
                     {content.sidePanel.connectHeading}
                   </p>
                   <div className="mt-3 flex flex-wrap gap-2.5">
