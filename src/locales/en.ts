@@ -103,7 +103,7 @@ const en = {
       { label: 'Recycle & Get Paid', href: '/request-pickup' },
       {
         label: 'Bulk & Enterprise Collection',
-        href: '/services/bulk-industrial-collection',
+        href: '/services#bulk-industrial-collection',
       },
       { label: 'How It Works', href: '/#how-it-works' },
       { label: 'Accepted Devices', href: '/devices' },

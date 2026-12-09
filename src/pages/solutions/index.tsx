@@ -20,7 +20,6 @@ const SolutionsPage: NextPageWithLayout = () => {
       <Meta {...meta} />
       <SolutionBreadcrumbs />
       <ReusableHero
-        eyebrow={hero.eyebrow}
         headline={hero.headline}
         headlineAccent={hero.headlineAccent}
         description={hero.description}

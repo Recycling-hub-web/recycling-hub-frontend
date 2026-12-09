@@ -92,7 +92,6 @@ const DevicesPage: NextPageWithLayout<DevicesPageProps> = ({ categories }) => {
       </Head>
 
       <ReusableHero
-        eyebrow={copy.hero.eyebrow}
         headline={copy.hero.headline}
         description={copy.hero.description}
       >
@@ -242,7 +241,6 @@ const DevicesPage: NextPageWithLayout<DevicesPageProps> = ({ categories }) => {
 
       <section className="bg-brand-50 px-5 py-16 text-center md:px-8">
         <SectionHeading
-          eyebrow={copy.hero.eyebrow}
           headline={copy.cta.heading}
           subtext={copy.cta.subtext}
         />

@@ -13,10 +13,7 @@ const WhoWeWorkWith = () => {
     <section className="bg-neutral-50 py-16 md:py-20">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
         <div className="mb-12 text-center">
-          <SectionHeading
-            eyebrow={whoWeWorkWith.eyebrow}
-            headline={whoWeWorkWith.headline}
-          />
+          <SectionHeading headline={whoWeWorkWith.headline} />
         </div>
 
         {/* Category cards */}

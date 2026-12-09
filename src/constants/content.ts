@@ -305,7 +305,7 @@ export const FOOTER = {
     { label: 'Recycle & Get Paid', href: '/request-pickup' },
     {
       label: 'Bulk & Enterprise Collection',
-      href: '/services/bulk-industrial-collection',
+      href: '/services#bulk-industrial-collection',
     },
     { label: 'How It Works', href: '/#how-it-works' },
     { label: 'What we collect', href: '/devices' },
@@ -325,7 +325,7 @@ export const FOOTER = {
 // ─── Services Section ─────────────────────────────────────────────────────────
 // Purely capability-focused (WHAT Recycling Hub does) — market-segment messaging
 // (WHO it's for) belongs in /solutions instead, not here. Six services, each with
-// its own sub-page under /services/<slug>, sharing one detail template.
+// its own section on the one /services page, anchored by its slug.
 
 export const SERVICES = [
   {
@@ -451,7 +451,7 @@ export const SERVICE_DETAILS: Record<
 // Corporate & Enterprise and Individuals & Households are the two active primary
 // markets — `priority: true` on those drives the visual emphasis on the landing
 // grid. The other four are built and live, just not surfaced in the navbar
-// dropdown yet (see ServicesDropdown/SolutionsDropdown) until the business is
+// dropdown yet (see SolutionsDropdown) until the business is
 // ready to actively market to those segments.
 
 export const SOLUTIONS = [

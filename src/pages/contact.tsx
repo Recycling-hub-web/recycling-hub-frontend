@@ -20,7 +20,6 @@ const ContactPage: NextPageWithLayout = () => {
         description="Have a question about e-waste collection or bulk disposal? We're here to help. Reach us by email or WhatsApp."
       />
       <ReusableHero
-        eyebrow={hero.eyebrow}
         headline={hero.headline}
         headlineAccent={hero.headlineAccent}
         description={hero.description}

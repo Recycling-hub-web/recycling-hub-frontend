@@ -76,7 +76,6 @@ const TrackTracePage: NextPageWithLayout = () => {
       />
 
       <ReusableHero
-        eyebrow={content.hero.eyebrow}
         headline={content.hero.headline}
         headlineAccent={content.hero.headlineAccent}
         description={content.hero.description}
@@ -87,7 +86,6 @@ const TrackTracePage: NextPageWithLayout = () => {
         <div className="mx-auto max-w-7xl px-5 md:px-8">
           <div className="mb-14 text-center">
             <SectionHeading
-              eyebrow={content.sectionHeading1.eyebrow}
               headline={content.sectionHeading1.headline}
               subtext={content.sectionHeading1.subtext}
             />
@@ -121,10 +119,7 @@ const TrackTracePage: NextPageWithLayout = () => {
         <div className="mx-auto max-w-2xl px-5 md:px-8">
           <FadeIn>
             <div className="mb-10 text-center">
-              <SectionHeading
-                eyebrow={content.sectionHeading2.eyebrow}
-                headline={content.sectionHeading2.headline}
-              />
+              <SectionHeading headline={content.sectionHeading2.headline} />
             </div>
           </FadeIn>
 

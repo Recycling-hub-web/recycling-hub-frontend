@@ -4,7 +4,6 @@ import type { ReactNode } from 'react';
 import { useReducedMotionPreference } from '../../../hooks/useReducedMotionPreference';
 
 type ReusableHeroProps = {
-  eyebrow?: string;
   headline: string;
   headlineAccent?: string;
   description?: string;
@@ -15,7 +14,6 @@ type ReusableHeroProps = {
 const ease = [0.22, 1, 0.36, 1] as const;
 
 const ReusableHero = ({
-  eyebrow,
   headline,
   headlineAccent,
   description,
@@ -43,17 +41,6 @@ const ReusableHero = ({
       />
 
       <div className="relative mx-auto max-w-4xl px-5 text-center md:px-8">
-        {eyebrow && (
-          <motion.span
-            initial={reducedMotion ? false : { opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: reducedMotion ? 0 : 0.45, ease }}
-            className="mb-5 inline-block rounded-full bg-brand-50 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-brand-700"
-          >
-            {eyebrow}
-          </motion.span>
-        )}
-
         <motion.h1
           initial={reducedMotion ? false : { opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}

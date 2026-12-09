@@ -140,10 +140,7 @@ const ComparisonSection = () => {
       {/* Heading */}
       <div className="mx-auto max-w-7xl px-5 pb-0 pt-16 md:px-8 md:pt-20">
         <div className="text-center">
-          <SectionHeading
-            eyebrow={comparison.eyebrow}
-            headline={comparison.headline}
-          />
+          <SectionHeading headline={comparison.headline} />
         </div>
       </div>
 

@@ -15,17 +15,13 @@ type ResourceDetailTemplateProps = {
 };
 
 const ResourceDetailTemplate = ({ slug }: ResourceDetailTemplateProps) => {
-  const { nav, resources: dictResources } = useDictionary();
+  const { resources: dictResources } = useDictionary();
   const { title } = dictResources.cards[slug];
   const details = dictResources.detail[slug];
 
   return (
     <>
-      <ReusableHero
-        eyebrow={nav.resources}
-        headline={title}
-        description={details.description}
-      />
+      <ReusableHero headline={title} description={details.description} />
 
       {/* Key points */}
       <section className="bg-white pb-16 md:pb-20">

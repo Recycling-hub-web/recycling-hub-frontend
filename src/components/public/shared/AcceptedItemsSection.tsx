@@ -41,7 +41,6 @@ const AcceptedItemsSection = () => {
       <div className="mx-auto max-w-6xl">
         <div id="what-we-accept-heading">
           <SectionHeading
-            eyebrow={accepted.eyebrow}
             headline={accepted.headline}
             subtext={accepted.subtext}
           />

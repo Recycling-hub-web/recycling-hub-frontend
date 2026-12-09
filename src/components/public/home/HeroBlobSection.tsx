@@ -6,7 +6,7 @@ import { PublicButton } from '../../ui/buttons/PublicButton';
 
 const HeroBlobSection = () => {
   const {
-    home: { hero: content, splitHero },
+    home: { hero: content },
     nav,
   } = useDictionary();
 
@@ -14,9 +14,6 @@ const HeroBlobSection = () => {
     <section className="overflow-hidden bg-brand-50/50 pb-12 pt-28 md:pb-16 md:pt-36">
       <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 md:grid-cols-[1.2fr_1fr] md:gap-12 md:px-8">
         <div>
-          <p className="mb-5 text-xs font-semibold uppercase tracking-widest text-brand-700">
-            {splitHero.individual.badge} · {splitHero.business.badge}
-          </p>
           <h1 className="font-montserrat text-4xl font-extrabold leading-[1.15] tracking-tight text-neutral-950 sm:text-5xl lg:text-6xl">
             {content.headlinePrefix}{' '}
             <span className="text-brand-700">{content.headlinePill}</span>{' '}

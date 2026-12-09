@@ -12,7 +12,7 @@ const ContactFaq = () => {
       items={faq.items}
       heading={
         <div className="mb-12 text-center">
-          <SectionHeading eyebrow={faq.eyebrow} headline={faq.headline} />
+          <SectionHeading headline={faq.headline} />
         </div>
       }
       sectionClassName="bg-neutral-50 py-16 md:py-20"

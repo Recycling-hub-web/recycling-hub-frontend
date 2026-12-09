@@ -37,10 +37,7 @@ const LatestBlogSection = () => {
         <FadeIn>
           <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.15em] text-brand-700">
-                From the blog
-              </p>
-              <h2 className="mt-2 font-montserrat text-2xl font-extrabold text-neutral-950 sm:text-3xl">
+              <h2 className="font-montserrat text-2xl font-extrabold text-neutral-950 sm:text-3xl">
                 Recycling news, guides & updates
               </h2>
             </div>

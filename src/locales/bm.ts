@@ -96,7 +96,7 @@ const bm: Dictionary = {
       { label: 'Kitar Semula & Dapat Bayaran', href: '/request-pickup' },
       {
         label: 'Pengumpulan Pukal & Perusahaan',
-        href: '/services/bulk-industrial-collection',
+        href: '/services#bulk-industrial-collection',
       },
       { label: 'Cara Ia Berfungsi', href: '/#how-it-works' },
       { label: 'Peranti Diterima', href: '/devices' },

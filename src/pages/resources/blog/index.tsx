@@ -25,7 +25,6 @@ const BlogIndexPage: NextPageWithLayout<BlogIndexProps> = ({
     <>
       <Meta title={blog.meta.title} description={blog.meta.description} />
       <ReusableHero
-        eyebrow={blog.hero.eyebrow}
         headline={blog.hero.headline}
         description={blog.hero.description}
       />

@@ -17,10 +17,7 @@ const FoundersSection = () => {
     <section className="bg-white py-16 md:py-20">
       <div className="mx-auto max-w-4xl px-5 md:px-8">
         <div className="mb-12 text-center">
-          <SectionHeading
-            eyebrow={founders.eyebrow}
-            headline={founders.heading}
-          />
+          <SectionHeading headline={founders.heading} />
         </div>
         <ul className="grid gap-6 sm:grid-cols-2">
           {people.map((person, i) => (

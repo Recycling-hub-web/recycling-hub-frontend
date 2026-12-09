@@ -79,11 +79,7 @@ const CatalogBrowser = ({ categories, whatsappHref }: CatalogBrowserProps) => {
     >
       <div className="mx-auto max-w-6xl">
         <div id="what-we-collect-heading">
-          <SectionHeading
-            eyebrow={copy.eyebrow}
-            headline={copy.heading}
-            subtext={copy.subtext}
-          />
+          <SectionHeading headline={copy.heading} subtext={copy.subtext} />
         </div>
 
         {!current ? (

@@ -14,10 +14,7 @@ const ProblemStrip = () => {
     <section id="problem" className="bg-white py-16 md:py-20">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
         <div className="mb-12 text-center">
-          <SectionHeading
-            eyebrow={content.eyebrow}
-            headline={content.headline}
-          />
+          <SectionHeading headline={content.headline} />
         </div>
 
         {/* Stat cards */}
