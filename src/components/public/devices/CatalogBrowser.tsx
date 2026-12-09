@@ -4,6 +4,7 @@ import {
   LuHardDrive,
   LuImage,
   LuLaptop,
+  LuLayoutGrid,
   LuMicrowave,
   LuMonitor,
   LuPlug,
@@ -24,7 +25,12 @@ const ICONS = {
   'hard-drive': LuHardDrive,
   microwave: LuMicrowave,
   plug: LuPlug,
+  all: LuLayoutGrid,
 } as const;
+
+/** The "All" tab's slug — can't clash with a real category's slug,
+ * which slugify never starts with an underscore. */
+const ALL_TAB = '_all';
 
 /** "RM12", "RM0.40" — whole ringgit without ".00". */
 const ringgit = (value: string) => {
@@ -42,9 +48,24 @@ type CatalogBrowserProps = {
 const CatalogBrowser = ({ categories, whatsappHref }: CatalogBrowserProps) => {
   const { devicesPage } = useDictionary();
   const copy = devicesPage.catalog;
-  const [active, setActive] = useState(categories[0]?.slug ?? '');
+  // "All" first (when there's more than one category): every item at once.
+  const tabs: PublicCatalogCategory[] =
+    categories.length > 1
+      ? [
+          {
+            id: ALL_TAB,
+            slug: ALL_TAB,
+            name: copy.all,
+            description: '',
+            icon: 'all',
+            items: categories.flatMap((category) => category.items),
+          },
+          ...categories,
+        ]
+      : categories;
+  const [active, setActive] = useState(tabs[0]?.slug ?? '');
   const tabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
-  const current = categories.find((c) => c.slug === active) ?? categories[0];
+  const current = tabs.find((c) => c.slug === active) ?? tabs[0];
 
   const priceLine = (item: PublicCatalogItem) => {
     const unit = item.price_unit === 'kg' ? '/kg' : '';
@@ -64,8 +85,7 @@ const CatalogBrowser = ({ categories, whatsappHref }: CatalogBrowserProps) => {
     const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
     if (!step) return;
     event.preventDefault();
-    const next =
-      categories[(index + step + categories.length) % categories.length];
+    const next = tabs[(index + step + tabs.length) % tabs.length];
     if (!next) return;
     setActive(next.slug);
     tabRefs.current[next.slug]?.focus();
@@ -98,7 +118,7 @@ const CatalogBrowser = ({ categories, whatsappHref }: CatalogBrowserProps) => {
               aria-label={copy.tabsLabel}
               className="-mx-5 mt-8 flex gap-2 overflow-x-auto px-5 pb-2 md:mx-0 md:flex-wrap md:px-0"
             >
-              {categories.map((category, index) => {
+              {tabs.map((category, index) => {
                 const Icon =
                   ICONS[category.icon as keyof typeof ICONS] ?? LuPlug;
                 const selected = category.slug === current.slug;

@@ -1561,6 +1561,7 @@ const en = {
       heading: 'Electronics and electrical appliances we collect',
       subtext: 'Choose a category to see the items and what we pay.',
       tabsLabel: 'Categories',
+      all: 'All',
       upTo: 'Up to {price}',
       working: '(working)',
       notWorking: '(not working)',

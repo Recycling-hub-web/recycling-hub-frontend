@@ -1569,6 +1569,7 @@ const bm: Dictionary = {
       heading: 'Elektronik dan perkakas elektrik yang kami kutip',
       subtext: 'Pilih kategori untuk melihat barang dan bayaran kami.',
       tabsLabel: 'Kategori',
+      all: 'Semua',
       upTo: 'Sehingga {price}',
       working: '(berfungsi)',
       notWorking: '(tidak berfungsi)',
