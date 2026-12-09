@@ -6,7 +6,7 @@ import type { BadgeVariant } from '../badges/variants';
 // color value, not a Tailwind class string, so this is the one place that
 // value is duplicated as hex.
 const CHART_VARIANT_COLORS: Record<BadgeVariant, string> = {
-  success: '#007535',
+  success: '#2b6d2d',
   danger: '#b91c1c',
   warning: '#f59e0b',
   attention: '#c2410c',

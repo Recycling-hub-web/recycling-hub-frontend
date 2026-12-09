@@ -18,9 +18,9 @@ const KeywordMarquee = () => {
       {marquee.map((item) => (
         <li
           key={item}
-          className="flex items-center gap-8 whitespace-nowrap text-base font-semibold text-brand-950 md:text-lg"
+          className="flex items-center gap-8 whitespace-nowrap text-base font-semibold text-white md:text-lg"
         >
-          <LuAsterisk className="size-5 text-brand-800" aria-hidden />
+          <LuAsterisk className="size-5 text-brand-200" aria-hidden />
           {item}
         </li>
       ))}
@@ -30,7 +30,7 @@ const KeywordMarquee = () => {
   return (
     <section
       aria-label={marquee.join(', ')}
-      className="overflow-hidden bg-brand-300 py-4 md:py-5"
+      className="overflow-hidden bg-brand-600 py-4 md:py-5"
     >
       <div className="flex w-max animate-marquee motion-reduce:w-full motion-reduce:animate-none motion-reduce:justify-center">
         {row(false)}

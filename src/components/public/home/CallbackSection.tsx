@@ -46,9 +46,7 @@ const CallbackSection = () => {
             ))}
           </dl>
           <div className="mt-6">
-            <ArrowPillLink href="/about" tone="light">
-              {intro.moreLink}
-            </ArrowPillLink>
+            <ArrowPillLink href="/about">{intro.moreLink}</ArrowPillLink>
           </div>
         </div>
         <div className="lg:order-1">

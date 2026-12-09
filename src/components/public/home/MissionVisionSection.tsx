@@ -55,7 +55,7 @@ const MissionVisionSection = () => {
                   className="grid gap-5 rounded-3xl bg-white p-6 sm:grid-cols-[1fr_9rem] md:p-7"
                 >
                   <div>
-                    <span className="flex size-12 items-center justify-center rounded-full bg-brand-300 text-brand-950">
+                    <span className="flex size-12 items-center justify-center rounded-full bg-brand-600 text-white">
                       <Icon className="size-6" aria-hidden />
                     </span>
                     <h3 className="mt-4 font-montserrat text-lg font-bold text-neutral-950">

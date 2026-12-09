@@ -157,7 +157,7 @@ const DriverOverviewView = () => {
                   {
                     key: 'count',
                     label: 'Pickups',
-                    color: '#007535',
+                    color: '#2b6d2d',
                   },
                 ]}
                 loading={stats.statusLoading}

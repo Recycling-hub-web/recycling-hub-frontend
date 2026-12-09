@@ -27,7 +27,7 @@ const AreasSection = () => {
           {area.cities.map((city) => (
             <li
               key={city}
-              className="flex items-center gap-2 rounded-full border border-brand-200 bg-brand-50 px-5 py-3 font-semibold text-brand-950"
+              className="flex items-center gap-2 rounded-full border border-brand-200 bg-brand-50 px-5 py-3 font-semibold text-brand-900"
             >
               <LuMapPin className="size-4 text-brand-700" aria-hidden />
               {city}

@@ -55,7 +55,7 @@ const ServicesCards = () => {
                     sizes="(min-width: 768px) 33vw, 100vw"
                     className="object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none"
                   />
-                  <span className="absolute left-3 top-3 rounded-full bg-brand-300 px-3 py-1 text-xs font-semibold text-brand-950">
+                  <span className="absolute left-3 top-3 rounded-full bg-brand-600 px-3 py-1 text-xs font-semibold text-white">
                     {landing.serviceTags[slug]}
                   </span>
                 </div>
@@ -83,7 +83,7 @@ const ServicesCards = () => {
                   >
                     {landing.explore}
                     <span className="sr-only">: {card.title}</span>
-                    <span className="flex size-8 items-center justify-center rounded-full bg-brand-950 text-brand-300 transition-transform group-hover:rotate-45 motion-reduce:transition-none">
+                    <span className="flex size-8 items-center justify-center rounded-full bg-brand-600 text-white transition-transform group-hover:rotate-45 motion-reduce:transition-none">
                       <LuArrowUpRight className="size-4" aria-hidden />
                     </span>
                   </Link>

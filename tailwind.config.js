@@ -126,7 +126,7 @@ module.exports = {
       },
       backgroundImage: {
         'hero-gradient':
-          'linear-gradient(180deg, #008a3e 0%, #0a3d2e 45%, #072b20 100%)',
+          'linear-gradient(180deg, #2e7d32 0%, #223a22 45%, #172917 100%)',
       },
       boxShadow: {
         '3xl': '14px 17px 40px 4px',
@@ -193,19 +193,20 @@ module.exports = {
       white: '#ffffff',
 
       // ── Brand ───────────────────────────────────────────────────────────────
-      // 600 = Primary (Standard Recycling Green), 900 = Secondary (Industrial Deep Green)
+      // Built on the logo green #2E7D32 (Recycling_Hub_Logo/README.txt) = 600.
+      // 600 = Primary, 900 = Secondary (deep green); other steps keep their old lightness.
       brand: {
-        50: '#f0f8f3',
-        100: '#d6ece0',
-        200: '#addac1',
-        300: '#80c59f',
-        400: '#52af7c',
-        500: '#269c5b',
-        600: '#008a3e',
-        700: '#007535',
-        800: '#00612b',
-        900: '#0a3d2e',
-        950: '#072b20',
+        50: '#f2f7f2',
+        100: '#dceadc',
+        200: '#bad7b9',
+        300: '#95c194',
+        400: '#70aa70',
+        500: '#509751',
+        600: '#2e7d32',
+        700: '#2b6d2d',
+        800: '#215a24',
+        900: '#223a22',
+        950: '#172917',
       },
 
       // ── Slate (UI neutrals — text, borders, backgrounds) ───────────────────

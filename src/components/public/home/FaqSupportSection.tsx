@@ -32,8 +32,8 @@ const FaqSupportSection = () => {
             </Link>
           }
         />
-        <aside className="rounded-3xl bg-brand-950 p-8 text-white lg:sticky lg:top-28">
-          <span className="flex size-14 items-center justify-center rounded-full bg-brand-300 text-brand-950">
+        <aside className="rounded-3xl bg-brand-900 p-8 text-white lg:sticky lg:top-28">
+          <span className="flex size-14 items-center justify-center rounded-full bg-brand-600 text-white">
             <LuHeadset className="size-7" aria-hidden />
           </span>
           <h3 className="mt-6 font-montserrat text-2xl font-bold">

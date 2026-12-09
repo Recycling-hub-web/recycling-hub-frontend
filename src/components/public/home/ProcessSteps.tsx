@@ -10,7 +10,7 @@ const ProcessSteps = () => {
 
   return (
     <section id="how-it-works" className="scroll-mt-24 px-2 md:px-3">
-      <div className="mx-auto max-w-[90rem] rounded-[2rem] bg-brand-950 px-5 py-16 md:px-10 md:py-24">
+      <div className="mx-auto max-w-[90rem] rounded-[2rem] bg-brand-900 px-5 py-16 md:px-10 md:py-24">
         <div className="mx-auto max-w-6xl">
           <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
             <h2 className="max-w-xl font-montserrat text-3xl font-bold leading-tight text-white md:text-4xl">
@@ -28,7 +28,7 @@ const ProcessSteps = () => {
                 className="rounded-3xl border border-white/10 bg-white/5 p-6 md:p-8"
               >
                 <span
-                  className="font-montserrat text-5xl font-black text-brand-300"
+                  className="font-montserrat text-5xl font-black text-brand-200"
                   aria-hidden
                 >
                   {step.number}
@@ -36,13 +36,13 @@ const ProcessSteps = () => {
                 <h3 className="mt-6 font-montserrat text-xl font-bold text-white">
                   {step.title}
                 </h3>
-                <p className="mt-1 text-sm font-medium text-brand-300">
+                <p className="mt-1 text-sm font-medium text-brand-200">
                   {step.subtitle}
                 </p>
                 <ul className="mt-5 space-y-3 text-sm leading-relaxed text-white/75">
                   {step.bullets.map((bullet) => (
                     <li key={bullet.bold} className="flex gap-3">
-                      <span className="mt-2 size-1.5 shrink-0 rounded-full bg-brand-300" />
+                      <span className="mt-2 size-1.5 shrink-0 rounded-full bg-brand-200" />
                       <span>
                         <span className="font-semibold text-white">
                           {bullet.bold}

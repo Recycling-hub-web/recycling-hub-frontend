@@ -88,7 +88,7 @@ const RecyclingHubWayCard = () => {
     <div
       className="py-16 md:py-24"
       style={{
-        background: 'linear-gradient(145deg, #0a3d2e 0%, #008a3e 100%)',
+        background: 'linear-gradient(145deg, #223a22 0%, #2e7d32 100%)',
       }}
     >
       <div className="mx-auto max-w-7xl px-5 md:px-8">

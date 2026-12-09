@@ -109,7 +109,7 @@ const SuperAdminOverviewView = () => {
                 {
                   key: 'count',
                   label: 'Users',
-                  color: '#007535',
+                  color: '#2b6d2d',
                 },
               ]}
               loading={!stats.usersByRole}

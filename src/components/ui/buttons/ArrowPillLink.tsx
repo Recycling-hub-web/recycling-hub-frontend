@@ -5,20 +5,20 @@ import { LuArrowUpRight } from 'react-icons/lu';
 type ArrowPillTone = 'brand' | 'light' | 'dark';
 
 const TONES: Record<ArrowPillTone, { pill: string; circle: string }> = {
-  // Brand green pill, white arrow circle.
+  // Logo-green pill, white arrow circle.
   brand: {
-    pill: 'bg-brand-700 text-white hover:bg-brand-800',
-    circle: 'bg-white text-brand-700',
+    pill: 'bg-brand-600 text-white hover:bg-brand-700',
+    circle: 'bg-white text-brand-600',
   },
-  // Light green pill for dark backgrounds.
+  // White pill for dark or green backgrounds.
   light: {
-    pill: 'bg-brand-300 text-brand-950 hover:bg-brand-200',
-    circle: 'bg-brand-950 text-brand-300',
+    pill: 'bg-white text-brand-900 hover:bg-brand-50',
+    circle: 'bg-brand-600 text-white',
   },
-  // Near-black green pill for light backgrounds.
+  // Deep-green pill (secondary colour).
   dark: {
-    pill: 'bg-brand-950 text-white hover:bg-brand-900',
-    circle: 'bg-brand-300 text-brand-950',
+    pill: 'bg-brand-900 text-white hover:bg-brand-800',
+    circle: 'bg-brand-600 text-white',
   },
 };
 

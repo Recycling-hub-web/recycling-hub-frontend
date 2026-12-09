@@ -130,7 +130,7 @@ const QuickPickupRequestForm = ({
       <div
         className={
           featured
-            ? 'rounded-[1.75rem] border-[6px] border-brand-300 bg-brand-50/70 p-6 md:p-8'
+            ? 'rounded-[1.75rem] border-[6px] border-brand-600 bg-brand-50/70 p-6 md:p-8'
             : 'rounded-3xl border border-slate-200 p-6 shadow-sm md:p-8'
         }
       >

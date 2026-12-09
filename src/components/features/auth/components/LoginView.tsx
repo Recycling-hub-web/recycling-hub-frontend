@@ -74,7 +74,7 @@ const LoginView = () => {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{
-          background: 'radial-gradient(ellipse, #d6ece0 0%, transparent 70%)',
+          background: 'radial-gradient(ellipse, #dceadc 0%, transparent 70%)',
         }}
       />
 
