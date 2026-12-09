@@ -30,7 +30,9 @@ const NavDropdown = ({
   const triggerRef = useRef<HTMLButtonElement>(null);
   const panelId = useId();
   const { pathname, locale } = useRouter();
-  let triggerColor = 'text-white hover:text-white/80';
+  let triggerColor = active
+    ? 'bg-white/15 text-white'
+    : 'text-white/75 hover:text-white';
   if (light) {
     triggerColor = active
       ? 'bg-white text-brand-700 shadow-sm'

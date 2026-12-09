@@ -39,7 +39,7 @@ const SolutionsPage: NextPageWithLayout = () => {
 };
 
 SolutionsPage.getLayout = (page: ReactElement) => (
-  <PublicLayout navVariant="light">{page}</PublicLayout>
+  <PublicLayout navVariant="dark">{page}</PublicLayout>
 );
 
 export default SolutionsPage;

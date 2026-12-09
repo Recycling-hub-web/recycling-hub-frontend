@@ -244,7 +244,7 @@ const RequestQuotePage: NextPageWithLayout = () => {
 };
 
 RequestQuotePage.getLayout = (page: ReactElement) => (
-  <PublicLayout navVariant="light" floatingContact={false}>
+  <PublicLayout navVariant="dark" floatingContact={false}>
     {page}
   </PublicLayout>
 );

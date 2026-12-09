@@ -11,7 +11,7 @@ const Sw110ComplianceForBusinessesPage: NextPageWithLayout = () => (
 );
 
 Sw110ComplianceForBusinessesPage.getLayout = (page: ReactElement) => (
-  <PublicLayout navVariant="light">{page}</PublicLayout>
+  <PublicLayout navVariant="dark">{page}</PublicLayout>
 );
 
 export default Sw110ComplianceForBusinessesPage;

@@ -81,8 +81,10 @@ const Navbar = ({ variant = 'dark' }: NavbarProps) => {
     { label: dict.nav.contact, href: '/contact' },
   ];
 
-  const isDark = variant === 'dark';
-  const light = scrolled || !isDark;
+  // Over a hero card (variant "dark") the nav is a white tab notched into
+  // the card's top edge; once scrolled, or with the menu open, it is the
+  // usual full-width white bar. Either way it sits on white.
+  const tab = variant === 'dark' && !scrolled && !menuOpen;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 80);
@@ -101,22 +103,28 @@ const Navbar = ({ variant = 'dark' }: NavbarProps) => {
       : router.pathname === href || router.pathname.startsWith(`${href}/`);
 
   const getNavBg = () => {
+    if (tab) return 'bg-transparent';
     if (scrolled) return 'bg-white shadow-md border-b border-slate-100';
-    return isDark
-      ? 'bg-transparent'
-      : 'bg-white border-b border-slate-100 shadow-sm';
+    return 'bg-white border-b border-slate-100 shadow-sm';
   };
 
-  const getLinkActiveCls = () =>
-    light ? 'bg-white text-brand-700 shadow-sm' : 'bg-white/15 text-white';
-  const getLinkCls = () =>
-    light
-      ? 'text-slate-600 hover:text-brand-800'
-      : 'text-white/75 hover:text-white';
-  const getToggleCls = () =>
-    light
-      ? 'text-slate-600 hover:bg-neutral-100 hover:text-neutral-950'
-      : 'text-white hover:bg-white/10';
+  // The tab's inward curves where it meets the card's top edge.
+  const ear = (side: 'left' | 'right') => (
+    <span
+      aria-hidden
+      className={`pointer-events-none absolute top-2 size-6 md:top-3 ${
+        side === 'left' ? '-left-6' : '-right-6'
+      }`}
+      style={{
+        background: `radial-gradient(circle at ${
+          side === 'left' ? '0' : '100%'
+        } 100%, transparent 1.5rem, #fff calc(1.5rem + 0.5px))`,
+      }}
+    />
+  );
+
+  const linkActiveCls = 'bg-white text-brand-700 shadow-sm';
+  const linkCls = 'text-slate-600 hover:text-brand-800';
 
   return (
     <motion.nav
@@ -125,104 +133,82 @@ const Navbar = ({ variant = 'dark' }: NavbarProps) => {
       transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
       className={`fixed inset-x-0 top-0 z-50 w-full transition-all duration-300 ${getNavBg()}`}
     >
-      <div className="mx-auto flex h-[70px] max-w-7xl items-center justify-between gap-4 px-5 md:h-[80px] md:px-8 2xl:gap-6">
-        {/* Logo */}
-        <Link href="/" className="flex shrink-0 items-center">
-          {light ? (
-            <>
-              <Image
-                src={ASSETS.logo.combinedColor}
-                alt="Recycling Hub"
-                width={LOGO_SIZE.horizontal.width}
-                height={LOGO_SIZE.horizontal.height}
-                className="hidden h-8 w-auto object-contain sm:block"
-                priority
-              />
-              <Image
-                src={ASSETS.logo.symbolColor}
-                alt="Recycling Hub"
-                width={LOGO_SIZE.symbol.width}
-                height={LOGO_SIZE.symbol.height}
-                className="size-8 object-contain sm:hidden"
-                priority
-              />
-            </>
-          ) : (
-            <>
-              <Image
-                src={ASSETS.logo.combinedWhite}
-                alt="Recycling Hub"
-                width={LOGO_SIZE.horizontal.width}
-                height={LOGO_SIZE.horizontal.height}
-                className="hidden h-8 w-auto object-contain sm:block"
-                priority
-              />
-              <Image
-                src={ASSETS.logo.symbolWhite}
-                alt="Recycling Hub"
-                width={LOGO_SIZE.symbol.width}
-                height={LOGO_SIZE.symbol.height}
-                className="size-8 object-contain sm:hidden"
-                priority
-              />
-            </>
-          )}
-        </Link>
+      <div
+        className={
+          tab
+            ? 'relative mx-auto w-[calc(100%-3rem)] max-w-7xl rounded-b-[1.75rem] bg-white pt-2 md:pt-3 2xl:w-[calc(100%-6rem)]'
+            : ''
+        }
+      >
+        {tab && ear('left')}
+        {tab && ear('right')}
+        <div className="mx-auto flex h-[70px] max-w-7xl items-center justify-between gap-4 px-5 md:h-[80px] md:px-8 2xl:gap-6">
+          {/* Logo */}
+          <Link href="/" className="flex shrink-0 items-center">
+            <Image
+              src={ASSETS.logo.combinedColor}
+              alt="Recycling Hub"
+              width={LOGO_SIZE.horizontal.width}
+              height={LOGO_SIZE.horizontal.height}
+              className="hidden h-8 w-auto object-contain sm:block"
+              priority
+            />
+            <Image
+              src={ASSETS.logo.symbolColor}
+              alt="Recycling Hub"
+              width={LOGO_SIZE.symbol.width}
+              height={LOGO_SIZE.symbol.height}
+              className="size-8 object-contain sm:hidden"
+              priority
+            />
+          </Link>
 
-        {/* Desktop nav — links in one rounded pill group */}
-        <div className="hidden flex-1 justify-center xl:flex">
-          <div
-            className={`flex items-center gap-0.5 rounded-full p-1 ${
-              light ? 'bg-brand-50' : 'bg-white/10'
-            }`}
-          >
-            {navLinks.map((link) => {
-              const active = isActive(link.href);
-              return (
-                <Fragment key={link.href}>
-                  <Link
-                    href={link.href}
-                    aria-current={active ? 'page' : undefined}
-                    className={`flex min-h-10 items-center whitespace-nowrap rounded-full px-3.5 text-sm font-medium transition-colors duration-200 2xl:px-4 ${
-                      active ? getLinkActiveCls() : getLinkCls()
-                    }`}
-                  >
-                    {link.label}
-                  </Link>
-                  {link.href === '/devices' && (
-                    <ResourcesDropdown light={light} />
-                  )}
-                </Fragment>
-              );
-            })}
+          {/* Desktop nav — links in one rounded pill group */}
+          <div className="hidden flex-1 justify-center xl:flex">
+            <div className="flex items-center gap-0.5 rounded-full bg-brand-50 p-1">
+              {navLinks.map((link) => {
+                const active = isActive(link.href);
+                return (
+                  <Fragment key={link.href}>
+                    <Link
+                      href={link.href}
+                      aria-current={active ? 'page' : undefined}
+                      className={`flex min-h-10 items-center whitespace-nowrap rounded-full px-3.5 text-sm font-medium transition-colors duration-200 2xl:px-4 ${
+                        active ? linkActiveCls : linkCls
+                      }`}
+                    >
+                      {link.label}
+                    </Link>
+                    {link.href === '/devices' && <ResourcesDropdown light />}
+                  </Fragment>
+                );
+              })}
+            </div>
           </div>
-        </div>
 
-        {/* CTA — desktop only */}
-        <div className="hidden shrink-0 items-center gap-3 xl:flex">
-          <LanguageSwitcher light={light} />
-          <ArrowPillLink
-            href="/request-pickup"
-            tone={light ? 'brand' : 'light'}
+          {/* CTA — desktop only */}
+          <div className="hidden shrink-0 items-center gap-3 xl:flex">
+            <LanguageSwitcher light />
+            <ArrowPillLink href="/request-pickup" tone="brand">
+              {dict.nav.requestPickup}
+            </ArrowPillLink>
+          </div>
+
+          {/* Mobile toggle */}
+          <button
+            type="button"
+            aria-expanded={menuOpen}
+            aria-controls="public-mobile-menu"
+            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+            onClick={() => setMenuOpen((o) => !o)}
+            onKeyDown={(event) => {
+              if (event.key === 'Escape') setMenuOpen(false);
+            }}
+            className={`flex size-11 items-center justify-center rounded-lg text-slate-600 transition-colors duration-150 hover:bg-neutral-100 hover:text-neutral-950 xl:hidden`}
           >
-            {dict.nav.requestPickup}
-          </ArrowPillLink>
+            {menuOpen ? <CloseIcon /> : <MenuIcon />}
+          </button>
         </div>
-
-        {/* Mobile toggle */}
-        <button
-          type="button"
-          aria-expanded={menuOpen}
-          aria-controls="public-mobile-menu"
-          aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-          onClick={() => setMenuOpen((o) => !o)}
-          onKeyDown={(event) => {
-            if (event.key === 'Escape') setMenuOpen(false);
-          }}
-          className={`flex size-11 items-center justify-center rounded-lg transition-colors duration-150 xl:hidden ${getToggleCls()}`}
-        >
-          {menuOpen ? <CloseIcon /> : <MenuIcon />}
-        </button>
       </div>
 
       {/* Mobile menu */}

@@ -67,7 +67,7 @@ const Footer = () => {
 
   return (
     <footer className="px-2 pb-2 pt-6 md:px-3 md:pb-3">
-      <div className="mx-auto max-w-[90rem] rounded-[2rem] bg-brand-900 px-5 pb-8 pt-14 text-white md:px-10 md:pt-16">
+      <div className="mx-auto max-w-[90rem] overflow-hidden rounded-[2rem] bg-brand-900 px-5 pt-14 text-white md:px-10 md:pt-16">
         <div className="mx-auto max-w-6xl">
           {/* Logo, tagline and the main call to action */}
           <div className="flex flex-col items-start justify-between gap-6 border-b border-white/10 pb-10 md:flex-row md:items-center">
@@ -176,6 +176,14 @@ const Footer = () => {
             </div>
           </div>
         </div>
+
+        {/* Brand wordmark across the bottom of the card */}
+        <p
+          aria-hidden
+          className="mt-8 select-none whitespace-nowrap border-t border-white/10 pb-4 pt-6 text-center font-montserrat text-[10.5vw] font-extrabold uppercase leading-[0.8] tracking-tight text-white/[0.08] md:mt-10 md:pb-6 md:pt-8 2xl:text-[9.5rem]"
+        >
+          Recycling Hub
+        </p>
       </div>
     </footer>
   );

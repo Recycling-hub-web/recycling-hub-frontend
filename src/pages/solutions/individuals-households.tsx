@@ -17,7 +17,7 @@ const IndividualsHouseholdsPage: NextPageWithLayout = () => {
 };
 
 IndividualsHouseholdsPage.getLayout = (page: ReactElement) => (
-  <PublicLayout navVariant="light">{page}</PublicLayout>
+  <PublicLayout navVariant="dark">{page}</PublicLayout>
 );
 
 export default IndividualsHouseholdsPage;

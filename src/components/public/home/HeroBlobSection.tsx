@@ -16,7 +16,7 @@ const HeroBlobSection = () => {
   } = useDictionary();
 
   return (
-    <section className="px-2 pt-[88px] md:px-3 md:pt-24">
+    <section className="bg-white px-2 pt-2 md:px-3 md:pt-3">
       <div className="relative isolate overflow-hidden rounded-[2rem] bg-brand-900">
         <Image
           src="/assets/img/E-Wast-Recycler/E-Wast-Recycler-3.png"
@@ -31,7 +31,7 @@ const HeroBlobSection = () => {
           className="absolute inset-0 -z-10 bg-gradient-to-b from-brand-900/95 via-brand-900/90 to-brand-900/75 md:bg-gradient-to-r md:from-brand-900 md:from-35% md:via-brand-900/80 md:via-50% md:to-transparent"
         />
 
-        <div className="mx-auto max-w-7xl px-6 pb-16 pt-14 md:px-10 md:py-24">
+        <div className="mx-auto max-w-7xl px-6 pb-16 pt-[calc(70px+2.5rem)] md:px-10 md:pb-24 md:pt-[calc(80px+4rem)]">
           <div className="max-w-2xl">
             <h1 className="font-montserrat text-4xl font-extrabold leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-6xl">
               {content.headlinePrefix}{' '}

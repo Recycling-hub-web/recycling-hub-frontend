@@ -46,7 +46,7 @@ export const getServerSideProps: GetServerSideProps<BlogIndexProps> = async ({
 };
 
 BlogIndexPage.getLayout = (page: ReactElement) => (
-  <PublicLayout navVariant="light">{page}</PublicLayout>
+  <PublicLayout navVariant="dark">{page}</PublicLayout>
 );
 
 export default BlogIndexPage;

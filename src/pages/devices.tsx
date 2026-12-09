@@ -261,7 +261,7 @@ export const getServerSideProps: GetServerSideProps<
 };
 
 DevicesPage.getLayout = (page: ReactElement) => (
-  <PublicLayout navVariant="light">{page}</PublicLayout>
+  <PublicLayout navVariant="dark">{page}</PublicLayout>
 );
 
 export default DevicesPage;

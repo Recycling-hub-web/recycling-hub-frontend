@@ -87,7 +87,7 @@ const RequestPickupPage: NextPageWithLayout = () => {
 };
 
 RequestPickupPage.getLayout = (page: ReactElement) => (
-  <PublicLayout navVariant="light" floatingContact={false}>
+  <PublicLayout navVariant="dark" floatingContact={false}>
     {page}
   </PublicLayout>
 );
