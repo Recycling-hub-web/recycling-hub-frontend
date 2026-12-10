@@ -14,7 +14,7 @@ import {
 
 import { useDictionary } from '../../../hooks/useDictionary';
 import { ArrowPillLink } from '../../ui/buttons/ArrowPillLink';
-import type { PublicCatalogCategory, PublicCatalogItem } from './types';
+import type { PublicCatalogCategory } from './types';
 
 const ICONS = {
   smartphone: LuSmartphone,
@@ -31,19 +31,13 @@ const ICONS = {
  * which slugify never starts with an underscore. */
 const ALL_TAB = '_all';
 
-/** "RM12", "RM0.40" — whole ringgit without ".00". */
-const ringgit = (value: string) => {
-  const amount = Number(value);
-  return `RM${Number.isInteger(amount) ? amount : amount.toFixed(2)}`;
-};
-
 type CatalogBrowserProps = {
   categories: PublicCatalogCategory[];
   whatsappHref: string;
 };
 
-/** Category tabs, then the chosen category's item cards: photo, name, and
- * "Up to RM X (working) / RM Y (not working)" or "Get a quote". */
+/** Category tabs, then the chosen category's item cards: photo and
+ * name only (prices are confirmed on pickup, not shown publicly). */
 const CatalogBrowser = ({ categories, whatsappHref }: CatalogBrowserProps) => {
   const { devicesPage } = useDictionary();
   const copy = devicesPage.catalog;
@@ -65,19 +59,6 @@ const CatalogBrowser = ({ categories, whatsappHref }: CatalogBrowserProps) => {
   const [active, setActive] = useState(tabs[0]?.slug ?? '');
   const tabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
   const current = tabs.find((c) => c.slug === active) ?? tabs[0];
-
-  const priceLine = (item: PublicCatalogItem) => {
-    const unit = item.price_unit === 'kg' ? '/kg' : '';
-    const parts = [
-      item.price_working &&
-        `${ringgit(item.price_working)}${unit} ${copy.working}`,
-      item.price_not_working &&
-        `${ringgit(item.price_not_working)}${unit} ${copy.notWorking}`,
-    ].filter(Boolean);
-    return parts.length
-      ? copy.upTo.replace('{price}', parts.join(' / '))
-      : null;
-  };
 
   // Arrow keys move between tabs (WAI-ARIA tabs pattern).
   const onTabKey = (event: KeyboardEvent, index: number) => {
@@ -166,61 +147,39 @@ const CatalogBrowser = ({ categories, whatsappHref }: CatalogBrowserProps) => {
                 </p>
               )}
               <ul className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4">
-                {current.items.map((item) => {
-                  const price = priceLine(item);
-                  return (
-                    <li
-                      key={item.id}
-                      className="group flex flex-col rounded-3xl bg-brand-50 p-2 transition-colors hover:bg-brand-100"
-                    >
-                      {item.photo?.public_url ? (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img
-                          src={item.photo.public_url}
-                          alt={item.name}
-                          loading="lazy"
-                          className="aspect-[4/3] w-full rounded-2xl bg-white object-cover"
-                        />
-                      ) : (
-                        <div
-                          role="img"
-                          aria-label={item.name}
-                          className="flex aspect-[4/3] w-full items-center justify-center rounded-2xl bg-white text-brand-200"
-                        >
-                          <LuImage className="size-10" aria-hidden />
-                        </div>
-                      )}
-                      <div className="flex flex-1 flex-col px-2 pb-2 pt-3 sm:px-3 sm:pb-3">
-                        <h3 className="font-montserrat font-bold text-neutral-950">
-                          {item.name}
-                        </h3>
-                        {item.note && (
-                          <p className="mt-1 text-sm text-slate-600">
-                            {item.note}
-                          </p>
-                        )}
-                        <p className="mt-auto pt-3">
-                          <span
-                            className={`inline-block rounded-2xl px-3 py-1.5 text-xs font-semibold sm:text-sm ${
-                              price
-                                ? 'bg-brand-600 text-white'
-                                : 'bg-white text-slate-700'
-                            }`}
-                          >
-                            {price ?? copy.getQuote}
-                          </span>
-                        </p>
+                {current.items.map((item) => (
+                  <li
+                    key={item.id}
+                    className="group flex flex-col rounded-3xl bg-brand-50 p-2 transition-colors hover:bg-brand-100"
+                  >
+                    {item.photo?.public_url ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={item.photo.public_url}
+                        alt={item.name}
+                        loading="lazy"
+                        className="aspect-[4/3] w-full rounded-2xl bg-white object-cover"
+                      />
+                    ) : (
+                      <div
+                        role="img"
+                        aria-label={item.name}
+                        className="flex aspect-[4/3] w-full items-center justify-center rounded-2xl bg-white text-brand-200"
+                      >
+                        <LuImage className="size-10" aria-hidden />
                       </div>
-                    </li>
-                  );
-                })}
+                    )}
+                    <h3 className="px-2 pb-2 pt-3 font-montserrat font-bold text-neutral-950 sm:px-3 sm:pb-3">
+                      {item.name}
+                    </h3>
+                  </li>
+                ))}
               </ul>
             </div>
           </>
         )}
 
-        <p className="mt-6 text-sm text-slate-600">{copy.finalPrice}</p>
-        <div className="mt-6 flex flex-col gap-5 rounded-[2rem] bg-brand-900 p-6 text-white sm:flex-row sm:items-center sm:justify-between md:p-8">
+        <div className="mt-10 flex flex-col gap-5 rounded-[2rem] bg-brand-900 p-6 text-white sm:flex-row sm:items-center sm:justify-between md:p-8">
           <div className="flex items-center gap-4">
             <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-brand-600">
               <FaWhatsapp className="size-6" aria-hidden />
