@@ -1841,6 +1841,7 @@ const bm: Dictionary = {
     },
   },
   faqPage: {
+    topicsLabel: 'Semak mengikut topik',
     eyebrow: 'Soalan Lazim',
     headline: 'Soalan lazim kitar semula e-waste',
     headlineAccent: '',
@@ -2197,6 +2198,10 @@ const bm: Dictionary = {
   },
 
   legal: {
+    onThisPage: 'Kandungan',
+    questionsTitle: 'Ada soalan tentang halaman ini?',
+    questionsBody:
+      'Pasukan kami sedia menerangkan apa-apa di sini — hubungi kami melalui WhatsApp atau e-mel.',
     contactLabels: {
       email: 'E-mel:',
       whatsapp: 'WhatsApp:',

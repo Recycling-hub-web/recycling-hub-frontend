@@ -1833,6 +1833,7 @@ const en = {
     },
   },
   faqPage: {
+    topicsLabel: 'Browse by topic',
     eyebrow: 'FAQ',
     headline: 'E-waste recycling FAQ',
     headlineAccent: '',
@@ -2184,6 +2185,10 @@ const en = {
   },
 
   legal: {
+    onThisPage: 'On this page',
+    questionsTitle: 'Questions about this page?',
+    questionsBody:
+      'Our team is happy to explain anything here — message us on WhatsApp or by email.',
     contactLabels: {
       email: 'Email:',
       whatsapp: 'WhatsApp:',
