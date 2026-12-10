@@ -1735,14 +1735,9 @@ const en = {
     catalog: {
       eyebrow: 'Guide prices',
       heading: 'Electronics and electrical appliances we collect',
-      subtext: 'Choose a category to see the items and what we pay.',
+      subtext: 'Choose a category to see the items we collect.',
       tabsLabel: 'Categories',
       all: 'All',
-      upTo: 'Up to {price}',
-      working: '(working)',
-      notWorking: '(not working)',
-      getQuote: 'Get a quote',
-      finalPrice: 'Final price confirmed after we check the item.',
       notSure: 'Not sure?',
       whatsapp: 'Send us a photo on WhatsApp',
       emptyTitle: 'Our list is on its way',
@@ -1833,6 +1828,7 @@ const en = {
     },
   },
   faqPage: {
+    topicsLabel: 'Browse by topic',
     eyebrow: 'FAQ',
     headline: 'E-waste recycling FAQ',
     headlineAccent: '',
@@ -2184,6 +2180,10 @@ const en = {
   },
 
   legal: {
+    onThisPage: 'On this page',
+    questionsTitle: 'Questions about this page?',
+    questionsBody:
+      'Our team is happy to explain anything here — message us on WhatsApp or by email.',
     contactLabels: {
       email: 'Email:',
       whatsapp: 'WhatsApp:',

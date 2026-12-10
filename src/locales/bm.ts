@@ -1742,14 +1742,9 @@ const bm: Dictionary = {
     catalog: {
       eyebrow: 'Harga panduan',
       heading: 'Elektronik dan perkakas elektrik yang kami kutip',
-      subtext: 'Pilih kategori untuk melihat barang dan bayaran kami.',
+      subtext: 'Pilih kategori untuk melihat barang yang kami kutip.',
       tabsLabel: 'Kategori',
       all: 'Semua',
-      upTo: 'Sehingga {price}',
-      working: '(berfungsi)',
-      notWorking: '(tidak berfungsi)',
-      getQuote: 'Dapatkan sebut harga',
-      finalPrice: 'Harga akhir disahkan selepas kami memeriksa barang.',
       notSure: 'Tidak pasti?',
       whatsapp: 'Hantar gambar kepada kami melalui WhatsApp',
       emptyTitle: 'Senarai kami akan datang',
@@ -1841,6 +1836,7 @@ const bm: Dictionary = {
     },
   },
   faqPage: {
+    topicsLabel: 'Semak mengikut topik',
     eyebrow: 'Soalan Lazim',
     headline: 'Soalan lazim kitar semula e-waste',
     headlineAccent: '',
@@ -2197,6 +2193,10 @@ const bm: Dictionary = {
   },
 
   legal: {
+    onThisPage: 'Kandungan',
+    questionsTitle: 'Ada soalan tentang halaman ini?',
+    questionsBody:
+      'Pasukan kami sedia menerangkan apa-apa di sini — hubungi kami melalui WhatsApp atau e-mel.',
     contactLabels: {
       email: 'E-mel:',
       whatsapp: 'WhatsApp:',

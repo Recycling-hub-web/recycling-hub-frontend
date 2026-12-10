@@ -9,6 +9,7 @@ import { FinalCta } from '../../components/public/home/FinalCta';
 import { ServiceSections } from '../../components/public/services/ServiceSections';
 import { ArrowPillLink } from '../../components/ui/buttons/ArrowPillLink';
 import { ReusableHero } from '../../components/ui/hero';
+import { NumberBadge } from '../../components/ui/NumberBadge';
 import { ASSETS, BRAND } from '../../constants/content';
 import { useDictionary } from '../../hooks/useDictionary';
 import { PublicLayout } from '../../layouts/PublicLayout';
@@ -17,17 +18,8 @@ import type { NextPageWithLayout } from '../../types/next';
 const ITU_SOURCE = 'https://ewastemonitor.info/';
 
 /** "01", "02"… for numbered cards. */
-const number = (index: number) => String(index + 1).padStart(2, '0');
-
 const sectionHeading =
   'font-montserrat text-3xl font-bold leading-tight text-neutral-950 md:text-4xl';
-
-/** A brand-green number circle for numbered cards. */
-const NumberBadge = ({ index }: { index: number }) => (
-  <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-brand-600 font-montserrat text-sm font-bold text-white">
-    {number(index)}
-  </span>
-);
 
 /** One page for every service: hero → steps → why it matters →
  * services → data protection → reasons → where we collect → FAQ →

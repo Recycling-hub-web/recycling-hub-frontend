@@ -37,9 +37,9 @@ const STEP_ICONS = [LuClipboardCheck, LuPhoneCall, LuTruck];
  * can expect after submitting — there's no pickup time to choose here,
  * staff agree one by phone. */
 const NextSteps = ({ title, steps }: NextStepsProps) => (
-  <aside className="rounded-3xl border border-brand-100 bg-brand-50/60 p-6 lg:sticky lg:top-28">
-    <h3 className="text-base font-semibold text-neutral-950">{title}</h3>
-    <ol className="mt-5 space-y-5">
+  <aside className="rounded-[2rem] bg-brand-900 p-7 text-white lg:sticky lg:top-28">
+    <h3 className="font-montserrat text-xl font-bold">{title}</h3>
+    <ol className="mt-6 space-y-6">
       {steps.map((item, i) => {
         const Icon = STEP_ICONS[i] ?? LuClipboardCheck;
         return (
@@ -47,20 +47,20 @@ const NextSteps = ({ title, steps }: NextStepsProps) => (
             {i < steps.length - 1 && (
               <span
                 aria-hidden
-                className="absolute left-[1.125rem] top-10 h-[calc(100%-1.25rem)] w-px bg-brand-200"
+                className="absolute left-5 top-11 h-[calc(100%-1.25rem)] w-px bg-white/15"
               />
             )}
             <span
               aria-hidden
-              className="flex size-9 shrink-0 items-center justify-center rounded-full bg-white text-brand-700 ring-1 ring-brand-200"
+              className="flex size-10 shrink-0 items-center justify-center rounded-full bg-brand-600 text-white"
             >
               <Icon size={16} />
             </span>
             <span className="min-w-0 pt-1">
-              <span className="block text-sm font-semibold text-neutral-950">
+              <span className="block font-semibold text-white">
                 {item.title}
               </span>
-              <span className="mt-1 block text-sm leading-relaxed text-slate-600">
+              <span className="mt-1 block text-sm leading-relaxed text-white/70">
                 {item.body}
               </span>
             </span>

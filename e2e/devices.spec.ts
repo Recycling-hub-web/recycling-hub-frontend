@@ -6,12 +6,12 @@ import { retireCatalog, seedCatalog } from './helpers/catalog';
 
 /**
  * Public "What we collect" page (/devices), read from the catalog on
- * each request: tabs, item cards with "Up to …" or "Get a quote", SEO
+ * each request: tabs, item cards (photo + name, no prices), SEO
  * (one H1, canonical, BreadcrumbList + FAQPage JSON-LD), the nav link,
  * the old /pricing redirect, and the Malay version.
  */
 
-test('a price saved in the admin shows on the public page', async ({
+test('an item saved in the admin shows on the public page, without its price', async ({
   page,
 }) => {
   await loginAs(page, 'admin');
@@ -30,13 +30,14 @@ test('a price saved in the admin shows on the public page', async ({
   await expect(tab).toHaveAttribute('aria-selected', 'true');
   const panel = page.getByRole('tabpanel');
   const card = panel.getByRole('listitem').filter({ hasText: name });
-  await expect(card).toContainText('Up to RM50 (working) / RM8 (not working)');
+  // Cards show only the photo and name — never the price.
+  await expect(card).toContainText(name);
+  await expect(card).not.toContainText('RM');
   // No photo: the placeholder still carries the item name.
   await expect(card.getByRole('img', { name })).toBeVisible();
-  // No price set: "Get a quote".
   await expect(
     panel.getByRole('listitem').filter({ hasText: `E2E Laptops ${stamp}` }),
-  ).toContainText('Get a quote');
+  ).toBeVisible();
 
   // Hidden in the admin → gone from the page.
   await page.request.patch(`/api/v1/catalog/items/${itemId}/`, {
