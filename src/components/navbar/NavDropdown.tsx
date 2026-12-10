@@ -30,11 +30,13 @@ const NavDropdown = ({
   const triggerRef = useRef<HTMLButtonElement>(null);
   const panelId = useId();
   const { pathname, locale } = useRouter();
-  let triggerColor = 'text-white hover:text-white/80';
+  let triggerColor = active
+    ? 'bg-white/15 text-white'
+    : 'text-white/75 hover:text-white';
   if (light) {
     triggerColor = active
-      ? 'text-brand-700'
-      : 'text-slate-600 hover:text-neutral-950';
+      ? 'bg-white text-brand-700 shadow-sm'
+      : 'text-slate-600 hover:text-brand-800';
   }
   useEffect(() => {
     setOpen(false);
@@ -78,7 +80,7 @@ const NavDropdown = ({
             );
           }
         }}
-        className={`flex min-h-11 items-center gap-1 whitespace-nowrap rounded-lg p-2 text-sm font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-600 2xl:gap-1.5 2xl:px-3 ${triggerColor}`}
+        className={`flex min-h-10 items-center gap-1 whitespace-nowrap rounded-full px-3.5 text-sm font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-600 2xl:gap-1.5 2xl:px-4 ${triggerColor}`}
       >
         {label}
         <LuChevronDown

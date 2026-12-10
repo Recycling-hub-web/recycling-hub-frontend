@@ -17,7 +17,7 @@ const CorporateEnterprisePage: NextPageWithLayout = () => {
 };
 
 CorporateEnterprisePage.getLayout = (page: ReactElement) => (
-  <PublicLayout navVariant="light">{page}</PublicLayout>
+  <PublicLayout navVariant="dark">{page}</PublicLayout>
 );
 
 export default CorporateEnterprisePage;

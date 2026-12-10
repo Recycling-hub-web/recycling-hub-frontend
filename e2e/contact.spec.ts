@@ -27,7 +27,10 @@ test.describe('Public contact form', () => {
 
     // Validation error: stay on the page, keep entered values (there
     // are none yet), show inline field errors — never navigate away.
-    await expect(page.getByText(/please enter your first name/i)).toBeVisible();
+    // Shown both inline and in the error summary.
+    await expect(
+      page.getByText(/please enter your first name/i).first(),
+    ).toBeVisible();
     await expect(page).toHaveURL(/\/contact$/);
     await expect(submit).toBeEnabled();
   });
@@ -175,7 +178,13 @@ test.describe('Admin contact inbox', () => {
     await expect(page).toHaveURL(`/admin/contact/${messageId}`);
     await expect(page.getByText(/message updated/i)).toBeVisible();
     await expect(page.getByText('Before Edit').first()).toBeVisible();
-    await expect(page.getByText(/follow.?up/i).first()).toBeVisible();
+    // Match visible text only; the page also has hidden "follow up" text.
+    await expect(
+      page
+        .getByText(/follow.?up/i)
+        .locator('visible=true')
+        .first(),
+    ).toBeVisible();
 
     await page.request.delete(`/api/v1/contact/${messageId}/`);
   });

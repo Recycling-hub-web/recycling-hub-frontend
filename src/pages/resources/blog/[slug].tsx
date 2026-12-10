@@ -88,7 +88,7 @@ export const getServerSideProps: GetServerSideProps<
 };
 
 BlogPostPage.getLayout = (page: ReactElement) => (
-  <PublicLayout navVariant="light">{page}</PublicLayout>
+  <PublicLayout navVariant="dark">{page}</PublicLayout>
 );
 
 export default BlogPostPage;

@@ -108,6 +108,14 @@ const bm: Dictionary = {
     viewAllSolutions: 'Lihat Semua Penyelesaian',
   },
 
+  notFound: {
+    title: 'Halaman tidak dijumpai',
+    description: 'Halaman yang anda cari tidak wujud atau telah dipindahkan.',
+    heading: 'Alamak! Halaman tidak dijumpai',
+    body: 'Halaman yang anda cari mungkin telah dipindahkan atau tidak lagi wujud. Kembali ke laman utama, tempah kutipan atau hubungi kami — kami sedia membantu.',
+    home: 'Kembali ke laman utama',
+  },
+
   footer: {
     generalEnquiries: 'Pertanyaan umum',
     partnerships: 'Kerjasama',
@@ -139,6 +147,7 @@ const bm: Dictionary = {
       { label: 'Terma Perkhidmatan', href: '/terms' },
     ],
     copyrightLine: 'Hak cipta terpelihara.',
+    followUs: 'Ikuti kami',
   },
 
   home: {
@@ -231,11 +240,126 @@ const bm: Dictionary = {
       quoteLink: 'Minta sebut harga pickup e-waste',
     },
 
+    marquee: [
+      'Kutipan rumah percuma untuk 3+ barang',
+      'Bayaran serta-merta DuitNow',
+      'Pemusnahan data bertauliah',
+      'Kutipan perniagaan di seluruh Malaysia',
+      'Kitar semula berdaftar DOE',
+      'Rumah di Lembah Klang',
+    ],
+    landing: {
+      servicesHeading: 'Perkhidmatan kutipan e-sisa untuk rumah dan perniagaan',
+      servicesIntro:
+        'Daripada beberapa telefon lama di rumah hingga pengosongan pejabat, pilih kutipan yang sesuai.',
+      serviceTags: {
+        'collection-pickup': 'Rumah',
+        'bulk-industrial-collection': 'Perniagaan',
+        'certified-data-destruction': 'Data',
+      },
+      explore: 'Lihat lagi',
+      quoteBand: {
+        text: 'Kami sedia mengutip e-sisa anda',
+        link: 'Dapatkan sebut harga perniagaan',
+      },
+      why: {
+        heading: 'Mengapa rumah dan perniagaan memilih Recycling Hub',
+        body: 'Kutipan e-sisa berdaftar dan berdokumen yang mudah untuk rumah dan patuh untuk perniagaan.',
+        imageAlt:
+          'Wayar tembaga yang diperoleh daripada elektronik dikitar semula',
+        overlays: ['Kitar semula berdaftar DOE', 'Pemusnahan data bertauliah'],
+        features: [
+          {
+            title: 'Kutipan rumah percuma',
+            body: 'Percuma di Lembah Klang untuk 3 barang atau lebih.',
+          },
+          {
+            title: 'Dibayar serta-merta',
+            body: 'Bayaran DuitNow semasa kami mengutip.',
+          },
+          {
+            title: 'Data dimusnahkan dengan betul',
+            body: 'Storan dipadam atau dimusnahkan sebelum dikitar semula.',
+          },
+          {
+            title: 'Seluruh Malaysia',
+            body: 'Kutipan perniagaan di mana-mana di Malaysia, mengikut sebut harga.',
+          },
+        ],
+        cta: 'Dapatkan sebut harga percuma',
+      },
+      processHeading: 'Proses kutipan kami yang mudah',
+      area: {
+        heading: 'Kawasan yang kami layani',
+        sub: 'Kutipan rumah percuma di seluruh Lembah Klang, dan kutipan perniagaan di mana-mana di Malaysia.',
+        cities: [
+          'Kuala Lumpur',
+          'Petaling Jaya',
+          'Shah Alam',
+          'Subang Jaya',
+          'Klang',
+          'Puchong',
+          'Cheras',
+          'Cyberjaya',
+          'Putrajaya',
+        ],
+        cta: 'Semak liputan',
+      },
+      faqSupport: {
+        title: 'Masih ada soalan?',
+        body: 'Hantar mesej melalui WhatsApp atau tinggalkan nota — kami membalas pada waktu bekerja.',
+        cta: 'Hubungi kami',
+      },
+      finalCta: {
+        heading: 'Rakan anda untuk kitar semula e-sisa yang bertanggungjawab',
+        body: 'Tempah kutipan rumah percuma, atau dapatkan sebut harga untuk perniagaan anda.',
+        imageAlt: 'Monitor komputer lama sedia untuk dikitar semula',
+      },
+    },
+    missionVision: {
+      heading:
+        'Membina Malaysia yang lebih bersih melalui kitar semula e-sisa yang bertanggungjawab',
+      body: 'Setiap kutipan didaftarkan, setiap barang diambil kira, dan setiap bait data dimusnahkan dengan betul — untuk rumah dan perniagaan.',
+      imageAlt: 'Timbunan elektronik lama menunggu untuk dikitar semula',
+      cards: [
+        {
+          title: 'Misi — Kutipan berdokumen yang mudah',
+          body: 'Percuma untuk rumah, patuh dan dilaporkan untuk perniagaan, dan selamat untuk data anda.',
+          points: [
+            'Kutipan rumah percuma untuk 3+ barang',
+            'Rekod dan sijil untuk perniagaan',
+          ],
+          imageAlt: 'Telefon bimbit lama yang dikutip untuk dikitar semula',
+        },
+        {
+          title: 'Visi — Tiada lagi ke tangan pengutip sekerap tidak rasmi',
+          body: 'Malaysia di mana tiada barang elektronik atau elektrik lama berakhir di tangan pengutip sekerap tidak rasmi.',
+          points: [
+            'Setiap kutipan didaftarkan',
+            'Data dimusnahkan dengan betul',
+          ],
+          imageAlt: 'Kabel dan wayar tembaga diasingkan untuk dikitar semula',
+        },
+      ],
+    },
+    callbackIntro: {
+      heading: 'Kutipan e-sisa yang boleh diharap',
+      body: 'Tinggalkan nombor anda dan kami akan menghubungi anda semula untuk mengatur kutipan. Rumah di Lembah Klang mendapat kutipan percuma untuk 3 barang atau lebih; perniagaan di seluruh Malaysia mendapat sebut harga.',
+      points: [
+        'Kutipan rumah percuma untuk 3+ barang',
+        'Bayaran serta-merta DuitNow',
+        'Pemusnahan data bertauliah',
+        'Kutipan perniagaan di seluruh Malaysia',
+      ],
+      moreLink: 'Lebih lanjut tentang kami',
+    },
     hero: {
+      callLabel: 'WhatsApp kami bila-bila masa',
       headlinePrefix: 'Kitar semula',
       headlinePill: 'sisa elektronik',
       headlineSuffix: '',
-      imageAlt: 'Televisyen lama dan peralatan elektronik di atas rak',
+      imageAlt:
+        'Timbunan monitor komputer dan TV lama menunggu untuk dikitar semula',
       subheadline:
         'Kitar semula sisa elektronik bermula di depan pintu anda. Recycling Hub menawarkan kutipan rumah percuma di Lembah Klang untuk sekurang-kurangnya 3 barang, dengan bayaran DuitNow serta-merta. Perniagaan di seluruh Malaysia boleh mengatur kutipan pukal, pemusnahan data diperakui dan dokumen pematuhan.',
       cta: 'Tempah Kutipan',
@@ -1578,11 +1702,16 @@ const bm: Dictionary = {
       submittedButton: 'Mesej Dihantar',
       successMessage: 'Mesej diterima — kami akan membalas dalam 24 jam.',
       errorMessage: 'Sesuatu tidak kena. Sila cuba lagi.',
+      errorSummary: 'Sila betulkan medan berikut.',
       sidePanel: {
         heading: 'Hai! Kami sentiasa di sini untuk membantu anda.',
         hotlineLabel: 'Talian Hotline',
         whatsappLabel: 'WhatsApp',
         emailLabel: 'E-mel',
+        locationLabel: 'Lokasi',
+        hoursLabel: 'Waktu operasi',
+        mapTitle: 'Peta Kuala Lumpur, Malaysia',
+        openMap: 'Buka di Google Maps',
         connectHeading: 'Ikuti kami',
       },
     },

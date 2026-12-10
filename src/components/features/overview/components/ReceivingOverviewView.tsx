@@ -135,7 +135,7 @@ const ReceivingOverviewView = () => {
                   {
                     key: 'count',
                     label: 'Requests',
-                    color: '#007535',
+                    color: '#2b6d2d',
                   },
                 ]}
                 loading={totalsLoading}

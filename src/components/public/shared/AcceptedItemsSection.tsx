@@ -1,10 +1,8 @@
-import { FaWhatsapp } from 'react-icons/fa6';
-import { LuArrowRight, LuCheck } from 'react-icons/lu';
+import { LuCheck } from 'react-icons/lu';
 
 import { BRAND } from '../../../constants/content';
 import { useDictionary } from '../../../hooks/useDictionary';
-import { PublicButton } from '../../ui/buttons/PublicButton';
-import { SectionHeading } from '../../ui/SectionHeading';
+import { ArrowPillLink } from '../../ui/buttons/ArrowPillLink';
 
 /** "What can I recycle?" — the pickup rules in one line, a link to the
  * Accepted Devices catalog (managed by admins, so never out of date
@@ -19,15 +17,18 @@ const AcceptedItemsSection = () => {
     <section
       id="what-we-accept"
       aria-labelledby="what-we-accept-heading"
-      className="bg-white px-5 py-16 md:px-8"
+      className="bg-white px-5 py-16 md:px-8 md:py-24"
     >
       <div className="mx-auto max-w-6xl">
-        <div id="what-we-accept-heading">
-          <SectionHeading
-            headline={accepted.headline}
-            subtext={accepted.subtext}
-          />
-        </div>
+        <h2
+          id="what-we-accept-heading"
+          className="font-montserrat text-3xl font-bold leading-tight text-neutral-950 md:text-4xl"
+        >
+          {accepted.headline}
+        </h2>
+        <p className="mt-4 max-w-2xl leading-relaxed text-slate-600">
+          {accepted.subtext}
+        </p>
 
         <ul className="mt-6 flex flex-wrap gap-2">
           {accepted.facts.map((fact) => (
@@ -44,13 +45,10 @@ const AcceptedItemsSection = () => {
         {/* What we accept lives in the admin-managed catalog on /devices,
             so this section points there instead of listing items. */}
         <div className="mt-8">
-          <PublicButton href="/devices">
-            {nav.acceptedDevices}
-            <LuArrowRight className="ml-2 size-4" aria-hidden />
-          </PublicButton>
+          <ArrowPillLink href="/devices">{nav.acceptedDevices}</ArrowPillLink>
         </div>
 
-        <div className="mt-6 flex flex-col gap-4 rounded-2xl bg-brand-50 p-5 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-8 flex flex-col gap-4 rounded-3xl bg-brand-50 p-6 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h3 className="text-base font-semibold text-neutral-950">
               {accepted.askFirst.title}
@@ -60,13 +58,12 @@ const AcceptedItemsSection = () => {
             </p>
           </div>
           <div className="flex shrink-0 flex-wrap gap-3">
-            <PublicButton href={BRAND.whatsapp} variant="secondary">
-              <FaWhatsapp className="mr-2 size-4" aria-hidden />
+            <ArrowPillLink href={BRAND.whatsapp} tone="dark">
               {accepted.askFirst.cta}
-            </PublicButton>
-            <PublicButton href="/request-pickup">
+            </ArrowPillLink>
+            <ArrowPillLink href="/request-pickup">
               {accepted.requestPickup}
-            </PublicButton>
+            </ArrowPillLink>
           </div>
         </div>
       </div>

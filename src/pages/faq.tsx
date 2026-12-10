@@ -57,6 +57,6 @@ const FaqPage: NextPageWithLayout = () => {
 };
 
 FaqPage.getLayout = (page: ReactElement) => (
-  <PublicLayout navVariant="light">{page}</PublicLayout>
+  <PublicLayout navVariant="dark">{page}</PublicLayout>
 );
 export default FaqPage;

@@ -11,7 +11,7 @@ const UnderstandingYourCertificatePage: NextPageWithLayout = () => (
 );
 
 UnderstandingYourCertificatePage.getLayout = (page: ReactElement) => (
-  <PublicLayout navVariant="light">{page}</PublicLayout>
+  <PublicLayout navVariant="dark">{page}</PublicLayout>
 );
 
 export default UnderstandingYourCertificatePage;

@@ -2,12 +2,7 @@
 
 import { type FormEvent, type ReactNode, useState } from 'react';
 import { FaLinkedinIn, FaTiktok } from 'react-icons/fa6';
-import {
-  LuFacebook,
-  LuInstagram,
-  LuMail,
-  LuMessageCircle,
-} from 'react-icons/lu';
+import { LuFacebook, LuInstagram, LuMapPin } from 'react-icons/lu';
 
 import { BRAND } from '../../../../constants/content';
 import {
@@ -20,7 +15,8 @@ import { InputField } from '../../../form/fields/InputField';
 import { PhoneInputField } from '../../../form/fields/PhoneInputField';
 import { TextareaField } from '../../../form/fields/TextareaField';
 import { ValidatedForm } from '../../../form/ValidatedForm';
-import { PublicButton } from '../../../ui/buttons/PublicButton';
+import { BrandFormCard } from '../../../ui/BrandFormCard';
+import { Button } from '../../../ui/buttons/Button';
 import { FadeIn } from '../../../ui/FadeIn';
 import { useToast } from '../../../ui/toast/ToastContext';
 import { submitContactMessage } from '../services/contactService';
@@ -50,11 +46,9 @@ const INITIAL_STATE: FormState = {
   message: '',
 };
 
-/** Merges what used to be two separate sections (the submission form and
- * the "how to reach us" cards) into the one two-column card this page's
- * design calls for — light form on the left, a brand-green (bg-brand-700,
- * not a dark/neutral fill) contact-methods + socials panel on the right.
- * Posts straight to the real ContactMessage endpoint (skipAuth,
+/** The contact form (thick brand-green border) beside a map of our
+ * location and our social links; WhatsApp/email/hours sit in the
+ * ContactInfoCards above. Posts straight to the real ContactMessage endpoint (skipAuth,
  * anonymous), same as before the merge. */
 const ContactFormSection = () => {
   const {
@@ -141,21 +135,6 @@ const ContactFormSection = () => {
     }
   };
 
-  const CONTACT_CARDS = [
-    {
-      icon: <LuMessageCircle className="size-5" />,
-      label: content.sidePanel.whatsappLabel,
-      value: BRAND.phone,
-      href: BRAND.whatsapp,
-    },
-    {
-      icon: <LuMail className="size-5" />,
-      label: content.sidePanel.emailLabel,
-      value: BRAND.email,
-      href: `mailto:${BRAND.email}`,
-    },
-  ];
-
   // Use configured company profiles; do not invent platform URLs.
   const SOCIALS: { icon: ReactNode; label: string; href: string }[] = [
     {
@@ -184,20 +163,19 @@ const ContactFormSection = () => {
     <section className="bg-white pb-16 md:pb-20">
       <div className="mx-auto max-w-6xl px-5 md:px-8">
         <FadeIn>
-          <div className="overflow-hidden rounded-3xl border border-slate-200 shadow-sm md:grid md:grid-cols-5">
+          <div className="grid items-stretch gap-6 lg:grid-cols-5">
             {/* Left — the form */}
-            <div className="p-6 md:col-span-3 md:p-10">
-              <h2 className="text-2xl font-bold text-neutral-950 sm:text-3xl">
-                {content.heading}
-              </h2>
-              <p className="mt-2 text-sm text-slate-500">
-                {content.subheading}
-              </p>
-
+            <BrandFormCard
+              title={content.heading}
+              description={content.subheading}
+              className="lg:col-span-3"
+            >
               <ValidatedForm
                 onSubmit={handleSubmit}
+                validationMode="external"
+                fieldErrors={errors}
+                errorSummaryLabel={content.errorSummary}
                 noValidate
-                className="mt-6"
               >
                 <div className="grid grid-cols-1 gap-x-4 sm:grid-cols-2">
                   <InputField
@@ -262,84 +240,65 @@ const ContactFormSection = () => {
                 </div>
 
                 {apiError && (
-                  <p className="mt-4 text-sm text-red-500">{apiError}</p>
+                  <p role="alert" className="mt-4 text-sm text-red-700">
+                    {apiError}
+                  </p>
                 )}
 
-                <div className="mt-6 flex justify-end">
-                  <PublicButton
+                <div className="mt-6">
+                  <Button
                     type="submit"
                     disabled={submitting}
-                    className="w-full sm:w-auto"
+                    className="w-full"
                   >
                     {submitting
                       ? content.submittingButton
                       : content.submitButton}
-                  </PublicButton>
+                  </Button>
                 </div>
               </ValidatedForm>
-            </div>
+            </BrandFormCard>
 
-            {/* Right — how to reach us, brand-green panel. Outer div is
-             * the actual grid item (md:col-span-2) and just supplies the
-             * gutter; the green box is the inner div so it reads as an
-             * inset card, not a fill flush against the outer card's
-             * edge. */}
-            <div className="p-4 md:col-span-2 md:p-6">
-              <div className="flex h-full flex-col justify-between gap-6 rounded-2xl bg-brand-700 p-6 text-white md:p-8">
-                <div>
-                  <h3 className="text-lg font-bold">
-                    {content.sidePanel.heading}
-                  </h3>
-
-                  <div className="mt-6 flex flex-col gap-3">
-                    {CONTACT_CARDS.map((card) => (
-                      <a
-                        key={card.label}
-                        href={card.href}
-                        target={
-                          card.href.startsWith('http') ? '_blank' : undefined
-                        }
-                        rel={
-                          card.href.startsWith('http')
-                            ? 'noopener noreferrer'
-                            : undefined
-                        }
-                        className="flex items-center gap-3 rounded-2xl bg-white/10 px-4 py-3 transition hover:bg-white/15"
-                      >
-                        <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-white/10">
-                          {card.icon}
-                        </span>
-                        <span className="min-w-0">
-                          <span className="block text-xs font-semibold text-white">
-                            {card.label}
-                          </span>
-                          <span className="block truncate text-sm font-medium">
-                            {card.value}
-                          </span>
-                        </span>
-                      </a>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="border-t border-white/10 pt-6">
-                  <p className="text-xs font-semibold uppercase tracking-widest text-white/90">
-                    {content.sidePanel.connectHeading}
-                  </p>
-                  <div className="mt-3 flex flex-wrap gap-2.5">
-                    {SOCIALS.map((social) => (
-                      <a
-                        key={social.label}
-                        href={social.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex min-h-11 items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-sm transition hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-                      >
-                        {social.icon}
-                        <span>{social.label}</span>
-                      </a>
-                    ))}
-                  </div>
+            {/* Right — where we are, and our socials */}
+            <div className="flex flex-col gap-6 lg:col-span-2">
+              <div className="relative min-h-80 flex-1 overflow-hidden rounded-3xl border border-slate-200 bg-slate-100">
+                <iframe
+                  title={content.sidePanel.mapTitle}
+                  src={BRAND.mapEmbed}
+                  className="absolute inset-0 size-full"
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                />
+              </div>
+              <div className="rounded-3xl bg-brand-900 p-6 text-white md:p-8">
+                <h3 className="font-montserrat text-lg font-bold">
+                  {content.sidePanel.heading}
+                </h3>
+                <a
+                  href={BRAND.mapLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-2 inline-flex items-center gap-2 text-sm text-white/75 underline-offset-4 hover:text-white hover:underline"
+                >
+                  <LuMapPin className="size-4" aria-hidden />
+                  {BRAND.location} · {content.sidePanel.openMap}
+                </a>
+                <p className="mt-6 text-sm font-semibold text-white/90">
+                  {content.sidePanel.connectHeading}
+                </p>
+                <div className="mt-3 flex flex-wrap gap-2.5">
+                  {SOCIALS.map((social) => (
+                    <a
+                      key={social.label}
+                      href={social.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-11 items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-sm transition hover:bg-brand-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                    >
+                      {social.icon}
+                      <span>{social.label}</span>
+                    </a>
+                  ))}
                 </div>
               </div>
             </div>

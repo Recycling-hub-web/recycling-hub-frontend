@@ -22,7 +22,7 @@ type WeekBarChartProps = {
 // A light diagonal stripe in the brand's light step: the day isn't over,
 // so its bar is a placeholder, not a value.
 const HATCH =
-  'repeating-linear-gradient(135deg, #addac1 0 3px, #f1f5f9 3px 8px)';
+  'repeating-linear-gradient(135deg, #bad7b9 0 3px, #f1f5f9 3px 8px)';
 
 /** One column per day of a week: past days in a light step of the
  * brand ramp, today in the accent, upcoming days hatched. Hovering or

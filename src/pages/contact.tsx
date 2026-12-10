@@ -3,6 +3,7 @@ import type { ReactElement } from 'react';
 import { ContactFormSection } from '../components/features/contact/components/ContactFormSection';
 import { Meta } from '../components/layout/Meta';
 import { ContactFaq } from '../components/public/contact/ContactFaq';
+import { ContactInfoCards } from '../components/public/contact/ContactInfoCards';
 import { ReusableHero } from '../components/ui/hero';
 import { useDictionary } from '../hooks/useDictionary';
 import { PublicLayout } from '../layouts/PublicLayout';
@@ -22,6 +23,7 @@ const ContactPage: NextPageWithLayout = () => {
         headlineAccent={hero.headlineAccent}
         description={hero.description}
       />
+      <ContactInfoCards />
       <ContactFormSection />
       <ContactFaq />
     </>
@@ -29,7 +31,7 @@ const ContactPage: NextPageWithLayout = () => {
 };
 
 ContactPage.getLayout = (page: ReactElement) => (
-  <PublicLayout navVariant="light" floatingContact={false}>
+  <PublicLayout navVariant="dark" floatingContact={false}>
     {page}
   </PublicLayout>
 );

@@ -11,14 +11,14 @@ const CoreInsightBanner = () => {
     about: { insight },
   } = useDictionary();
   return (
-    <section className="bg-white py-12 md:py-16">
-      <div className="mx-auto max-w-7xl px-5 md:px-8">
+    <section className="bg-white px-5 py-12 md:px-8 md:py-16">
+      <div className="mx-auto max-w-6xl">
         <motion.div
           initial={{ opacity: 0, y: 32 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-60px' }}
           transition={{ duration: 0.6, ease }}
-          className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-brand-800 to-brand-600 px-8 py-12 md:px-12 md:py-16"
+          className="relative overflow-hidden rounded-[2rem] bg-brand-600 px-8 py-12 md:px-12 md:py-16"
         >
           <div className="relative flex flex-col gap-10 md:flex-row md:items-center md:justify-between">
             {/* Left: text */}

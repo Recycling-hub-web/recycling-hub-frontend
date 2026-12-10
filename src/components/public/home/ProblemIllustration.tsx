@@ -7,8 +7,8 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 // Purely visual per-card presentation — the actual copy (label/invoice/status)
 // comes from the locale dictionary and is zipped in by index below.
 const CARD_VISUALS = [
-  { avatarBg: '#00612b', motionY: 28, rotate: -2, delay: 0.1 },
-  { avatarBg: '#008a3e', motionY: -10, rotate: 0.5, delay: 0.2 },
+  { avatarBg: '#215a24', motionY: 28, rotate: -2, delay: 0.1 },
+  { avatarBg: '#2e7d32', motionY: -10, rotate: 0.5, delay: 0.2 },
   { avatarBg: '#94a3b8', motionY: 22, rotate: 2.5, delay: 0.3 },
 ];
 

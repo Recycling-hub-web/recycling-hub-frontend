@@ -27,7 +27,7 @@ const WhatsAppFloatingButton = () => {
       transition={{ duration: 0.4, delay: 0.6, ease: [0.22, 1, 0.36, 1] }}
       whileHover={{ scale: 1.08 }}
       whileTap={{ scale: 0.95 }}
-      className="fixed bottom-5 right-5 z-40 flex size-14 items-center justify-center rounded-full bg-brand-600 text-white shadow-[0_8px_24px_rgba(0,138,62,0.35)] transition-colors hover:bg-brand-700 sm:bottom-6 sm:right-6"
+      className="fixed bottom-5 right-5 z-40 flex size-14 items-center justify-center rounded-full bg-brand-600 text-white shadow-[0_8px_24px_rgba(46,125,50,0.35)] transition-colors hover:bg-brand-700 sm:bottom-6 sm:right-6"
     >
       <FaWhatsapp size={28} />
     </motion.a>,

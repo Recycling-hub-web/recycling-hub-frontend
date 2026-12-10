@@ -4,7 +4,7 @@ import type { PickupStatus } from '../../pickups/types';
 
 // Validated together (dataviz palette check: CVD separation, contrast vs
 // the card) — brand-700, blue-500, orange-600.
-const COLORS = { done: '#007535', active: '#1f91d8', cancelled: '#ea580c' };
+const COLORS = { done: '#2b6d2d', active: '#1f91d8', cancelled: '#ea580c' };
 
 /** How every order has ended up: done (collected, delivered or closed),
  * still in progress (pending or scheduled), or cancelled. */
