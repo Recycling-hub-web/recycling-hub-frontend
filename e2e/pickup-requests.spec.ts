@@ -10,6 +10,14 @@ import {
   fillPickup,
   finishOrders,
 } from './helpers/pickupRequestForm';
+import {
+  continueStep,
+  fillCollect,
+  fillDetails,
+  openBusinessForm,
+  step,
+  submitBusinessRequest,
+} from './helpers/publicPickupForm';
 import { attachPhoto, E2E_PHOTO, mockStorageUploads } from './helpers/storage';
 
 /**
@@ -84,44 +92,42 @@ test.describe('Public pickup request form', () => {
     await expect(page.getByText('Business / Bulk')).toBeVisible();
 
     await page.getByRole('button', { name: /Request a Callback/ }).click();
+    // The business form stays mounted (hidden) to keep its draft.
     await expect(
-      page.locator('[data-field="phone_local"] input'),
-    ).toBeVisible();
-    await expect(page.locator('[data-field="full_name"]')).toHaveCount(0);
+      page.locator('[data-field="phone_local"] input:visible'),
+    ).toHaveCount(1);
+    await expect(page.locator('[data-field="full_name"]:visible')).toHaveCount(
+      0,
+    );
   });
 
   test('submits contact info, address and at least one photo — no items, no pickup date', async ({
     page,
   }) => {
     const fullName = uniqueName('PublicBulk');
-    await page.goto('/request-pickup');
-    await page.getByText('Business / Bulk').click();
+    await openBusinessForm(page);
+    await fillDetails(page, { fullName, email: 'bulk@example.com' });
+    await continueStep(page);
 
-    // No items repeater; 1–4 photos of what to collect are required.
+    // What to collect: an address and 1–4 photos — no items repeater,
+    // no pickup date (staff agree a time by phone).
+    const collect = step(page, 'collect');
+    await expect(collect).toBeVisible();
     await expect(page.locator('[data-field="category"]')).toHaveCount(0);
     await expect(page.getByText(/add another item/i)).toHaveCount(0);
-    const photos = page.locator('[data-field="photos"]');
-    await expect(photos).toBeVisible();
-
-    await page.locator('[data-field="full_name"] input').fill(fullName);
-    await page.locator('[data-field="email"] input').fill('bulk@example.com');
-    await page.locator('[data-field="phone_local"] input').fill('123456789');
-    const addressField = page.locator('[data-field="pickup_address"] input');
-    await expect(addressField).toHaveCount(1);
-    await addressField.fill('1 Jalan Test, 50000 Kuala Lumpur');
-
-    // No pickup date on the public form — staff agree a time by phone.
     await expect(page.locator('[data-field="requested_at"]')).toHaveCount(0);
-
-    await page.getByRole('button', { name: 'Submit Request' }).click();
+    await fillCollect(page, { photo: false });
+    await continueStep(page);
     await expect(
-      page.getByText('Please add at least one photo.'),
+      page.getByText('Please add at least one photo.').first(),
     ).toBeVisible();
+    const photos = collect.locator('[data-field="photos"]');
     await attachPhoto(photos);
     await expect(
       photos.getByRole('button', { name: /Remove photo 1/ }),
     ).toBeVisible();
-
+    await continueStep(page);
+    await continueStep(page);
     await page.getByRole('button', { name: 'Submit Request' }).click();
     await expect(page.getByText(/request received/i)).toBeVisible();
 
@@ -133,24 +139,20 @@ test.describe('Public pickup request form', () => {
 
   test('business request requires email', async ({ page }) => {
     const fullName = uniqueName('PublicBusiness');
-    await page.goto('/request-pickup');
-    await page.getByText('Business / Bulk').click();
-
-    await page.locator('[data-field="full_name"] input').fill(fullName);
-    await page.locator('[data-field="phone_local"] input').fill('123456789');
-    await page
-      .locator('[data-field="pickup_address"] input')
-      .fill('1 Jalan Test, 50000 Kuala Lumpur');
-    await attachPhoto(page.locator('[data-field="photos"]'));
-
-    await page.getByRole('button', { name: 'Submit Request' }).click();
+    await openBusinessForm(page);
+    await fillDetails(page, { fullName });
+    await continueStep(page);
     await expect(
-      page.getByText(/enter a valid email|email is required/i),
+      page.getByText(/enter a valid email|email is required/i).first(),
     ).toBeVisible();
 
-    await page
+    await step(page, 'details')
       .locator('[data-field="email"] input')
       .fill('business@example.com');
+    await continueStep(page);
+    await fillCollect(page);
+    await continueStep(page);
+    await continueStep(page);
     await page.getByRole('button', { name: 'Submit Request' }).click();
     await expect(page.getByText(/request received/i)).toBeVisible();
   });
@@ -335,17 +337,7 @@ test('full lifecycle: public submission through to the request showing fulfilled
   const fullName = uniqueName('FullLifecycle');
 
   // 1. Public submission — a photo, no items and no pickup date.
-  await page.goto('/request-pickup');
-  await page.getByText('Business / Bulk').click();
-  await page.locator('[data-field="full_name"] input').fill(fullName);
-  await page.locator('[data-field="email"] input').fill('bulk@example.com');
-  await page.locator('[data-field="phone_local"] input').fill('123456789');
-  await page
-    .locator('[data-field="pickup_address"] input')
-    .fill('1 Jalan Test, 50000 Kuala Lumpur');
-  await attachPhoto(page.locator('[data-field="photos"]'));
-  await page.getByRole('button', { name: 'Submit Request' }).click();
-  await expect(page.getByText(/request received/i)).toBeVisible();
+  await submitBusinessRequest(page, { fullName, email: 'bulk@example.com' });
 
   // 2. Admin sees it on the Pickup Requests list, `open`.
   await loginAs(page, 'admin');

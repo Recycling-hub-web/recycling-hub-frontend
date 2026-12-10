@@ -8,6 +8,12 @@ import {
   fillPickup,
   finishOrders,
 } from './helpers/pickupRequestForm';
+import {
+  continueStep,
+  fillDetails,
+  openBusinessForm,
+  step,
+} from './helpers/publicPickupForm';
 
 /**
  * Phone numbers are validated (constants/dialCodes.ts
@@ -35,17 +41,15 @@ const mockGeoapify = (page: Page) =>
 
 test.describe('Public pickup request form', () => {
   test('rejects an invalid phone number', async ({ page }) => {
-    await page.goto('/request-pickup');
-    await page.getByText('Business / Bulk').click();
-    await page.locator('[data-field="full_name"] input').fill('Bad Phone');
-    await page.locator('[data-field="phone_local"] input').fill('123');
-    await page
-      .locator('[data-field="pickup_address"] input')
-      .fill('1 Jalan Test, 50000 Kuala Lumpur');
-
-    await page.getByRole('button', { name: 'Submit Request' }).click();
+    await openBusinessForm(page);
+    await fillDetails(page, {
+      fullName: 'Bad Phone',
+      email: 'bad@example.com',
+      phone: '123',
+    });
+    await continueStep(page);
     await expect(
-      page.getByText(/please enter a valid phone number/i),
+      page.getByText(/please enter a valid phone number/i).first(),
     ).toBeVisible();
   });
 
@@ -53,10 +57,13 @@ test.describe('Public pickup request form', () => {
     page,
   }) => {
     await mockGeoapify(page);
-    await page.goto('/request-pickup');
-    await page.getByText('Business / Bulk').click();
+    await openBusinessForm(page);
+    await fillDetails(page, { fullName: 'Geo Test', email: 'geo@example.com' });
+    await continueStep(page);
 
-    const address = page.locator('[data-field="pickup_address"] input');
+    const address = step(page, 'collect').locator(
+      '[data-field="pickup_address"] input',
+    );
     await expect(address).toHaveAttribute('role', 'combobox');
     await address.fill('Pavilion');
     await page.getByRole('option', { name: /Pavilion Kuala Lumpur/ }).click();

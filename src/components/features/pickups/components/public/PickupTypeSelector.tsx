@@ -1,7 +1,7 @@
 'use client';
 
 import type { ReactNode } from 'react';
-import { LuBuilding2, LuChevronRight, LuPhoneCall } from 'react-icons/lu';
+import { LuArrowUpRight, LuBuilding2, LuPhoneCall } from 'react-icons/lu';
 
 import { useDictionary } from '../../../../../hooks/useDictionary';
 import { FadeIn } from '../../../../ui/FadeIn';
@@ -16,29 +16,44 @@ type OptionProps = {
   title: string;
   description: string;
   onClick: () => void;
-  className?: string;
+  tone: 'brand' | 'deep';
 };
 
-const Option = ({
-  icon,
-  title,
-  description,
-  onClick,
-  className = '',
-}: OptionProps) => (
+/** A big clickable card: icon circle, title, description and an arrow
+ * circle. The button's name stays "title + description". */
+const Option = ({ icon, title, description, onClick, tone }: OptionProps) => (
   <button
     type="button"
     onClick={onClick}
-    className={`group flex w-full items-center gap-4 p-6 text-left transition hover:bg-slate-50 ${className}`}
+    className={`group flex size-full flex-col rounded-[2rem] p-7 text-left text-white transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 md:p-9 ${
+      tone === 'brand'
+        ? 'bg-brand-600 hover:bg-brand-700'
+        : 'bg-brand-900 hover:bg-brand-800'
+    }`}
   >
-    <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-700">
-      {icon}
+    <span className="flex w-full items-start justify-between gap-4">
+      <span
+        className={`flex size-14 items-center justify-center rounded-full ${
+          tone === 'brand'
+            ? 'bg-white text-brand-600'
+            : 'bg-brand-600 text-white'
+        }`}
+      >
+        {icon}
+      </span>
+      <span
+        aria-hidden
+        className="flex size-11 items-center justify-center rounded-full bg-white/15 transition-transform group-hover:rotate-45 motion-reduce:transition-none"
+      >
+        <LuArrowUpRight className="size-5" />
+      </span>
     </span>
-    <span className="min-w-0 flex-1">
-      <span className="block font-semibold text-neutral-950">{title}</span>
-      <span className="mt-0.5 block text-sm text-slate-500">{description}</span>
+    <span className="mt-10 block font-montserrat text-2xl font-bold md:text-3xl">
+      {title}
     </span>
-    <LuChevronRight className="size-5 shrink-0 text-slate-300 transition group-hover:text-brand-600" />
+    <span className="mt-2 block max-w-md leading-relaxed text-white/80">
+      {description}
+    </span>
   </button>
 );
 
@@ -56,27 +71,30 @@ const PickupTypeSelector = ({
   } = useDictionary();
 
   return (
-    <section className="bg-white pb-16 md:pb-20">
-      <div className="mx-auto max-w-2xl px-5 text-center md:px-8">
+    <section className="bg-white px-5 pb-12 md:px-8 md:pb-16">
+      <div className="mx-auto max-w-6xl">
         <FadeIn>
-          <h2 className="text-2xl font-bold text-neutral-950 sm:text-3xl">
+          <h2 className="font-montserrat text-3xl font-bold leading-tight text-neutral-950 md:text-4xl">
             {content.heading}
           </h2>
-          <p className="mt-2 text-sm text-slate-500">{content.subheading}</p>
+          <p className="mt-3 leading-relaxed text-slate-600">
+            {content.subheading}
+          </p>
 
-          <div className="mt-8 overflow-hidden rounded-3xl border border-slate-200 shadow-sm">
+          <div className="mt-10 grid gap-5 md:grid-cols-2">
             <Option
-              icon={<LuPhoneCall size={20} />}
+              icon={<LuPhoneCall className="size-6" />}
               title={content.callback.title}
               description={content.callback.description}
               onClick={onSelectCallback}
-              className="border-b border-slate-100"
+              tone="brand"
             />
             <Option
-              icon={<LuBuilding2 size={20} />}
+              icon={<LuBuilding2 className="size-6" />}
               title={content.business.title}
               description={content.business.description}
               onClick={onSelectBusiness}
+              tone="deep"
             />
           </div>
         </FadeIn>

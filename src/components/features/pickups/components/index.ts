@@ -26,6 +26,7 @@ export { RouteDropOffView } from './driver/RouteDropOffView';
 export { ScheduleModal } from './misc/ScheduleModal';
 
 // Public.
+export { PickupStepsPanel } from './public/PickupStepsPanel';
 export { PickupTypeSelector } from './public/PickupTypeSelector';
 export { PublicPickupRequestForm } from './public/PublicPickupRequestForm';
 export { QuickPickupRequestForm } from './public/QuickPickupRequestForm';
