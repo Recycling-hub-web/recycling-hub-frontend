@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import Link from 'next/link';
 import type { IconType } from 'react-icons';
 import {
+  LuArrowUpRight,
   LuBuilding2,
   LuGraduationCap,
   LuHeart,
@@ -12,7 +13,6 @@ import {
 
 import { SOLUTIONS } from '../../../constants/content';
 import { useDictionary } from '../../../hooks/useDictionary';
-import { SectionHeading } from '../../ui/SectionHeading';
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -33,9 +33,31 @@ type SolutionCardProps = {
   title: string;
   summary: string;
   learnMoreLabel: string;
-  featured?: boolean;
+  /** Featured cards are solid green / deep green; others are tinted. */
+  tone?: 'brand' | 'deep' | 'tint';
   delay?: number;
 };
+
+const TONES = {
+  brand: {
+    card: 'bg-brand-600 text-white hover:bg-brand-700',
+    icon: 'bg-white text-brand-600',
+    body: 'text-white/80',
+    arrow: 'bg-white text-brand-600',
+  },
+  deep: {
+    card: 'bg-brand-900 text-white hover:bg-brand-800',
+    icon: 'bg-brand-600 text-white',
+    body: 'text-white/75',
+    arrow: 'bg-brand-600 text-white',
+  },
+  tint: {
+    card: 'bg-brand-50 text-neutral-950 hover:bg-brand-100',
+    icon: 'bg-brand-600 text-white',
+    body: 'text-slate-600',
+    arrow: 'bg-white text-brand-600',
+  },
+} as const;
 
 const SolutionCard = ({
   slug,
@@ -43,10 +65,12 @@ const SolutionCard = ({
   title,
   summary,
   learnMoreLabel,
-  featured = false,
+  tone = 'tint',
   delay = 0,
 }: SolutionCardProps) => {
   const Icon = SOLUTION_ICONS[icon];
+  const t = TONES[tone];
+  const big = tone !== 'tint';
   return (
     <motion.div
       initial={{ opacity: 0, y: 24 }}
@@ -57,36 +81,34 @@ const SolutionCard = ({
     >
       <Link
         href={`/solutions/${slug}`}
-        className={`group flex h-full flex-col rounded-2xl border transition-colors duration-200 ${
-          featured
-            ? 'border-brand-600/20 bg-brand-50 p-8 hover:border-brand-600 md:p-10'
-            : 'border-slate-200 bg-neutral-50 p-6 hover:border-brand-600 hover:bg-white'
-        }`}
+        className={`group flex h-full flex-col rounded-[2rem] transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 ${
+          big ? 'p-8 md:p-10' : 'p-7'
+        } ${t.card}`}
       >
-        <div
-          className={`mb-5 flex items-center justify-center rounded-xl text-brand-700 ${
-            featured ? 'size-14 bg-white' : 'size-12 bg-brand-50'
-          }`}
+        <span
+          className={`flex items-center justify-center rounded-full ${
+            big ? 'size-16' : 'size-14'
+          } ${t.icon}`}
         >
-          <Icon size={featured ? 26 : 22} />
-        </div>
+          <Icon className={big ? 'size-7' : 'size-6'} aria-hidden />
+        </span>
         <h3
-          className={`font-montserrat font-extrabold text-neutral-950 ${
-            featured ? 'text-xl md:text-2xl' : 'text-base'
+          className={`mt-8 font-montserrat font-bold ${
+            big ? 'text-2xl md:text-3xl' : 'text-xl'
           }`}
         >
           {title}
         </h3>
-        <p
-          className={`mt-3 flex-1 leading-relaxed text-slate-600 ${
-            featured ? 'text-sm md:text-base' : 'text-sm'
-          }`}
-        >
-          {summary}
-        </p>
-        <p className="mt-5 text-xs font-semibold text-brand-700">
-          {learnMoreLabel} →
-        </p>
+        <p className={`mt-3 flex-1 leading-relaxed ${t.body}`}>{summary}</p>
+        <span className="mt-8 inline-flex items-center gap-3 text-sm font-semibold">
+          {learnMoreLabel}
+          <span
+            aria-hidden
+            className={`flex size-9 items-center justify-center rounded-full transition-transform group-hover:rotate-45 motion-reduce:transition-none ${t.arrow}`}
+          >
+            <LuArrowUpRight className="size-4" />
+          </span>
+        </span>
       </Link>
     </motion.div>
   );
@@ -96,6 +118,9 @@ type SolutionsGridProps = {
   excludeSlug?: string;
   variant?: 'landing' | 'compact';
 };
+
+const headingClass =
+  'font-montserrat text-3xl font-bold leading-tight text-neutral-950 md:text-4xl';
 
 const SolutionsGrid = ({
   excludeSlug,
@@ -108,26 +133,31 @@ const SolutionsGrid = ({
       ? content.gridHeading.ourSegments
       : content.gridHeading.exploreMore;
 
+  const card = (
+    { slug, icon }: (typeof SOLUTIONS)[number],
+    i: number,
+    tone: SolutionCardProps['tone'],
+    delay: number,
+  ) => (
+    <SolutionCard
+      key={slug}
+      slug={slug}
+      icon={icon}
+      title={content.cards[slug].title}
+      summary={content.cards[slug].summary}
+      learnMoreLabel={content.learnMore}
+      tone={tone}
+      delay={delay + i * 0.06}
+    />
+  );
+
   if (variant === 'compact') {
     return (
-      <section className="bg-white py-16 md:py-20">
-        <div className="mx-auto max-w-7xl px-5 md:px-8">
-          <div className="mb-14 text-center">
-            <SectionHeading headline={heading.headline} />
-          </div>
-
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {solutions.map(({ slug, icon }, i) => (
-              <SolutionCard
-                key={slug}
-                slug={slug}
-                icon={icon}
-                title={content.cards[slug].title}
-                summary={content.cards[slug].summary}
-                learnMoreLabel={content.learnMore}
-                delay={i * 0.06}
-              />
-            ))}
+      <section className="bg-white px-5 py-16 md:px-8 md:py-24">
+        <div className="mx-auto max-w-6xl">
+          <h2 className={headingClass}>{heading.headline}</h2>
+          <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {solutions.map((s, i) => card(s, i, 'tint', 0))}
           </div>
         </div>
       </section>
@@ -138,42 +168,21 @@ const SolutionsGrid = ({
   const rest = solutions.filter((s) => !s.priority);
 
   return (
-    <section className="bg-white py-16 md:py-20">
-      <div className="mx-auto max-w-7xl px-5 md:px-8">
-        <div className="mb-14 text-center">
-          <SectionHeading headline={heading.headline} />
-        </div>
+    <section className="bg-white px-5 pb-16 md:px-8 md:pb-24">
+      <div className="mx-auto max-w-6xl">
+        <h2 className={headingClass}>{heading.headline}</h2>
 
         {featured.length > 0 && (
-          <div className="mb-5 grid grid-cols-1 gap-5 sm:grid-cols-2">
-            {featured.map(({ slug, icon }, i) => (
-              <SolutionCard
-                key={slug}
-                slug={slug}
-                icon={icon}
-                title={content.cards[slug].title}
-                summary={content.cards[slug].summary}
-                learnMoreLabel={content.learnMore}
-                featured
-                delay={i * 0.08}
-              />
-            ))}
+          <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2">
+            {featured.map((s, i) =>
+              card(s, i, i % 2 === 0 ? 'brand' : 'deep', 0),
+            )}
           </div>
         )}
 
         {rest.length > 0 && (
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {rest.map(({ slug, icon }, i) => (
-              <SolutionCard
-                key={slug}
-                slug={slug}
-                icon={icon}
-                title={content.cards[slug].title}
-                summary={content.cards[slug].summary}
-                learnMoreLabel={content.learnMore}
-                delay={0.16 + i * 0.06}
-              />
-            ))}
+          <div className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {rest.map((s, i) => card(s, i, 'tint', 0.12))}
           </div>
         )}
       </div>
