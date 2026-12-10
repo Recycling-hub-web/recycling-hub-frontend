@@ -13,8 +13,7 @@ import {
 } from 'react-icons/lu';
 
 import { useDictionary } from '../../../hooks/useDictionary';
-import { PublicButton } from '../../ui/buttons/PublicButton';
-import { SectionHeading } from '../../ui/SectionHeading';
+import { ArrowPillLink } from '../../ui/buttons/ArrowPillLink';
 import type { PublicCatalogCategory, PublicCatalogItem } from './types';
 
 const ICONS = {
@@ -95,15 +94,21 @@ const CatalogBrowser = ({ categories, whatsappHref }: CatalogBrowserProps) => {
     <section
       id="what-we-collect"
       aria-labelledby="what-we-collect-heading"
-      className="bg-white px-5 py-16 md:px-8"
+      className="bg-white px-5 py-16 md:px-8 md:py-20"
     >
       <div className="mx-auto max-w-6xl">
-        <div id="what-we-collect-heading">
-          <SectionHeading headline={copy.heading} subtext={copy.subtext} />
-        </div>
+        <h2
+          id="what-we-collect-heading"
+          className="font-montserrat text-3xl font-bold leading-tight text-neutral-950 md:text-4xl"
+        >
+          {copy.heading}
+        </h2>
+        <p className="mt-3 max-w-2xl leading-relaxed text-slate-600">
+          {copy.subtext}
+        </p>
 
         {!current ? (
-          <div className="mt-8 rounded-2xl border border-dashed border-slate-300 px-6 py-12 text-center">
+          <div className="mt-8 rounded-3xl border border-dashed border-brand-200 bg-brand-50 px-6 py-12 text-center">
             <h3 className="text-lg font-semibold text-neutral-950">
               {copy.emptyTitle}
             </h3>
@@ -116,7 +121,7 @@ const CatalogBrowser = ({ categories, whatsappHref }: CatalogBrowserProps) => {
             <div
               role="tablist"
               aria-label={copy.tabsLabel}
-              className="-mx-5 mt-8 flex gap-2 overflow-x-auto px-5 pb-2 md:mx-0 md:flex-wrap md:px-0"
+              className="-mx-5 mt-8 flex gap-1 overflow-x-auto px-5 pb-2 md:mx-0 md:w-fit md:flex-wrap md:rounded-[1.75rem] md:bg-brand-50 md:p-1.5"
             >
               {tabs.map((category, index) => {
                 const Icon =
@@ -136,10 +141,10 @@ const CatalogBrowser = ({ categories, whatsappHref }: CatalogBrowserProps) => {
                     tabIndex={selected ? 0 : -1}
                     onClick={() => setActive(category.slug)}
                     onKeyDown={(event) => onTabKey(event, index)}
-                    className={`inline-flex shrink-0 items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 ${
+                    className={`inline-flex shrink-0 items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 ${
                       selected
-                        ? 'border-brand-700 bg-brand-700 text-white'
-                        : 'border-slate-200 bg-white text-slate-700 hover:border-brand-300 hover:text-brand-800'
+                        ? 'bg-brand-600 text-white shadow-sm'
+                        : 'bg-brand-50 text-slate-700 hover:bg-white hover:text-brand-700 md:bg-transparent'
                     }`}
                   >
                     <Icon className="size-4" aria-hidden />
@@ -153,20 +158,20 @@ const CatalogBrowser = ({ categories, whatsappHref }: CatalogBrowserProps) => {
               role="tabpanel"
               id={`panel-${current.slug}`}
               aria-labelledby={`tab-${current.slug}`}
-              className="mt-6"
+              className="mt-8"
             >
               {current.description && (
                 <p className="mb-4 text-sm text-slate-600">
                   {current.description}
                 </p>
               )}
-              <ul className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3 xl:grid-cols-4">
+              <ul className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4">
                 {current.items.map((item) => {
                   const price = priceLine(item);
                   return (
                     <li
                       key={item.id}
-                      className="flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white"
+                      className="group flex flex-col rounded-3xl bg-brand-50 p-2 transition-colors hover:bg-brand-100"
                     >
                       {item.photo?.public_url ? (
                         // eslint-disable-next-line @next/next/no-img-element
@@ -174,19 +179,19 @@ const CatalogBrowser = ({ categories, whatsappHref }: CatalogBrowserProps) => {
                           src={item.photo.public_url}
                           alt={item.name}
                           loading="lazy"
-                          className="aspect-[4/3] w-full bg-slate-50 object-cover"
+                          className="aspect-[4/3] w-full rounded-2xl bg-white object-cover"
                         />
                       ) : (
                         <div
                           role="img"
                           aria-label={item.name}
-                          className="flex aspect-[4/3] w-full items-center justify-center bg-slate-50 text-slate-300"
+                          className="flex aspect-[4/3] w-full items-center justify-center rounded-2xl bg-white text-brand-200"
                         >
                           <LuImage className="size-10" aria-hidden />
                         </div>
                       )}
-                      <div className="flex flex-1 flex-col p-3 sm:p-4">
-                        <h3 className="font-semibold text-neutral-950">
+                      <div className="flex flex-1 flex-col px-2 pb-2 pt-3 sm:px-3 sm:pb-3">
+                        <h3 className="font-montserrat font-bold text-neutral-950">
                           {item.name}
                         </h3>
                         {item.note && (
@@ -194,12 +199,16 @@ const CatalogBrowser = ({ categories, whatsappHref }: CatalogBrowserProps) => {
                             {item.note}
                           </p>
                         )}
-                        <p
-                          className={`mt-auto pt-3 text-sm font-semibold ${
-                            price ? 'text-brand-700' : 'text-slate-600'
-                          }`}
-                        >
-                          {price ?? copy.getQuote}
+                        <p className="mt-auto pt-3">
+                          <span
+                            className={`inline-block rounded-2xl px-3 py-1.5 text-xs font-semibold sm:text-sm ${
+                              price
+                                ? 'bg-brand-600 text-white'
+                                : 'bg-white text-slate-700'
+                            }`}
+                          >
+                            {price ?? copy.getQuote}
+                          </span>
                         </p>
                       </div>
                     </li>
@@ -211,12 +220,16 @@ const CatalogBrowser = ({ categories, whatsappHref }: CatalogBrowserProps) => {
         )}
 
         <p className="mt-6 text-sm text-slate-600">{copy.finalPrice}</p>
-        <div className="mt-6 flex flex-col gap-3 rounded-2xl bg-brand-50 p-5 sm:flex-row sm:items-center sm:justify-between">
-          <p className="font-semibold text-neutral-950">{copy.notSure}</p>
-          <PublicButton href={whatsappHref} variant="secondary">
-            <FaWhatsapp className="mr-2 size-4" aria-hidden />
+        <div className="mt-6 flex flex-col gap-5 rounded-[2rem] bg-brand-900 p-6 text-white sm:flex-row sm:items-center sm:justify-between md:p-8">
+          <div className="flex items-center gap-4">
+            <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-brand-600">
+              <FaWhatsapp className="size-6" aria-hidden />
+            </span>
+            <p className="font-montserrat text-xl font-bold">{copy.notSure}</p>
+          </div>
+          <ArrowPillLink href={whatsappHref} tone="light">
             {copy.whatsapp}
-          </PublicButton>
+          </ArrowPillLink>
         </div>
       </div>
     </section>
