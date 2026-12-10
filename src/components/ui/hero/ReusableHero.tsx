@@ -14,6 +14,10 @@ type ReusableHeroProps = {
   description?: string;
   /** Extra content under the description, e.g. key points and buttons. */
   children?: ReactNode;
+  /** Overrides the page name on the right and in the breadcrumb. */
+  pageLabel?: string;
+  /** A crumb between Home and this page, e.g. Solutions on a solution. */
+  parent?: { label: string; href: string };
 };
 
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -55,10 +59,16 @@ const ReusableHero = ({
   headlineAccent,
   description,
   children,
+  pageLabel: pageLabelOverride,
+  parent,
 }: ReusableHeroProps) => {
   const reducedMotion = useReducedMotionPreference();
   const { nav } = useDictionary();
-  const pageLabel = usePageLabel(headline);
+  const derivedLabel = usePageLabel(headline);
+  const pageLabel = pageLabelOverride ?? derivedLabel;
+  // Long names (e.g. a solution title) step down a size to stay tidy.
+  const labelSize =
+    pageLabel.length > 22 ? 'text-3xl md:text-5xl' : 'text-4xl md:text-6xl';
 
   return (
     <section className="bg-white px-2 pb-12 pt-2 md:px-3 md:pb-16 md:pt-3">
@@ -110,12 +120,12 @@ const ReusableHero = ({
           <div className="mt-10 flex flex-col items-end gap-3 border-t border-white/15 pt-8 text-right md:mt-14 md:pt-10">
             <p
               aria-hidden
-              className="font-montserrat text-4xl font-bold leading-none text-white md:text-6xl"
+              className={`max-w-3xl font-montserrat font-bold leading-tight text-white ${labelSize}`}
             >
               {pageLabel}
             </p>
             <nav aria-label="Breadcrumb">
-              <ol className="flex items-center gap-2 text-sm text-white/80 md:text-base">
+              <ol className="flex flex-wrap items-center justify-end gap-2 text-sm text-white/80 md:text-base">
                 <li>
                   <Link
                     href="/"
@@ -128,6 +138,18 @@ const ReusableHero = ({
                 <li aria-hidden>
                   <LuChevronRight className="size-4" />
                 </li>
+                {parent && (
+                  <>
+                    <li>
+                      <Link href={parent.href} className="hover:text-white">
+                        {parent.label}
+                      </Link>
+                    </li>
+                    <li aria-hidden>
+                      <LuChevronRight className="size-4" />
+                    </li>
+                  </>
+                )}
                 <li
                   aria-current="page"
                   className="font-semibold text-brand-200"

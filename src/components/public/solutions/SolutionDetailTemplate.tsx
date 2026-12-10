@@ -35,7 +35,7 @@ type SolutionDetailTemplateProps = {
  * "what to prepare" checklist → deep-green related-service panel →
  * other solutions → closing banner. */
 const SolutionDetailTemplate = ({ slug }: SolutionDetailTemplateProps) => {
-  const { solutions: dictSolutions } = useDictionary();
+  const { solutions: dictSolutions, nav } = useDictionary();
   const structural = SOLUTION_DETAILS[slug];
   const { title } = dictSolutions.cards[slug];
   const details = dictSolutions.detail[slug];
@@ -44,7 +44,12 @@ const SolutionDetailTemplate = ({ slug }: SolutionDetailTemplateProps) => {
   return (
     <>
       <SolutionBreadcrumbs slug={slug} />
-      <ReusableHero headline={title} description={details.framing}>
+      <ReusableHero
+        headline={title}
+        description={details.framing}
+        pageLabel={title}
+        parent={{ label: nav.solutions, href: '/solutions' }}
+      >
         <div className="mt-8 flex flex-wrap gap-3">
           <ArrowPillLink href={structural.cta.href} tone="light">
             {details.ctaLabel}
